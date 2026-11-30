@@ -14,6 +14,8 @@ are optional unless the field is required, and keep a wildcard arm.
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-11-30
+
 ### Changed
 
 - **Regenerated from the upstream spec fetched 2026-11-26** (sha256 `96b2335f72b5`). Changes are batched for the next weekly release; see the generated interface diff.
