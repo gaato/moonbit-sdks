@@ -24139,6 +24139,42 @@ pub impl @json.FromJson for SkillReadBlockedUndecryptableErrorDetails with fn fr
 
 ///|
 ///
+/// This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+#derive(Eq, @debug.Debug)
+pub(all) struct StorageNotReadyErrorDetails {}
+
+///|
+pub extend StorageNotReadyErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend StorageNotReadyErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend StorageNotReadyErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for StorageNotReadyErrorDetails with fn to_json(_self) {
+  @sdkjson.ObjBuilder::new().field("error_code", "storage_not_ready").build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend StorageNotReadyErrorDetails with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for StorageNotReadyErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  StorageNotReadyErrorDetails::{ }
+}
+
+///|
+///
 /// The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
 #derive(Eq, @debug.Debug)
 pub(all) struct ThreadAlreadyContinuedErrorDetails {}

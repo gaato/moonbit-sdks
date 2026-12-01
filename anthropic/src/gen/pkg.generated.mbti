@@ -4963,6 +4963,17 @@ pub impl @json.FromJson for StopReason
 pub impl @json.ToJson for StopReason
 
 #derive(Eq, @debug.Debug)
+pub(all) struct StorageNotReadyErrorDetails {
+}
+pub fn StorageNotReadyErrorDetails::equal(Self, Self) -> Bool
+pub fn StorageNotReadyErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn StorageNotReadyErrorDetails::not_equal(Self, Self) -> Bool
+pub fn StorageNotReadyErrorDetails::to_json(Self) -> @json.Json
+pub fn StorageNotReadyErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for StorageNotReadyErrorDetails
+pub impl @json.ToJson for StorageNotReadyErrorDetails
+
+#derive(Eq, @debug.Debug)
 pub(all) struct SystemInputMessage {
   content : SystemInputMessageContent
   role : String
