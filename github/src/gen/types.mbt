@@ -109720,6 +109720,532 @@ pub impl @json.FromJson for AgentAutomationsListAutomationsResponseItem with fn 
 
 ///|
 ///
+/// An automation tag in a repository. Identity is stable; display names are not durable references.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsListRepoAutomationTagsResponseTagsItem {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+
+///|
+pub extend AgentAutomationsListRepoAutomationTagsResponseTagsItem with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsListRepoAutomationTagsResponseTagsItem with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsListRepoAutomationTagsResponseTagsItem with omitted optional fields absent.
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::new(
+  id~ : String,
+  name~ : String,
+  description~ : String,
+  version~ : String,
+  created_at~ : String,
+  updated_at~ : String,
+) -> AgentAutomationsListRepoAutomationTagsResponseTagsItem {
+  { id, name, description, version, created_at, updated_at, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsListRepoAutomationTagsResponseTagsItem with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for AgentAutomationsListRepoAutomationTagsResponseTagsItem with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("id", self.id)
+  .field("name", self.name)
+  .field("description", self.description)
+  .field("version", self.version)
+  .field("created_at", self.created_at)
+  .field("updated_at", self.updated_at)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsListRepoAutomationTagsResponseTagsItem with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsListRepoAutomationTagsResponseTagsItem with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    id: required_field(obj, "id", path),
+    name: required_field(obj, "name", path),
+    description: required_field(obj, "description", path),
+    version: required_field(obj, "version", path),
+    created_at: required_field(obj, "created_at", path),
+    updated_at: required_field(obj, "updated_at", path),
+  }
+}
+
+///|
+///
+/// Caller-visible active tags, filtered before counting and pagination.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsListRepoAutomationTagsResponse {
+  tags : Array[AgentAutomationsListRepoAutomationTagsResponseTagsItem]
+  total_count : Int32
+}
+
+///|
+pub extend AgentAutomationsListRepoAutomationTagsResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsListRepoAutomationTagsResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsListRepoAutomationTagsResponse with omitted optional fields absent.
+pub fn AgentAutomationsListRepoAutomationTagsResponse::new(
+  tags~ : Array[AgentAutomationsListRepoAutomationTagsResponseTagsItem],
+  total_count~ : Int32,
+) -> AgentAutomationsListRepoAutomationTagsResponse {
+  { tags, total_count, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsListRepoAutomationTagsResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsListRepoAutomationTagsResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("tags", self.tags)
+  .field("total_count", self.total_count)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsListRepoAutomationTagsResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsListRepoAutomationTagsResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    tags: required_field(obj, "tags", path),
+    total_count: required_field(obj, "total_count", path),
+  }
+}
+
+///|
+///
+/// Display fields and an idempotency key for creating an automation tag.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsCreateRepoAutomationTagRequest {
+  name : String
+  description : String?
+  idempotency_key : String
+}
+
+///|
+pub extend AgentAutomationsCreateRepoAutomationTagRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsCreateRepoAutomationTagRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsCreateRepoAutomationTagRequest with omitted optional fields absent.
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::new(
+  name~ : String,
+  idempotency_key~ : String,
+  description? : String,
+) -> AgentAutomationsCreateRepoAutomationTagRequest {
+  { name, description, idempotency_key, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsCreateRepoAutomationTagRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsCreateRepoAutomationTagRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("name", self.name)
+  .opt("description", self.description)
+  .field("idempotency_key", self.idempotency_key)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsCreateRepoAutomationTagRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationTagRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    name: required_field(obj, "name", path),
+    description: @sdkjson.opt_field(obj, "description", path),
+    idempotency_key: required_field(obj, "idempotency_key", path),
+  }
+}
+
+///|
+///
+/// An automation tag in a repository. Identity is stable; display names are not durable references.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsCreateRepoAutomationTagResponse {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+
+///|
+pub extend AgentAutomationsCreateRepoAutomationTagResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsCreateRepoAutomationTagResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsCreateRepoAutomationTagResponse with omitted optional fields absent.
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::new(
+  id~ : String,
+  name~ : String,
+  description~ : String,
+  version~ : String,
+  created_at~ : String,
+  updated_at~ : String,
+) -> AgentAutomationsCreateRepoAutomationTagResponse {
+  { id, name, description, version, created_at, updated_at, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsCreateRepoAutomationTagResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for AgentAutomationsCreateRepoAutomationTagResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("id", self.id)
+  .field("name", self.name)
+  .field("description", self.description)
+  .field("version", self.version)
+  .field("created_at", self.created_at)
+  .field("updated_at", self.updated_at)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsCreateRepoAutomationTagResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationTagResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    id: required_field(obj, "id", path),
+    name: required_field(obj, "name", path),
+    description: required_field(obj, "description", path),
+    version: required_field(obj, "version", path),
+    created_at: required_field(obj, "created_at", path),
+    updated_at: required_field(obj, "updated_at", path),
+  }
+}
+
+///|
+///
+/// An automation tag in a repository. Identity is stable; display names are not durable references.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsGetRepoAutomationTagResponse {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+
+///|
+pub extend AgentAutomationsGetRepoAutomationTagResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsGetRepoAutomationTagResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsGetRepoAutomationTagResponse with omitted optional fields absent.
+pub fn AgentAutomationsGetRepoAutomationTagResponse::new(
+  id~ : String,
+  name~ : String,
+  description~ : String,
+  version~ : String,
+  created_at~ : String,
+  updated_at~ : String,
+) -> AgentAutomationsGetRepoAutomationTagResponse {
+  { id, name, description, version, created_at, updated_at, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsGetRepoAutomationTagResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsGetRepoAutomationTagResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("id", self.id)
+  .field("name", self.name)
+  .field("description", self.description)
+  .field("version", self.version)
+  .field("created_at", self.created_at)
+  .field("updated_at", self.updated_at)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsGetRepoAutomationTagResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsGetRepoAutomationTagResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    id: required_field(obj, "id", path),
+    name: required_field(obj, "name", path),
+    description: required_field(obj, "description", path),
+    version: required_field(obj, "version", path),
+    created_at: required_field(obj, "created_at", path),
+    updated_at: required_field(obj, "updated_at", path),
+  }
+}
+
+///|
+///
+/// Display fields to change and the expected catalog version. Omitted fields remain unchanged.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsUpdateRepoAutomationTagRequest {
+  name : String?
+  description : String?
+  expected_tag_version : String
+}
+
+///|
+pub extend AgentAutomationsUpdateRepoAutomationTagRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsUpdateRepoAutomationTagRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsUpdateRepoAutomationTagRequest with omitted optional fields absent.
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::new(
+  expected_tag_version~ : String,
+  name? : String,
+  description? : String,
+) -> AgentAutomationsUpdateRepoAutomationTagRequest {
+  { name, description, expected_tag_version, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsUpdateRepoAutomationTagRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsUpdateRepoAutomationTagRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .opt("name", self.name)
+  .opt("description", self.description)
+  .field("expected_tag_version", self.expected_tag_version)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsUpdateRepoAutomationTagRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsUpdateRepoAutomationTagRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    name: @sdkjson.opt_field(obj, "name", path),
+    description: @sdkjson.opt_field(obj, "description", path),
+    expected_tag_version: required_field(obj, "expected_tag_version", path),
+  }
+}
+
+///|
+///
+/// An automation tag in a repository. Identity is stable; display names are not durable references.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsUpdateRepoAutomationTagResponse {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+
+///|
+pub extend AgentAutomationsUpdateRepoAutomationTagResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsUpdateRepoAutomationTagResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsUpdateRepoAutomationTagResponse with omitted optional fields absent.
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::new(
+  id~ : String,
+  name~ : String,
+  description~ : String,
+  version~ : String,
+  created_at~ : String,
+  updated_at~ : String,
+) -> AgentAutomationsUpdateRepoAutomationTagResponse {
+  { id, name, description, version, created_at, updated_at, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsUpdateRepoAutomationTagResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for AgentAutomationsUpdateRepoAutomationTagResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("id", self.id)
+  .field("name", self.name)
+  .field("description", self.description)
+  .field("version", self.version)
+  .field("created_at", self.created_at)
+  .field("updated_at", self.updated_at)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsUpdateRepoAutomationTagResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsUpdateRepoAutomationTagResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    id: required_field(obj, "id", path),
+    name: required_field(obj, "name", path),
+    description: required_field(obj, "description", path),
+    version: required_field(obj, "version", path),
+    created_at: required_field(obj, "created_at", path),
+    updated_at: required_field(obj, "updated_at", path),
+  }
+}
+
+///|
+///
 /// Generated string enum AgentAutomationsListRepoAutomationsType.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -115820,6 +116346,9 @@ pub impl @json.FromJson for AgentAutomationsListRepoAutomationsResponseAutomatio
 pub(all) struct AgentAutomationsListRepoAutomationsResponseAutomationsItem {
   tools : Array[String]?
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsListRepoAutomationsResponseAutomationsItemType?
@@ -115853,6 +116382,9 @@ pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::new(
   updated_at~ : String,
   created_by~ : AgentAutomationsListRepoAutomationsResponseAutomationsItemCreatedBy,
   tools? : Array[String],
+  tag_ids? : Array[String],
+  unavailable_tag_ids? : Array[String],
+  tag_membership_version? : String,
   enabled? : Bool,
   type_? : AgentAutomationsListRepoAutomationsResponseAutomationsItemType,
   require_actor_write_permission? : Bool,
@@ -115863,6 +116395,9 @@ pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::new(
   {
     tools,
     id,
+    tag_ids,
+    unavailable_tag_ids,
+    tag_membership_version,
     name,
     enabled,
     type_,
@@ -115890,6 +116425,9 @@ pub impl ToJson for AgentAutomationsListRepoAutomationsResponseAutomationsItem w
   @sdkjson.ObjBuilder::new()
   .opt("tools", self.tools)
   .field("id", self.id)
+  .opt("tag_ids", self.tag_ids)
+  .opt("unavailable_tag_ids", self.unavailable_tag_ids)
+  .opt("tag_membership_version", self.tag_membership_version)
   .field("name", self.name)
   .opt("enabled", self.enabled)
   .opt("type", self.type_)
@@ -115919,6 +116457,11 @@ pub impl @json.FromJson for AgentAutomationsListRepoAutomationsResponseAutomatio
   {
     tools: @sdkjson.opt_field(obj, "tools", path),
     id: required_field(obj, "id", path),
+    tag_ids: @sdkjson.opt_field(obj, "tag_ids", path),
+    unavailable_tag_ids: @sdkjson.opt_field(obj, "unavailable_tag_ids", path),
+    tag_membership_version: @sdkjson.opt_field(
+      obj, "tag_membership_version", path,
+    ),
     name: required_field(obj, "name", path),
     enabled: @sdkjson.opt_field(obj, "enabled", path),
     type_: @sdkjson.opt_field(obj, "type", path),
@@ -128105,6 +128648,9 @@ pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationResponseCreatedB
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsCreateRepoAutomationResponse {
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsCreateRepoAutomationResponseType?
@@ -128141,6 +128687,9 @@ pub fn AgentAutomationsCreateRepoAutomationResponse::new(
   created_at~ : String,
   updated_at~ : String,
   created_by~ : AgentAutomationsCreateRepoAutomationResponseCreatedBy,
+  tag_ids? : Array[String],
+  unavailable_tag_ids? : Array[String],
+  tag_membership_version? : String,
   enabled? : Bool,
   type_? : AgentAutomationsCreateRepoAutomationResponseType,
   require_actor_write_permission? : Bool,
@@ -128152,6 +128701,9 @@ pub fn AgentAutomationsCreateRepoAutomationResponse::new(
 ) -> AgentAutomationsCreateRepoAutomationResponse {
   {
     id,
+    tag_ids,
+    unavailable_tag_ids,
+    tag_membership_version,
     name,
     enabled,
     type_,
@@ -128179,6 +128731,9 @@ pub impl ToJson for AgentAutomationsCreateRepoAutomationResponse with fn to_json
 ) {
   @sdkjson.ObjBuilder::new()
   .field("id", self.id)
+  .opt("tag_ids", self.tag_ids)
+  .opt("unavailable_tag_ids", self.unavailable_tag_ids)
+  .opt("tag_membership_version", self.tag_membership_version)
   .field("name", self.name)
   .opt("enabled", self.enabled)
   .opt("type", self.type_)
@@ -128210,6 +128765,11 @@ pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationResponse with fn
   let obj = @sdkjson.expect_object(value, path)
   {
     id: required_field(obj, "id", path),
+    tag_ids: @sdkjson.opt_field(obj, "tag_ids", path),
+    unavailable_tag_ids: @sdkjson.opt_field(obj, "unavailable_tag_ids", path),
+    tag_membership_version: @sdkjson.opt_field(
+      obj, "tag_membership_version", path,
+    ),
     name: required_field(obj, "name", path),
     enabled: @sdkjson.opt_field(obj, "enabled", path),
     type_: @sdkjson.opt_field(obj, "type", path),
@@ -135225,6 +135785,9 @@ pub impl @json.FromJson for AgentAutomationsGetRepoAutomationResponseCreatedBy w
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsGetRepoAutomationResponse {
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsGetRepoAutomationResponseType?
@@ -135258,6 +135821,9 @@ pub fn AgentAutomationsGetRepoAutomationResponse::new(
   created_at~ : String,
   updated_at~ : String,
   created_by~ : AgentAutomationsGetRepoAutomationResponseCreatedBy,
+  tag_ids? : Array[String],
+  unavailable_tag_ids? : Array[String],
+  tag_membership_version? : String,
   enabled? : Bool,
   type_? : AgentAutomationsGetRepoAutomationResponseType,
   require_actor_write_permission? : Bool,
@@ -135269,6 +135835,9 @@ pub fn AgentAutomationsGetRepoAutomationResponse::new(
 ) -> AgentAutomationsGetRepoAutomationResponse {
   {
     id,
+    tag_ids,
+    unavailable_tag_ids,
+    tag_membership_version,
     name,
     enabled,
     type_,
@@ -135296,6 +135865,9 @@ pub impl ToJson for AgentAutomationsGetRepoAutomationResponse with fn to_json(
 ) {
   @sdkjson.ObjBuilder::new()
   .field("id", self.id)
+  .opt("tag_ids", self.tag_ids)
+  .opt("unavailable_tag_ids", self.unavailable_tag_ids)
+  .opt("tag_membership_version", self.tag_membership_version)
   .field("name", self.name)
   .opt("enabled", self.enabled)
   .opt("type", self.type_)
@@ -135327,6 +135899,11 @@ pub impl @json.FromJson for AgentAutomationsGetRepoAutomationResponse with fn fr
   let obj = @sdkjson.expect_object(value, path)
   {
     id: required_field(obj, "id", path),
+    tag_ids: @sdkjson.opt_field(obj, "tag_ids", path),
+    unavailable_tag_ids: @sdkjson.opt_field(obj, "unavailable_tag_ids", path),
+    tag_membership_version: @sdkjson.opt_field(
+      obj, "tag_membership_version", path,
+    ),
     name: required_field(obj, "name", path),
     enabled: @sdkjson.opt_field(obj, "enabled", path),
     type_: @sdkjson.opt_field(obj, "type", path),
@@ -147365,6 +147942,9 @@ pub impl @json.FromJson for AgentAutomationsEditRepoAutomationResponseCreatedBy 
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsEditRepoAutomationResponse {
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsEditRepoAutomationResponseType?
@@ -147401,6 +147981,9 @@ pub fn AgentAutomationsEditRepoAutomationResponse::new(
   created_at~ : String,
   updated_at~ : String,
   created_by~ : AgentAutomationsEditRepoAutomationResponseCreatedBy,
+  tag_ids? : Array[String],
+  unavailable_tag_ids? : Array[String],
+  tag_membership_version? : String,
   enabled? : Bool,
   type_? : AgentAutomationsEditRepoAutomationResponseType,
   require_actor_write_permission? : Bool,
@@ -147412,6 +147995,9 @@ pub fn AgentAutomationsEditRepoAutomationResponse::new(
 ) -> AgentAutomationsEditRepoAutomationResponse {
   {
     id,
+    tag_ids,
+    unavailable_tag_ids,
+    tag_membership_version,
     name,
     enabled,
     type_,
@@ -147439,6 +148025,9 @@ pub impl ToJson for AgentAutomationsEditRepoAutomationResponse with fn to_json(
 ) {
   @sdkjson.ObjBuilder::new()
   .field("id", self.id)
+  .opt("tag_ids", self.tag_ids)
+  .opt("unavailable_tag_ids", self.unavailable_tag_ids)
+  .opt("tag_membership_version", self.tag_membership_version)
   .field("name", self.name)
   .opt("enabled", self.enabled)
   .opt("type", self.type_)
@@ -147470,6 +148059,11 @@ pub impl @json.FromJson for AgentAutomationsEditRepoAutomationResponse with fn f
   let obj = @sdkjson.expect_object(value, path)
   {
     id: required_field(obj, "id", path),
+    tag_ids: @sdkjson.opt_field(obj, "tag_ids", path),
+    unavailable_tag_ids: @sdkjson.opt_field(obj, "unavailable_tag_ids", path),
+    tag_membership_version: @sdkjson.opt_field(
+      obj, "tag_membership_version", path,
+    ),
     name: required_field(obj, "name", path),
     enabled: @sdkjson.opt_field(obj, "enabled", path),
     type_: @sdkjson.opt_field(obj, "type", path),
@@ -160729,6 +161323,215 @@ pub impl @json.FromJson for AgentAutomationsGetAutomationRevisionResponse with f
       obj, "restored_from_revision_id", path,
     ),
     snapshot: @sdkjson.opt_field(obj, "snapshot", path),
+  }
+}
+
+///|
+///
+/// Membership version used to guard the attachment.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsAttachAutomationTagRequest {
+  expected_tag_membership_version : String
+}
+
+///|
+pub extend AgentAutomationsAttachAutomationTagRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsAttachAutomationTagRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsAttachAutomationTagRequest with omitted optional fields absent.
+pub fn AgentAutomationsAttachAutomationTagRequest::new(
+  expected_tag_membership_version~ : String,
+) -> AgentAutomationsAttachAutomationTagRequest {
+  { expected_tag_membership_version, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsAttachAutomationTagRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsAttachAutomationTagRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field(
+    "expected_tag_membership_version",
+    self.expected_tag_membership_version,
+  )
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsAttachAutomationTagRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsAttachAutomationTagRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    expected_tag_membership_version: required_field(
+      obj, "expected_tag_membership_version", path,
+    ),
+  }
+}
+
+///|
+///
+/// Stored membership for an accessible automation, split into active and unavailable IDs. Missing stored membership makes both arrays empty. The version covers membership writes only: catalog changes can move IDs between the arrays without changing this version. Reads are not cross-record snapshots. Unavailable IDs disclose only references already stored on this accessible automation, not names or catalog existence.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsAttachAutomationTagResponse {
+  automation_id : String
+  tag_ids : Array[String]
+  unavailable_tag_ids : Array[String]
+  version : String
+}
+
+///|
+pub extend AgentAutomationsAttachAutomationTagResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsAttachAutomationTagResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsAttachAutomationTagResponse with omitted optional fields absent.
+pub fn AgentAutomationsAttachAutomationTagResponse::new(
+  automation_id~ : String,
+  tag_ids~ : Array[String],
+  unavailable_tag_ids~ : Array[String],
+  version~ : String,
+) -> AgentAutomationsAttachAutomationTagResponse {
+  { automation_id, tag_ids, unavailable_tag_ids, version, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsAttachAutomationTagResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsAttachAutomationTagResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("automation_id", self.automation_id)
+  .field("tag_ids", self.tag_ids)
+  .field("unavailable_tag_ids", self.unavailable_tag_ids)
+  .field("version", self.version)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsAttachAutomationTagResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsAttachAutomationTagResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    automation_id: required_field(obj, "automation_id", path),
+    tag_ids: required_field(obj, "tag_ids", path),
+    unavailable_tag_ids: required_field(obj, "unavailable_tag_ids", path),
+    version: required_field(obj, "version", path),
+  }
+}
+
+///|
+///
+/// Stored membership for an accessible automation, split into active and unavailable IDs. Missing stored membership makes both arrays empty. The version covers membership writes only: catalog changes can move IDs between the arrays without changing this version. Reads are not cross-record snapshots. Unavailable IDs disclose only references already stored on this accessible automation, not names or catalog existence.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsDetachAutomationTagResponse {
+  automation_id : String
+  tag_ids : Array[String]
+  unavailable_tag_ids : Array[String]
+  version : String
+}
+
+///|
+pub extend AgentAutomationsDetachAutomationTagResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsDetachAutomationTagResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsDetachAutomationTagResponse with omitted optional fields absent.
+pub fn AgentAutomationsDetachAutomationTagResponse::new(
+  automation_id~ : String,
+  tag_ids~ : Array[String],
+  unavailable_tag_ids~ : Array[String],
+  version~ : String,
+) -> AgentAutomationsDetachAutomationTagResponse {
+  { automation_id, tag_ids, unavailable_tag_ids, version, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsDetachAutomationTagResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for AgentAutomationsDetachAutomationTagResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("automation_id", self.automation_id)
+  .field("tag_ids", self.tag_ids)
+  .field("unavailable_tag_ids", self.unavailable_tag_ids)
+  .field("version", self.version)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsDetachAutomationTagResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsDetachAutomationTagResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    automation_id: required_field(obj, "automation_id", path),
+    tag_ids: required_field(obj, "tag_ids", path),
+    unavailable_tag_ids: required_field(obj, "unavailable_tag_ids", path),
+    version: required_field(obj, "version", path),
   }
 }
 
@@ -200581,6 +201384,62 @@ pub impl @json.FromJson for ReposCreateInOrgRequestMergeCommitMessage with fn fr
 
 ///|
 ///
+/// The hash algorithm to be used for this repository. This value cannot be changed after repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the SHA-256 hash algorithm are in preview and subject to change.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ReposCreateInOrgRequestHashAlgorithm {
+  Sha1
+  Sha256
+  Custom(String)
+}
+
+///|
+pub extend ReposCreateInOrgRequestHashAlgorithm with Eq::{equal, not_equal}
+
+///|
+pub extend ReposCreateInOrgRequestHashAlgorithm with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ReposCreateInOrgRequestHashAlgorithm with ToJson::{to_json}
+
+///|
+pub impl ToJson for ReposCreateInOrgRequestHashAlgorithm with fn to_json(self) {
+  let raw = match self {
+    ReposCreateInOrgRequestHashAlgorithm::Sha1 => "sha1"
+    ReposCreateInOrgRequestHashAlgorithm::Sha256 => "sha256"
+    ReposCreateInOrgRequestHashAlgorithm::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ReposCreateInOrgRequestHashAlgorithm with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ReposCreateInOrgRequestHashAlgorithm with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "sha1" => Option::Some(ReposCreateInOrgRequestHashAlgorithm::Sha1)
+        "sha256" => Option::Some(ReposCreateInOrgRequestHashAlgorithm::Sha256)
+        _ => Option::None
+      }
+    },
+    raw => ReposCreateInOrgRequestHashAlgorithm::Custom(raw),
+  )
+}
+
+///|
+///
 /// Generated representation of ReposCreateInOrgRequest.
 #derive(Eq, @debug.Debug)
 pub(all) struct ReposCreateInOrgRequest {
@@ -200608,6 +201467,7 @@ pub(all) struct ReposCreateInOrgRequest {
   squash_merge_commit_message : ReposCreateInOrgRequestSquashMergeCommitMessage?
   merge_commit_title : ReposCreateInOrgRequestMergeCommitTitle?
   merge_commit_message : ReposCreateInOrgRequestMergeCommitMessage?
+  hash_algorithm : ReposCreateInOrgRequestHashAlgorithm?
   custom_properties : Json?
 }
 
@@ -200645,6 +201505,7 @@ pub fn ReposCreateInOrgRequest::new(
   squash_merge_commit_message? : ReposCreateInOrgRequestSquashMergeCommitMessage,
   merge_commit_title? : ReposCreateInOrgRequestMergeCommitTitle,
   merge_commit_message? : ReposCreateInOrgRequestMergeCommitMessage,
+  hash_algorithm? : ReposCreateInOrgRequestHashAlgorithm,
   custom_properties? : Json,
 ) -> ReposCreateInOrgRequest {
   {
@@ -200672,6 +201533,7 @@ pub fn ReposCreateInOrgRequest::new(
     squash_merge_commit_message,
     merge_commit_title,
     merge_commit_message,
+    hash_algorithm,
     custom_properties,
   }
 }
@@ -200708,6 +201570,7 @@ pub impl ToJson for ReposCreateInOrgRequest with fn to_json(self) {
   .opt("squash_merge_commit_message", self.squash_merge_commit_message)
   .opt("merge_commit_title", self.merge_commit_title)
   .opt("merge_commit_message", self.merge_commit_message)
+  .opt("hash_algorithm", self.hash_algorithm)
   .opt("custom_properties", self.custom_properties)
   .build()
 }
@@ -200756,6 +201619,7 @@ pub impl @json.FromJson for ReposCreateInOrgRequest with fn from_json(
     ),
     merge_commit_title: @sdkjson.opt_field(obj, "merge_commit_title", path),
     merge_commit_message: @sdkjson.opt_field(obj, "merge_commit_message", path),
+    hash_algorithm: @sdkjson.opt_field(obj, "hash_algorithm", path),
     custom_properties: @sdkjson.opt_field(obj, "custom_properties", path),
   }
 }
@@ -240207,6 +241071,79 @@ pub impl @json.FromJson for ReposCreateForAuthenticatedUserRequestMergeCommitMes
 
 ///|
 ///
+/// The hash algorithm to be used for this repository. This value cannot be changed after repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the SHA-256 hash algorithm are in preview and subject to change.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ReposCreateForAuthenticatedUserRequestHashAlgorithm {
+  Sha1
+  Sha256
+  Custom(String)
+}
+
+///|
+pub extend ReposCreateForAuthenticatedUserRequestHashAlgorithm with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend ReposCreateForAuthenticatedUserRequestHashAlgorithm with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ReposCreateForAuthenticatedUserRequestHashAlgorithm with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for ReposCreateForAuthenticatedUserRequestHashAlgorithm with fn to_json(
+  self,
+) {
+  let raw = match self {
+    ReposCreateForAuthenticatedUserRequestHashAlgorithm::Sha1 => "sha1"
+    ReposCreateForAuthenticatedUserRequestHashAlgorithm::Sha256 => "sha256"
+    ReposCreateForAuthenticatedUserRequestHashAlgorithm::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ReposCreateForAuthenticatedUserRequestHashAlgorithm with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for ReposCreateForAuthenticatedUserRequestHashAlgorithm with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "sha1" =>
+          Option::Some(
+            ReposCreateForAuthenticatedUserRequestHashAlgorithm::Sha1,
+          )
+        "sha256" =>
+          Option::Some(
+            ReposCreateForAuthenticatedUserRequestHashAlgorithm::Sha256,
+          )
+        _ => Option::None
+      }
+    },
+    raw => ReposCreateForAuthenticatedUserRequestHashAlgorithm::Custom(raw),
+  )
+}
+
+///|
+///
 /// Generated representation of ReposCreateForAuthenticatedUserRequest.
 #derive(Eq, @debug.Debug)
 pub(all) struct ReposCreateForAuthenticatedUserRequest {
@@ -240233,6 +241170,7 @@ pub(all) struct ReposCreateForAuthenticatedUserRequest {
   merge_commit_message : ReposCreateForAuthenticatedUserRequestMergeCommitMessage?
   has_downloads : Bool?
   is_template : Bool?
+  hash_algorithm : ReposCreateForAuthenticatedUserRequestHashAlgorithm?
 }
 
 ///|
@@ -240268,6 +241206,7 @@ pub fn ReposCreateForAuthenticatedUserRequest::new(
   merge_commit_message? : ReposCreateForAuthenticatedUserRequestMergeCommitMessage,
   has_downloads? : Bool,
   is_template? : Bool,
+  hash_algorithm? : ReposCreateForAuthenticatedUserRequestHashAlgorithm,
 ) -> ReposCreateForAuthenticatedUserRequest {
   {
     name,
@@ -240293,6 +241232,7 @@ pub fn ReposCreateForAuthenticatedUserRequest::new(
     merge_commit_message,
     has_downloads,
     is_template,
+    hash_algorithm,
   }
 }
 
@@ -240327,6 +241267,7 @@ pub impl ToJson for ReposCreateForAuthenticatedUserRequest with fn to_json(self)
   .opt("merge_commit_message", self.merge_commit_message)
   .opt("has_downloads", self.has_downloads)
   .opt("is_template", self.is_template)
+  .opt("hash_algorithm", self.hash_algorithm)
   .build()
 }
 
@@ -240373,6 +241314,7 @@ pub impl @json.FromJson for ReposCreateForAuthenticatedUserRequest with fn from_
     merge_commit_message: @sdkjson.opt_field(obj, "merge_commit_message", path),
     has_downloads: @sdkjson.opt_field(obj, "has_downloads", path),
     is_template: @sdkjson.opt_field(obj, "is_template", path),
+    hash_algorithm: @sdkjson.opt_field(obj, "hash_algorithm", path),
   }
 }
 

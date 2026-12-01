@@ -1074,11 +1074,23 @@ pub fn activity_star_repo_for_authenticated_user_request(String, String) -> @mtt
 
 pub fn activity_unstar_repo_for_authenticated_user_request(String, String) -> @mttp_core.Request
 
+pub fn agent_automations_attach_automation_tag_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsAttachAutomationTagResponse, @client.ResponseFailure]
+
+pub fn agent_automations_attach_automation_tag_decode_json(@json.Json) -> AgentAutomationsAttachAutomationTagResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_attach_automation_tag_request(String, String, String, String, AgentAutomationsAttachAutomationTagRequest) -> @mttp_core.Request
+
 pub fn agent_automations_create_repo_automation_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsCreateRepoAutomationResponse, @client.ResponseFailure]
 
 pub fn agent_automations_create_repo_automation_decode_json(@json.Json) -> AgentAutomationsCreateRepoAutomationResponse raise @json.JsonDecodeError
 
 pub fn agent_automations_create_repo_automation_request(String, String, AgentAutomationsCreateRepoAutomationRequest) -> @mttp_core.Request
+
+pub fn agent_automations_create_repo_automation_tag_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsCreateRepoAutomationTagResponse, @client.ResponseFailure]
+
+pub fn agent_automations_create_repo_automation_tag_decode_json(@json.Json) -> AgentAutomationsCreateRepoAutomationTagResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_create_repo_automation_tag_request(String, String, AgentAutomationsCreateRepoAutomationTagRequest) -> @mttp_core.Request
 
 pub fn agent_automations_create_repo_automation_task_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsCreateRepoAutomationTaskResponse, @client.ResponseFailure]
 
@@ -1087,6 +1099,14 @@ pub fn agent_automations_create_repo_automation_task_decode_json(@json.Json) -> 
 pub fn agent_automations_create_repo_automation_task_request(String, String, String, AgentAutomationsCreateRepoAutomationTaskRequest) -> @mttp_core.Request
 
 pub fn agent_automations_delete_repo_automation_request(String, String, String) -> @mttp_core.Request
+
+pub fn agent_automations_delete_repo_automation_tag_request(String, String, String, String) -> @mttp_core.Request
+
+pub fn agent_automations_detach_automation_tag_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsDetachAutomationTagResponse, @client.ResponseFailure]
+
+pub fn agent_automations_detach_automation_tag_decode_json(@json.Json) -> AgentAutomationsDetachAutomationTagResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_detach_automation_tag_request(String, String, String, String, String) -> @mttp_core.Request
 
 pub fn agent_automations_edit_repo_automation_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsEditRepoAutomationResponse, @client.ResponseFailure]
 
@@ -1104,7 +1124,13 @@ pub fn agent_automations_get_repo_automation_decode(@mttp_core.ResponseHead, Byt
 
 pub fn agent_automations_get_repo_automation_decode_json(@json.Json) -> AgentAutomationsGetRepoAutomationResponse raise @json.JsonDecodeError
 
-pub fn agent_automations_get_repo_automation_request(String, String, String) -> @mttp_core.Request
+pub fn agent_automations_get_repo_automation_request(String, String, String, is_tag_membership_included? : Bool) -> @mttp_core.Request
+
+pub fn agent_automations_get_repo_automation_tag_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsGetRepoAutomationTagResponse, @client.ResponseFailure]
+
+pub fn agent_automations_get_repo_automation_tag_decode_json(@json.Json) -> AgentAutomationsGetRepoAutomationTagResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_get_repo_automation_tag_request(String, String, String) -> @mttp_core.Request
 
 pub fn agent_automations_list_automation_revisions_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsListAutomationRevisionsResponse, @client.ResponseFailure]
 
@@ -1130,6 +1156,12 @@ pub fn agent_automations_list_available_repo_automation_triggers_decode_json(@js
 
 pub fn agent_automations_list_available_repo_automation_triggers_request(String, String) -> @mttp_core.Request
 
+pub fn agent_automations_list_repo_automation_tags_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsListRepoAutomationTagsResponse, @client.ResponseFailure]
+
+pub fn agent_automations_list_repo_automation_tags_decode_json(@json.Json) -> AgentAutomationsListRepoAutomationTagsResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_list_repo_automation_tags_request(String, String, page? : Int32, per_page? : Int32) -> @mttp_core.Request
+
 pub fn agent_automations_list_repo_automation_tasks_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsListRepoAutomationTasksResponse, @client.ResponseFailure]
 
 pub fn agent_automations_list_repo_automation_tasks_decode_json(@json.Json) -> AgentAutomationsListRepoAutomationTasksResponse raise @json.JsonDecodeError
@@ -1140,7 +1172,13 @@ pub fn agent_automations_list_repo_automations_decode(@mttp_core.ResponseHead, B
 
 pub fn agent_automations_list_repo_automations_decode_json(@json.Json) -> AgentAutomationsListRepoAutomationsResponse raise @json.JsonDecodeError
 
-pub fn agent_automations_list_repo_automations_request(String, String, page? : Int32, per_page? : Int32, type_? : AgentAutomationsListRepoAutomationsType) -> @mttp_core.Request
+pub fn agent_automations_list_repo_automations_request(String, String, page? : Int32, per_page? : Int32, type_? : AgentAutomationsListRepoAutomationsType, tag_id? : String, is_tag_membership_included? : Bool) -> @mttp_core.Request
+
+pub fn agent_automations_update_repo_automation_tag_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsUpdateRepoAutomationTagResponse, @client.ResponseFailure]
+
+pub fn agent_automations_update_repo_automation_tag_decode_json(@json.Json) -> AgentAutomationsUpdateRepoAutomationTagResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_update_repo_automation_tag_request(String, String, String, AgentAutomationsUpdateRepoAutomationTagRequest) -> @mttp_core.Request
 
 pub fn agent_merge_delete_agent_merge_enrollment_request(String, String, Int64) -> @mttp_core.Request
 
@@ -8729,6 +8767,35 @@ pub impl @json.FromJson for Actor
 pub impl @json.ToJson for Actor
 
 #derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsAttachAutomationTagRequest {
+  expected_tag_membership_version : String
+}
+pub fn AgentAutomationsAttachAutomationTagRequest::equal(Self, Self) -> Bool
+pub fn AgentAutomationsAttachAutomationTagRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsAttachAutomationTagRequest::new(expected_tag_membership_version~ : String) -> Self
+pub fn AgentAutomationsAttachAutomationTagRequest::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsAttachAutomationTagRequest::to_json(Self) -> @json.Json
+pub fn AgentAutomationsAttachAutomationTagRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsAttachAutomationTagRequest
+pub impl @json.ToJson for AgentAutomationsAttachAutomationTagRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsAttachAutomationTagResponse {
+  automation_id : String
+  tag_ids : Array[String]
+  unavailable_tag_ids : Array[String]
+  version : String
+}
+pub fn AgentAutomationsAttachAutomationTagResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsAttachAutomationTagResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsAttachAutomationTagResponse::new(automation_id~ : String, tag_ids~ : Array[String], unavailable_tag_ids~ : Array[String], version~ : String) -> Self
+pub fn AgentAutomationsAttachAutomationTagResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsAttachAutomationTagResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsAttachAutomationTagResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsAttachAutomationTagResponse
+pub impl @json.ToJson for AgentAutomationsAttachAutomationTagResponse
+
+#derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsCreateRepoAutomationRequest {
   name : String
   triggers : AgentAutomationsCreateRepoAutomationRequestTriggers?
@@ -9912,6 +9979,9 @@ pub impl @json.ToJson for AgentAutomationsCreateRepoAutomationRequestType
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsCreateRepoAutomationResponse {
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsCreateRepoAutomationResponseType?
@@ -9928,7 +9998,7 @@ pub(all) struct AgentAutomationsCreateRepoAutomationResponse {
 }
 pub fn AgentAutomationsCreateRepoAutomationResponse::equal(Self, Self) -> Bool
 pub fn AgentAutomationsCreateRepoAutomationResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AgentAutomationsCreateRepoAutomationResponse::new(id~ : String, name~ : String, prompt~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsCreateRepoAutomationResponseCreatedBy, enabled? : Bool, type_? : AgentAutomationsCreateRepoAutomationResponseType, require_actor_write_permission? : Bool, continuous_history? : Bool, triggers? : AgentAutomationsCreateRepoAutomationResponseTriggers, tools? : Array[String], model? : String, reasoning_effort? : String) -> Self
+pub fn AgentAutomationsCreateRepoAutomationResponse::new(id~ : String, name~ : String, prompt~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsCreateRepoAutomationResponseCreatedBy, tag_ids? : Array[String], unavailable_tag_ids? : Array[String], tag_membership_version? : String, enabled? : Bool, type_? : AgentAutomationsCreateRepoAutomationResponseType, require_actor_write_permission? : Bool, continuous_history? : Bool, triggers? : AgentAutomationsCreateRepoAutomationResponseTriggers, tools? : Array[String], model? : String, reasoning_effort? : String) -> Self
 pub fn AgentAutomationsCreateRepoAutomationResponse::not_equal(Self, Self) -> Bool
 pub fn AgentAutomationsCreateRepoAutomationResponse::to_json(Self) -> @json.Json
 pub fn AgentAutomationsCreateRepoAutomationResponse::to_repr(Self) -> @debug.Repr
@@ -11108,6 +11178,39 @@ pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationResponseType
 pub impl @json.ToJson for AgentAutomationsCreateRepoAutomationResponseType
 
 #derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsCreateRepoAutomationTagRequest {
+  name : String
+  description : String?
+  idempotency_key : String
+}
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::equal(Self, Self) -> Bool
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::new(name~ : String, idempotency_key~ : String, description? : String) -> Self
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::to_json(Self) -> @json.Json
+pub fn AgentAutomationsCreateRepoAutomationTagRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationTagRequest
+pub impl @json.ToJson for AgentAutomationsCreateRepoAutomationTagRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsCreateRepoAutomationTagResponse {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::new(id~ : String, name~ : String, description~ : String, version~ : String, created_at~ : String, updated_at~ : String) -> Self
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsCreateRepoAutomationTagResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationTagResponse
+pub impl @json.ToJson for AgentAutomationsCreateRepoAutomationTagResponse
+
+#derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsCreateRepoAutomationTaskRequest {
   context : String?
 }
@@ -11133,6 +11236,22 @@ pub fn AgentAutomationsCreateRepoAutomationTaskResponse::to_json(Self) -> @json.
 pub fn AgentAutomationsCreateRepoAutomationTaskResponse::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for AgentAutomationsCreateRepoAutomationTaskResponse
 pub impl @json.ToJson for AgentAutomationsCreateRepoAutomationTaskResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsDetachAutomationTagResponse {
+  automation_id : String
+  tag_ids : Array[String]
+  unavailable_tag_ids : Array[String]
+  version : String
+}
+pub fn AgentAutomationsDetachAutomationTagResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsDetachAutomationTagResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsDetachAutomationTagResponse::new(automation_id~ : String, tag_ids~ : Array[String], unavailable_tag_ids~ : Array[String], version~ : String) -> Self
+pub fn AgentAutomationsDetachAutomationTagResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsDetachAutomationTagResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsDetachAutomationTagResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsDetachAutomationTagResponse
+pub impl @json.ToJson for AgentAutomationsDetachAutomationTagResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsEditRepoAutomationRequest {
@@ -12302,6 +12421,9 @@ pub impl @json.ToJson for AgentAutomationsEditRepoAutomationRequestTriggersWorkf
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsEditRepoAutomationResponse {
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsEditRepoAutomationResponseType?
@@ -12318,7 +12440,7 @@ pub(all) struct AgentAutomationsEditRepoAutomationResponse {
 }
 pub fn AgentAutomationsEditRepoAutomationResponse::equal(Self, Self) -> Bool
 pub fn AgentAutomationsEditRepoAutomationResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AgentAutomationsEditRepoAutomationResponse::new(id~ : String, name~ : String, prompt~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsEditRepoAutomationResponseCreatedBy, enabled? : Bool, type_? : AgentAutomationsEditRepoAutomationResponseType, require_actor_write_permission? : Bool, continuous_history? : Bool, triggers? : AgentAutomationsEditRepoAutomationResponseTriggers, tools? : Array[String], model? : String, reasoning_effort? : String) -> Self
+pub fn AgentAutomationsEditRepoAutomationResponse::new(id~ : String, name~ : String, prompt~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsEditRepoAutomationResponseCreatedBy, tag_ids? : Array[String], unavailable_tag_ids? : Array[String], tag_membership_version? : String, enabled? : Bool, type_? : AgentAutomationsEditRepoAutomationResponseType, require_actor_write_permission? : Bool, continuous_history? : Bool, triggers? : AgentAutomationsEditRepoAutomationResponseTriggers, tools? : Array[String], model? : String, reasoning_effort? : String) -> Self
 pub fn AgentAutomationsEditRepoAutomationResponse::not_equal(Self, Self) -> Bool
 pub fn AgentAutomationsEditRepoAutomationResponse::to_json(Self) -> @json.Json
 pub fn AgentAutomationsEditRepoAutomationResponse::to_repr(Self) -> @debug.Repr
@@ -14781,6 +14903,9 @@ pub impl @json.ToJson for AgentAutomationsGetAutomationRevisionResponseSnapshotT
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsGetRepoAutomationResponse {
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsGetRepoAutomationResponseType?
@@ -14797,7 +14922,7 @@ pub(all) struct AgentAutomationsGetRepoAutomationResponse {
 }
 pub fn AgentAutomationsGetRepoAutomationResponse::equal(Self, Self) -> Bool
 pub fn AgentAutomationsGetRepoAutomationResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AgentAutomationsGetRepoAutomationResponse::new(id~ : String, name~ : String, prompt~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsGetRepoAutomationResponseCreatedBy, enabled? : Bool, type_? : AgentAutomationsGetRepoAutomationResponseType, require_actor_write_permission? : Bool, continuous_history? : Bool, triggers? : AgentAutomationsGetRepoAutomationResponseTriggers, tools? : Array[String], model? : String, reasoning_effort? : String) -> Self
+pub fn AgentAutomationsGetRepoAutomationResponse::new(id~ : String, name~ : String, prompt~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsGetRepoAutomationResponseCreatedBy, tag_ids? : Array[String], unavailable_tag_ids? : Array[String], tag_membership_version? : String, enabled? : Bool, type_? : AgentAutomationsGetRepoAutomationResponseType, require_actor_write_permission? : Bool, continuous_history? : Bool, triggers? : AgentAutomationsGetRepoAutomationResponseTriggers, tools? : Array[String], model? : String, reasoning_effort? : String) -> Self
 pub fn AgentAutomationsGetRepoAutomationResponse::not_equal(Self, Self) -> Bool
 pub fn AgentAutomationsGetRepoAutomationResponse::to_json(Self) -> @json.Json
 pub fn AgentAutomationsGetRepoAutomationResponse::to_repr(Self) -> @debug.Repr
@@ -15975,6 +16100,24 @@ pub fn AgentAutomationsGetRepoAutomationResponseType::to_json(Self) -> @json.Jso
 pub fn AgentAutomationsGetRepoAutomationResponseType::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for AgentAutomationsGetRepoAutomationResponseType
 pub impl @json.ToJson for AgentAutomationsGetRepoAutomationResponseType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsGetRepoAutomationTagResponse {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+pub fn AgentAutomationsGetRepoAutomationTagResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsGetRepoAutomationTagResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsGetRepoAutomationTagResponse::new(id~ : String, name~ : String, description~ : String, version~ : String, created_at~ : String, updated_at~ : String) -> Self
+pub fn AgentAutomationsGetRepoAutomationTagResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsGetRepoAutomationTagResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsGetRepoAutomationTagResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsGetRepoAutomationTagResponse
+pub impl @json.ToJson for AgentAutomationsGetRepoAutomationTagResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsListAutomationRevisionsResponse {
@@ -18696,6 +18839,38 @@ pub fn AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItem
 pub impl @json.FromJson for AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaString
 pub impl @json.ToJson for AgentAutomationsListAvailableRepoAutomationTriggersResponseItemFieldsItemSchemaString
 
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsListRepoAutomationTagsResponse {
+  tags : Array[AgentAutomationsListRepoAutomationTagsResponseTagsItem]
+  total_count : Int32
+}
+pub fn AgentAutomationsListRepoAutomationTagsResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsListRepoAutomationTagsResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsListRepoAutomationTagsResponse::new(tags~ : Array[AgentAutomationsListRepoAutomationTagsResponseTagsItem], total_count~ : Int32) -> Self
+pub fn AgentAutomationsListRepoAutomationTagsResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsListRepoAutomationTagsResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsListRepoAutomationTagsResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsListRepoAutomationTagsResponse
+pub impl @json.ToJson for AgentAutomationsListRepoAutomationTagsResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsListRepoAutomationTagsResponseTagsItem {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::equal(Self, Self) -> Bool
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::new(id~ : String, name~ : String, description~ : String, version~ : String, created_at~ : String, updated_at~ : String) -> Self
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::to_json(Self) -> @json.Json
+pub fn AgentAutomationsListRepoAutomationTagsResponseTagsItem::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsListRepoAutomationTagsResponseTagsItem
+pub impl @json.ToJson for AgentAutomationsListRepoAutomationTagsResponseTagsItem
+
 #non_exhaustive
 #derive(Eq, @debug.Debug)
 pub(all) enum AgentAutomationsListRepoAutomationTasksDirection {
@@ -18918,6 +19093,9 @@ pub impl @json.ToJson for AgentAutomationsListRepoAutomationsResponse
 pub(all) struct AgentAutomationsListRepoAutomationsResponseAutomationsItem {
   tools : Array[String]?
   id : String
+  tag_ids : Array[String]?
+  unavailable_tag_ids : Array[String]?
+  tag_membership_version : String?
   name : String
   enabled : Bool?
   type_ : AgentAutomationsListRepoAutomationsResponseAutomationsItemType?
@@ -18931,7 +19109,7 @@ pub(all) struct AgentAutomationsListRepoAutomationsResponseAutomationsItem {
 }
 pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::equal(Self, Self) -> Bool
 pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::new(id~ : String, name~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsListRepoAutomationsResponseAutomationsItemCreatedBy, tools? : Array[String], enabled? : Bool, type_? : AgentAutomationsListRepoAutomationsResponseAutomationsItemType, require_actor_write_permission? : Bool, model? : String, reasoning_effort? : String, triggers? : AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers) -> Self
+pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::new(id~ : String, name~ : String, created_at~ : String, updated_at~ : String, created_by~ : AgentAutomationsListRepoAutomationsResponseAutomationsItemCreatedBy, tools? : Array[String], tag_ids? : Array[String], unavailable_tag_ids? : Array[String], tag_membership_version? : String, enabled? : Bool, type_? : AgentAutomationsListRepoAutomationsResponseAutomationsItemType, require_actor_write_permission? : Bool, model? : String, reasoning_effort? : String, triggers? : AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers) -> Self
 pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::not_equal(Self, Self) -> Bool
 pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::to_json(Self) -> @json.Json
 pub fn AgentAutomationsListRepoAutomationsResponseAutomationsItem::to_repr(Self) -> @debug.Repr
@@ -20124,6 +20302,39 @@ pub fn AgentAutomationsListRepoAutomationsType::to_json(Self) -> @json.Json
 pub fn AgentAutomationsListRepoAutomationsType::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for AgentAutomationsListRepoAutomationsType
 pub impl @json.ToJson for AgentAutomationsListRepoAutomationsType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsUpdateRepoAutomationTagRequest {
+  name : String?
+  description : String?
+  expected_tag_version : String
+}
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::equal(Self, Self) -> Bool
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::new(expected_tag_version~ : String, name? : String, description? : String) -> Self
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::to_json(Self) -> @json.Json
+pub fn AgentAutomationsUpdateRepoAutomationTagRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsUpdateRepoAutomationTagRequest
+pub impl @json.ToJson for AgentAutomationsUpdateRepoAutomationTagRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsUpdateRepoAutomationTagResponse {
+  id : String
+  name : String
+  description : String
+  version : String
+  created_at : String
+  updated_at : String
+}
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::new(id~ : String, name~ : String, description~ : String, version~ : String, created_at~ : String, updated_at~ : String) -> Self
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsUpdateRepoAutomationTagResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsUpdateRepoAutomationTagResponse
+pub impl @json.ToJson for AgentAutomationsUpdateRepoAutomationTagResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentMergeGetAgentMergeEnrollmentResponse {
@@ -49454,15 +49665,31 @@ pub(all) struct ReposCreateForAuthenticatedUserRequest {
   merge_commit_message : ReposCreateForAuthenticatedUserRequestMergeCommitMessage?
   has_downloads : Bool?
   is_template : Bool?
+  hash_algorithm : ReposCreateForAuthenticatedUserRequestHashAlgorithm?
 }
 pub fn ReposCreateForAuthenticatedUserRequest::equal(Self, Self) -> Bool
 pub fn ReposCreateForAuthenticatedUserRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ReposCreateForAuthenticatedUserRequest::new(name~ : String, description? : String, homepage? : String, private? : Bool, has_issues? : Bool, has_projects? : Bool, has_wiki? : Bool, has_discussions? : Bool, team_id? : Int32, auto_init? : Bool, gitignore_template? : String, license_template? : String, allow_squash_merge? : Bool, allow_merge_commit? : Bool, allow_rebase_merge? : Bool, allow_auto_merge? : Bool, delete_branch_on_merge? : Bool, squash_merge_commit_title? : ReposCreateForAuthenticatedUserRequestSquashMergeCommitTitle, squash_merge_commit_message? : ReposCreateForAuthenticatedUserRequestSquashMergeCommitMessage, merge_commit_title? : ReposCreateForAuthenticatedUserRequestMergeCommitTitle, merge_commit_message? : ReposCreateForAuthenticatedUserRequestMergeCommitMessage, has_downloads? : Bool, is_template? : Bool) -> Self
+pub fn ReposCreateForAuthenticatedUserRequest::new(name~ : String, description? : String, homepage? : String, private? : Bool, has_issues? : Bool, has_projects? : Bool, has_wiki? : Bool, has_discussions? : Bool, team_id? : Int32, auto_init? : Bool, gitignore_template? : String, license_template? : String, allow_squash_merge? : Bool, allow_merge_commit? : Bool, allow_rebase_merge? : Bool, allow_auto_merge? : Bool, delete_branch_on_merge? : Bool, squash_merge_commit_title? : ReposCreateForAuthenticatedUserRequestSquashMergeCommitTitle, squash_merge_commit_message? : ReposCreateForAuthenticatedUserRequestSquashMergeCommitMessage, merge_commit_title? : ReposCreateForAuthenticatedUserRequestMergeCommitTitle, merge_commit_message? : ReposCreateForAuthenticatedUserRequestMergeCommitMessage, has_downloads? : Bool, is_template? : Bool, hash_algorithm? : ReposCreateForAuthenticatedUserRequestHashAlgorithm) -> Self
 pub fn ReposCreateForAuthenticatedUserRequest::not_equal(Self, Self) -> Bool
 pub fn ReposCreateForAuthenticatedUserRequest::to_json(Self) -> @json.Json
 pub fn ReposCreateForAuthenticatedUserRequest::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ReposCreateForAuthenticatedUserRequest
 pub impl @json.ToJson for ReposCreateForAuthenticatedUserRequest
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum ReposCreateForAuthenticatedUserRequestHashAlgorithm {
+  Sha1
+  Sha256
+  Custom(String)
+}
+pub fn ReposCreateForAuthenticatedUserRequestHashAlgorithm::equal(Self, Self) -> Bool
+pub fn ReposCreateForAuthenticatedUserRequestHashAlgorithm::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ReposCreateForAuthenticatedUserRequestHashAlgorithm::not_equal(Self, Self) -> Bool
+pub fn ReposCreateForAuthenticatedUserRequestHashAlgorithm::to_json(Self) -> @json.Json
+pub fn ReposCreateForAuthenticatedUserRequestHashAlgorithm::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ReposCreateForAuthenticatedUserRequestHashAlgorithm
+pub impl @json.ToJson for ReposCreateForAuthenticatedUserRequestHashAlgorithm
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
@@ -49567,16 +49794,32 @@ pub(all) struct ReposCreateInOrgRequest {
   squash_merge_commit_message : ReposCreateInOrgRequestSquashMergeCommitMessage?
   merge_commit_title : ReposCreateInOrgRequestMergeCommitTitle?
   merge_commit_message : ReposCreateInOrgRequestMergeCommitMessage?
+  hash_algorithm : ReposCreateInOrgRequestHashAlgorithm?
   custom_properties : @json.Json?
 }
 pub fn ReposCreateInOrgRequest::equal(Self, Self) -> Bool
 pub fn ReposCreateInOrgRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ReposCreateInOrgRequest::new(name~ : String, description? : String, homepage? : String, private? : Bool, visibility? : ReposCreateInOrgRequestVisibility, has_issues? : Bool, has_projects? : Bool, has_wiki? : Bool, has_downloads? : Bool, is_template? : Bool, team_id? : Int32, auto_init? : Bool, gitignore_template? : String, license_template? : String, allow_squash_merge? : Bool, allow_merge_commit? : Bool, allow_rebase_merge? : Bool, allow_auto_merge? : Bool, delete_branch_on_merge? : Bool, use_squash_pr_title_as_default? : Bool, squash_merge_commit_title? : ReposCreateInOrgRequestSquashMergeCommitTitle, squash_merge_commit_message? : ReposCreateInOrgRequestSquashMergeCommitMessage, merge_commit_title? : ReposCreateInOrgRequestMergeCommitTitle, merge_commit_message? : ReposCreateInOrgRequestMergeCommitMessage, custom_properties? : @json.Json) -> Self
+pub fn ReposCreateInOrgRequest::new(name~ : String, description? : String, homepage? : String, private? : Bool, visibility? : ReposCreateInOrgRequestVisibility, has_issues? : Bool, has_projects? : Bool, has_wiki? : Bool, has_downloads? : Bool, is_template? : Bool, team_id? : Int32, auto_init? : Bool, gitignore_template? : String, license_template? : String, allow_squash_merge? : Bool, allow_merge_commit? : Bool, allow_rebase_merge? : Bool, allow_auto_merge? : Bool, delete_branch_on_merge? : Bool, use_squash_pr_title_as_default? : Bool, squash_merge_commit_title? : ReposCreateInOrgRequestSquashMergeCommitTitle, squash_merge_commit_message? : ReposCreateInOrgRequestSquashMergeCommitMessage, merge_commit_title? : ReposCreateInOrgRequestMergeCommitTitle, merge_commit_message? : ReposCreateInOrgRequestMergeCommitMessage, hash_algorithm? : ReposCreateInOrgRequestHashAlgorithm, custom_properties? : @json.Json) -> Self
 pub fn ReposCreateInOrgRequest::not_equal(Self, Self) -> Bool
 pub fn ReposCreateInOrgRequest::to_json(Self) -> @json.Json
 pub fn ReposCreateInOrgRequest::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ReposCreateInOrgRequest
 pub impl @json.ToJson for ReposCreateInOrgRequest
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum ReposCreateInOrgRequestHashAlgorithm {
+  Sha1
+  Sha256
+  Custom(String)
+}
+pub fn ReposCreateInOrgRequestHashAlgorithm::equal(Self, Self) -> Bool
+pub fn ReposCreateInOrgRequestHashAlgorithm::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ReposCreateInOrgRequestHashAlgorithm::not_equal(Self, Self) -> Bool
+pub fn ReposCreateInOrgRequestHashAlgorithm::to_json(Self) -> @json.Json
+pub fn ReposCreateInOrgRequestHashAlgorithm::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ReposCreateInOrgRequestHashAlgorithm
+pub impl @json.ToJson for ReposCreateInOrgRequestHashAlgorithm
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
