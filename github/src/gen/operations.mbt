@@ -278,6 +278,198 @@ pub fn agent_automations_list_automations_decode(
 
 ///|
 ///
+/// List automation tags in a repository
+pub fn agent_automations_list_repo_automation_tags_request(
+  owner : String,
+  repo : String,
+  page? : Int32,
+  per_page? : Int32,
+) -> @http.Request {
+  let mut url = "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automation-tags"
+  match page {
+    Option::Some(value) =>
+      url = @http.append_query(url, "page", parameter_value(value))
+    Option::None => ()
+  }
+  match per_page {
+    Option::Some(value) =>
+      url = @http.append_query(url, "per_page", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/list-repo-automation-tags response.
+pub fn agent_automations_list_repo_automation_tags_decode_json(
+  value : Json,
+) -> AgentAutomationsListRepoAutomationTagsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/list-repo-automation-tags response.
+pub fn agent_automations_list_repo_automation_tags_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsListRepoAutomationTagsResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Create an automation tag in a repository
+pub fn agent_automations_create_repo_automation_tag_request(
+  owner : String,
+  repo : String,
+  body : AgentAutomationsCreateRepoAutomationTagRequest,
+) -> @http.Request {
+  @http.Request::post(
+    "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automation-tags",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/create-repo-automation-tag response.
+pub fn agent_automations_create_repo_automation_tag_decode_json(
+  value : Json,
+) -> AgentAutomationsCreateRepoAutomationTagResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/create-repo-automation-tag response.
+pub fn agent_automations_create_repo_automation_tag_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsCreateRepoAutomationTagResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Get an automation tag in a repository
+pub fn agent_automations_get_repo_automation_tag_request(
+  owner : String,
+  repo : String,
+  tag_id : String,
+) -> @http.Request {
+  @http.Request::get(
+    "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automation-tags/" +
+    @http.percent_encode(parameter_value(tag_id)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/get-repo-automation-tag response.
+pub fn agent_automations_get_repo_automation_tag_decode_json(
+  value : Json,
+) -> AgentAutomationsGetRepoAutomationTagResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/get-repo-automation-tag response.
+pub fn agent_automations_get_repo_automation_tag_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsGetRepoAutomationTagResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Update an automation tag in a repository
+pub fn agent_automations_update_repo_automation_tag_request(
+  owner : String,
+  repo : String,
+  tag_id : String,
+  body : AgentAutomationsUpdateRepoAutomationTagRequest,
+) -> @http.Request {
+  @http.Request::patch(
+    "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automation-tags/" +
+    @http.percent_encode(parameter_value(tag_id)),
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/update-repo-automation-tag response.
+pub fn agent_automations_update_repo_automation_tag_decode_json(
+  value : Json,
+) -> AgentAutomationsUpdateRepoAutomationTagResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/update-repo-automation-tag response.
+pub fn agent_automations_update_repo_automation_tag_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsUpdateRepoAutomationTagResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Delete an automation tag in a repository The caller handles the response as @http.Response.
+pub fn agent_automations_delete_repo_automation_tag_request(
+  owner : String,
+  repo : String,
+  tag_id : String,
+  expected_tag_version : String,
+) -> @http.Request {
+  let mut url = "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automation-tags/" +
+    @http.percent_encode(parameter_value(tag_id))
+  url = @http.append_query(
+    url,
+    "expected_tag_version",
+    parameter_value(expected_tag_version),
+  )
+  @http.Request::delete(url)
+}
+
+///|
+///
 /// List automations for a repository
 pub fn agent_automations_list_repo_automations_request(
   owner : String,
@@ -285,6 +477,8 @@ pub fn agent_automations_list_repo_automations_request(
   page? : Int32,
   per_page? : Int32,
   type_? : AgentAutomationsListRepoAutomationsType,
+  tag_id? : String,
+  is_tag_membership_included? : Bool,
 ) -> @http.Request {
   let mut url = "/agents/repos/" +
     @http.percent_encode(parameter_value(owner)) +
@@ -304,6 +498,20 @@ pub fn agent_automations_list_repo_automations_request(
   match type_ {
     Option::Some(value) =>
       url = @http.append_query(url, "type", parameter_value(value))
+    Option::None => ()
+  }
+  match tag_id {
+    Option::Some(value) =>
+      url = @http.append_query(url, "tag_id", parameter_value(value))
+    Option::None => ()
+  }
+  match is_tag_membership_included {
+    Option::Some(value) =>
+      url = @http.append_query(
+        url,
+        "is_tag_membership_included",
+        parameter_value(value),
+      )
     Option::None => ()
   }
   @http.Request::get(url)
@@ -453,15 +661,24 @@ pub fn agent_automations_get_repo_automation_request(
   owner : String,
   repo : String,
   automation_id : String,
+  is_tag_membership_included? : Bool,
 ) -> @http.Request {
-  @http.Request::get(
-    "/agents/repos/" +
+  let mut url = "/agents/repos/" +
     @http.percent_encode(parameter_value(owner)) +
     "/" +
     @http.percent_encode(parameter_value(repo)) +
     "/automations/" +
-    @http.percent_encode(parameter_value(automation_id)),
-  )
+    @http.percent_encode(parameter_value(automation_id))
+  match is_tag_membership_included {
+    Option::Some(value) =>
+      url = @http.append_query(
+        url,
+        "is_tag_membership_included",
+        parameter_value(value),
+      )
+    Option::None => ()
+  }
+  @http.Request::get(url)
 }
 
 ///|
@@ -629,6 +846,98 @@ pub fn agent_automations_get_automation_revision_decode(
   body : Bytes,
 ) -> Result[
   AgentAutomationsGetAutomationRevisionResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Attach an automation tag
+pub fn agent_automations_attach_automation_tag_request(
+  owner : String,
+  repo : String,
+  automation_id : String,
+  tag_id : String,
+  body : AgentAutomationsAttachAutomationTagRequest,
+) -> @http.Request {
+  @http.Request::put(
+    "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automations/" +
+    @http.percent_encode(parameter_value(automation_id)) +
+    "/tags/" +
+    @http.percent_encode(parameter_value(tag_id)),
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/attach-automation-tag response.
+pub fn agent_automations_attach_automation_tag_decode_json(
+  value : Json,
+) -> AgentAutomationsAttachAutomationTagResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/attach-automation-tag response.
+pub fn agent_automations_attach_automation_tag_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsAttachAutomationTagResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Detach an automation tag
+pub fn agent_automations_detach_automation_tag_request(
+  owner : String,
+  repo : String,
+  automation_id : String,
+  tag_id : String,
+  expected_tag_membership_version : String,
+) -> @http.Request {
+  let mut url = "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automations/" +
+    @http.percent_encode(parameter_value(automation_id)) +
+    "/tags/" +
+    @http.percent_encode(parameter_value(tag_id))
+  url = @http.append_query(
+    url,
+    "expected_tag_membership_version",
+    parameter_value(expected_tag_membership_version),
+  )
+  @http.Request::delete(url)
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/detach-automation-tag response.
+pub fn agent_automations_detach_automation_tag_decode_json(
+  value : Json,
+) -> AgentAutomationsDetachAutomationTagResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/detach-automation-tag response.
+pub fn agent_automations_detach_automation_tag_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsDetachAutomationTagResponse,
   @client.ResponseFailure,
 ] {
   decode_response(head, body)
