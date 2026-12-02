@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Regenerated from the upstream spec fetched 2026-12-02** (sha256 `b0135b67f896`). Changes are batched for the next weekly release; see the generated interface diff.
+
 ## [0.1.2] - 2026-11-23
 
 ### Changed
