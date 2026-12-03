@@ -26543,12 +26543,60 @@ pub impl @json.FromJson for ActionsRuleRestrictActionEvents with fn from_json(
 
 ///|
 ///
+/// > [!NOTE] > `require_lockfile` is in beta and subject to change. Require workflows to use a lockfile.
+#derive(Eq, @debug.Debug)
+pub(all) struct ActionsRuleRequireLockfile {
+  type_ : String
+}
+
+///|
+pub extend ActionsRuleRequireLockfile with Eq::{equal, not_equal}
+
+///|
+pub extend ActionsRuleRequireLockfile with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ActionsRuleRequireLockfile with omitted optional fields absent.
+pub fn ActionsRuleRequireLockfile::new(
+  type_~ : String,
+) -> ActionsRuleRequireLockfile {
+  { type_, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ActionsRuleRequireLockfile with ToJson::{to_json}
+
+///|
+pub impl ToJson for ActionsRuleRequireLockfile with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().field("type", self.type_).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend ActionsRuleRequireLockfile with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ActionsRuleRequireLockfile with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { type_: required_field(obj, "type", path), }
+}
+
+///|
+///
 /// An actions rule.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
 pub(all) enum ActionsRule {
   RestrictActionsActors(ActionsRuleRestrictActionsActors)
   RestrictActionEvents(ActionsRuleRestrictActionEvents)
+  RequireLockfile(ActionsRuleRequireLockfile)
   Unknown(String, Json)
 }
 
@@ -26568,6 +26616,7 @@ pub impl ToJson for ActionsRule with fn to_json(self) {
   match self {
     ActionsRule::RestrictActionsActors(value) => @json.Json::Json(value)
     ActionsRule::RestrictActionEvents(value) => @json.Json::Json(value)
+    ActionsRule::RequireLockfile(value) => @json.Json::Json(value)
     ActionsRule::Unknown(_, value) => value
   }
 }
@@ -26586,6 +26635,8 @@ pub impl @json.FromJson for ActionsRule with fn from_json(value, path) {
       ActionsRule::RestrictActionsActors(@json.from_json(value, path~))
     "restrict_action_events" =>
       ActionsRule::RestrictActionEvents(@json.from_json(value, path~))
+    "require_lockfile" =>
+      ActionsRule::RequireLockfile(@json.from_json(value, path~))
     other => ActionsRule::Unknown(other, value)
   }
 }

@@ -7992,6 +7992,7 @@ pub impl @json.ToJson for ActionsReviewPendingDeploymentsForRunRequestState
 pub(all) enum ActionsRule {
   RestrictActionsActors(ActionsRuleRestrictActionsActors)
   RestrictActionEvents(ActionsRuleRestrictActionEvents)
+  RequireLockfile(ActionsRuleRequireLockfile)
   Unknown(String, @json.Json)
 }
 pub fn ActionsRule::equal(Self, Self) -> Bool
@@ -8036,6 +8037,19 @@ pub fn ActionsRuleParamsActorType::to_json(Self) -> @json.Json
 pub fn ActionsRuleParamsActorType::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ActionsRuleParamsActorType
 pub impl @json.ToJson for ActionsRuleParamsActorType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ActionsRuleRequireLockfile {
+  type_ : String
+}
+pub fn ActionsRuleRequireLockfile::equal(Self, Self) -> Bool
+pub fn ActionsRuleRequireLockfile::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ActionsRuleRequireLockfile::new(type_~ : String) -> Self
+pub fn ActionsRuleRequireLockfile::not_equal(Self, Self) -> Bool
+pub fn ActionsRuleRequireLockfile::to_json(Self) -> @json.Json
+pub fn ActionsRuleRequireLockfile::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ActionsRuleRequireLockfile
+pub impl @json.ToJson for ActionsRuleRequireLockfile
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ActionsRuleRestrictActionEvents {
