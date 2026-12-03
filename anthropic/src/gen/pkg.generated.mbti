@@ -2637,6 +2637,17 @@ pub impl @json.FromJson for OrganizationOnHoldErrorDetails
 pub impl @json.ToJson for OrganizationOnHoldErrorDetails
 
 #derive(Eq, @debug.Debug)
+pub(all) struct OrganizationUrlFetchDisabledErrorDetails {
+}
+pub fn OrganizationUrlFetchDisabledErrorDetails::equal(Self, Self) -> Bool
+pub fn OrganizationUrlFetchDisabledErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn OrganizationUrlFetchDisabledErrorDetails::not_equal(Self, Self) -> Bool
+pub fn OrganizationUrlFetchDisabledErrorDetails::to_json(Self) -> @json.Json
+pub fn OrganizationUrlFetchDisabledErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for OrganizationUrlFetchDisabledErrorDetails
+pub impl @json.ToJson for OrganizationUrlFetchDisabledErrorDetails
+
+#derive(Eq, @debug.Debug)
 pub(all) struct OutputConfig {
   effort : @jsonkit.Presence[EffortLevel]
   format : @jsonkit.Presence[JsonOutputFormat]
