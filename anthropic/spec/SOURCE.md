@@ -1,9 +1,9 @@
 # anthropic.json
 
 - Source: https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/scripts/mock-spec.json.gz
-- Fetched: 2026-12-01
-- sha256: cc9b3d53f8d3cbdac4e47f02c4f0c77bf2c46ebd3580bc01802393876825cb9c
-- sha256 (gzip as downloaded): 590a4f93d266353b4d5016bb940182f05fc6b8dc17599b69b3b0bb6c61a218bd
+- Fetched: 2026-12-03
+- sha256: ce7b4541f81d1b4faee89fe796938fdb74c12934116361e33bc41efbb8b1311d
+- sha256 (gzip as downloaded): e42b5f657a8b34e6e02f54fc011cea4ff07d9a6bbef56137f84c4178650bd1fe
 - OpenAPI version: 3.1.0 (info has no version field; the file follows the SDK releases)
 
 The downloaded source is gunzipped, byte for byte, before vendoring.

@@ -23923,6 +23923,48 @@ pub impl @json.FromJson for OrganizationOnHoldErrorDetails with fn from_json(
 
 ///|
 ///
+/// Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+#derive(Eq, @debug.Debug)
+pub(all) struct OrganizationUrlFetchDisabledErrorDetails {}
+
+///|
+pub extend OrganizationUrlFetchDisabledErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend OrganizationUrlFetchDisabledErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend OrganizationUrlFetchDisabledErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for OrganizationUrlFetchDisabledErrorDetails with fn to_json(
+  _self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "organization_url_fetch_disabled")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend OrganizationUrlFetchDisabledErrorDetails with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for OrganizationUrlFetchDisabledErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  OrganizationUrlFetchDisabledErrorDetails::{ }
+}
+
+///|
+///
 /// The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 #derive(Eq, @debug.Debug)
 pub(all) struct RampLimitExceededErrorDetails {}
@@ -24139,7 +24181,7 @@ pub impl @json.FromJson for SkillReadBlockedUndecryptableErrorDetails with fn fr
 
 ///|
 ///
-/// This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+/// This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 #derive(Eq, @debug.Debug)
 pub(all) struct StorageNotReadyErrorDetails {}
 
