@@ -145,534 +145,144 @@ fn[T : @json.FromJson] decode_optional_json_map(
 
 ///|
 ///
-/// Identifier for a part within a `GroundingPassage`.
+/// Information about a single recognized word.
 #derive(Eq, @debug.Debug)
-pub(all) struct GroundingPassageId {
-  passage_id : String?
-  part_index : Int32?
+pub(all) struct WordInfo {
+  start_offset : String?
+  end_offset : String?
+  word : String?
 }
 
 ///|
-pub extend GroundingPassageId with Eq::{equal, not_equal}
+pub extend WordInfo with Eq::{equal, not_equal}
 
 ///|
-pub extend GroundingPassageId with @debug.Debug::{to_repr}
+pub extend WordInfo with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a GroundingPassageId with omitted optional fields absent.
-pub fn GroundingPassageId::new(
-  passage_id? : String,
-  part_index? : Int32,
-) -> GroundingPassageId {
-  { passage_id, part_index, }
+/// Creates a WordInfo with omitted optional fields absent.
+pub fn WordInfo::new(
+  start_offset? : String,
+  end_offset? : String,
+  word? : String,
+) -> WordInfo {
+  { start_offset, end_offset, word, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend GroundingPassageId with ToJson::{to_json}
+pub extend WordInfo with ToJson::{to_json}
 
 ///|
-pub impl ToJson for GroundingPassageId with fn to_json(self) {
+pub impl ToJson for WordInfo with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("passageId", self.passage_id)
-  .opt("partIndex", self.part_index)
+  .opt("startOffset", self.start_offset)
+  .opt("endOffset", self.end_offset)
+  .opt("word", self.word)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend GroundingPassageId with @json.FromJson::{from_json}
+pub extend WordInfo with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for GroundingPassageId with fn from_json(value, path) {
+pub impl @json.FromJson for WordInfo with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    passage_id: @sdkjson.opt_field(obj, "passageId", path),
-    part_index: @sdkjson.opt_field(obj, "partIndex", path),
+    start_offset: @sdkjson.opt_field(obj, "startOffset", path),
+    end_offset: @sdkjson.opt_field(obj, "endOffset", path),
+    word: @sdkjson.opt_field(obj, "word", path),
   }
 }
 
 ///|
 ///
-/// Identifier for a `Chunk` retrieved via Semantic Retriever specified in the `GenerateAnswerRequest` using `SemanticRetrieverConfig`.
+/// The transcription of an audio part. For multi-speaker audio, each speaker segment is a separate Part with its own AudioTranscription carrying the speaker_label.
 #derive(Eq, @debug.Debug)
-pub(all) struct SemanticRetrieverChunk {
-  chunk : String?
-  source : String?
+pub(all) struct AudioTranscription {
+  words : Array[WordInfo]?
+  speaker_label : String?
+  text : String?
 }
 
 ///|
-pub extend SemanticRetrieverChunk with Eq::{equal, not_equal}
+pub extend AudioTranscription with Eq::{equal, not_equal}
 
 ///|
-pub extend SemanticRetrieverChunk with @debug.Debug::{to_repr}
+pub extend AudioTranscription with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a SemanticRetrieverChunk with omitted optional fields absent.
-pub fn SemanticRetrieverChunk::new(
-  chunk? : String,
-  source? : String,
-) -> SemanticRetrieverChunk {
-  { chunk, source, }
+/// Creates a AudioTranscription with omitted optional fields absent.
+pub fn AudioTranscription::new(
+  words? : Array[WordInfo],
+  speaker_label? : String,
+  text? : String,
+) -> AudioTranscription {
+  { words, speaker_label, text, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend SemanticRetrieverChunk with ToJson::{to_json}
+pub extend AudioTranscription with ToJson::{to_json}
 
 ///|
-pub impl ToJson for SemanticRetrieverChunk with fn to_json(self) {
+pub impl ToJson for AudioTranscription with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("chunk", self.chunk)
-  .opt("source", self.source)
+  .opt("words", self.words)
+  .opt("speakerLabel", self.speaker_label)
+  .opt("text", self.text)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend SemanticRetrieverChunk with @json.FromJson::{from_json}
+pub extend AudioTranscription with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for SemanticRetrieverChunk with fn from_json(
-  value,
-  path,
-) {
+pub impl @json.FromJson for AudioTranscription with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    chunk: @sdkjson.opt_field(obj, "chunk", path),
-    source: @sdkjson.opt_field(obj, "source", path),
+    words: @sdkjson.opt_field(obj, "words", path),
+    speaker_label: @sdkjson.opt_field(obj, "speakerLabel", path),
+    text: @sdkjson.opt_field(obj, "text", path),
   }
 }
 
 ///|
 ///
-/// Identifier for the source contributing to this attribution.
-#derive(Eq, @debug.Debug)
-pub(all) struct AttributionSourceId {
-  grounding_passage : GroundingPassageId?
-  semantic_retriever_chunk : SemanticRetrieverChunk?
-}
-
-///|
-pub extend AttributionSourceId with Eq::{equal, not_equal}
-
-///|
-pub extend AttributionSourceId with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a AttributionSourceId with omitted optional fields absent.
-pub fn AttributionSourceId::new(
-  grounding_passage? : GroundingPassageId,
-  semantic_retriever_chunk? : SemanticRetrieverChunk,
-) -> AttributionSourceId {
-  { grounding_passage, semantic_retriever_chunk, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend AttributionSourceId with ToJson::{to_json}
-
-///|
-pub impl ToJson for AttributionSourceId with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("groundingPassage", self.grounding_passage)
-  .opt("semanticRetrieverChunk", self.semantic_retriever_chunk)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend AttributionSourceId with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for AttributionSourceId with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    grounding_passage: @sdkjson.opt_field(obj, "groundingPassage", path),
-    semantic_retriever_chunk: @sdkjson.opt_field(
-      obj, "semanticRetrieverChunk", path,
-    ),
-  }
-}
-
-///|
-///
-/// Optional. Controls text normalization before speech synthesis. Enum values: TEXT_NORMALIZATION_UNSPECIFIED: Unspecified text normalization mode. Defaults to `AUTO`.; AUTO: Automatically determines whether to apply text normalization based on the model and speech mode.; ENABLED: Enables text normalization for numbers, currencies, dates, and units.; DISABLED: Disables text normalization for pre-normalized or phonetic inputs.
+/// The mode of the predictor to be used in dynamic retrieval. Enum values: MODE_UNSPECIFIED: Always trigger retrieval.; MODE_DYNAMIC: Run retrieval only when system decides it is necessary.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
-pub(all) enum SpeechConfigTextNormalization {
-  TEXTNORMALIZATIONUNSPECIFIED
-  AUTO
-  ENABLED
-  DISABLED
-  Custom(String)
-}
-
-///|
-pub extend SpeechConfigTextNormalization with Eq::{equal, not_equal}
-
-///|
-pub extend SpeechConfigTextNormalization with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend SpeechConfigTextNormalization with ToJson::{to_json}
-
-///|
-pub impl ToJson for SpeechConfigTextNormalization with fn to_json(self) {
-  let raw = match self {
-    SpeechConfigTextNormalization::TEXTNORMALIZATIONUNSPECIFIED =>
-      "TEXT_NORMALIZATION_UNSPECIFIED"
-    SpeechConfigTextNormalization::AUTO => "AUTO"
-    SpeechConfigTextNormalization::ENABLED => "ENABLED"
-    SpeechConfigTextNormalization::DISABLED => "DISABLED"
-    SpeechConfigTextNormalization::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend SpeechConfigTextNormalization with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SpeechConfigTextNormalization with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "TEXT_NORMALIZATION_UNSPECIFIED" =>
-          Option::Some(
-            SpeechConfigTextNormalization::TEXTNORMALIZATIONUNSPECIFIED,
-          )
-        "AUTO" => Option::Some(SpeechConfigTextNormalization::AUTO)
-        "ENABLED" => Option::Some(SpeechConfigTextNormalization::ENABLED)
-        "DISABLED" => Option::Some(SpeechConfigTextNormalization::DISABLED)
-        _ => Option::None
-      }
-    },
-    raw => SpeechConfigTextNormalization::Custom(raw),
-  )
-}
-
-///|
-///
-/// The configuration for the prebuilt speaker to use.
-#derive(Eq, @debug.Debug)
-pub(all) struct PrebuiltVoiceConfig {
-  voice_name : String?
-}
-
-///|
-pub extend PrebuiltVoiceConfig with Eq::{equal, not_equal}
-
-///|
-pub extend PrebuiltVoiceConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a PrebuiltVoiceConfig with omitted optional fields absent.
-pub fn PrebuiltVoiceConfig::new(voice_name? : String) -> PrebuiltVoiceConfig {
-  { voice_name, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend PrebuiltVoiceConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for PrebuiltVoiceConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("voiceName", self.voice_name).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend PrebuiltVoiceConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for PrebuiltVoiceConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { voice_name: @sdkjson.opt_field(obj, "voiceName", path), }
-}
-
-///|
-///
-/// The configuration for the voice to use.
-#derive(Eq, @debug.Debug)
-pub(all) struct VoiceConfig {
-  voice : String?
-  prebuilt_voice_config : PrebuiltVoiceConfig?
-}
-
-///|
-pub extend VoiceConfig with Eq::{equal, not_equal}
-
-///|
-pub extend VoiceConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a VoiceConfig with omitted optional fields absent.
-pub fn VoiceConfig::new(
-  voice? : String,
-  prebuilt_voice_config? : PrebuiltVoiceConfig,
-) -> VoiceConfig {
-  { voice, prebuilt_voice_config, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend VoiceConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for VoiceConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("voice", self.voice)
-  .opt("prebuiltVoiceConfig", self.prebuilt_voice_config)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend VoiceConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for VoiceConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    voice: @sdkjson.opt_field(obj, "voice", path),
-    prebuilt_voice_config: @sdkjson.opt_field(obj, "prebuiltVoiceConfig", path),
-  }
-}
-
-///|
-///
-/// The configuration for a single speaker in a multi speaker setup.
-#derive(Eq, @debug.Debug)
-pub(all) struct SpeakerVoiceConfig {
-  speaker : String?
-  voice_config : VoiceConfig?
-}
-
-///|
-pub extend SpeakerVoiceConfig with Eq::{equal, not_equal}
-
-///|
-pub extend SpeakerVoiceConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a SpeakerVoiceConfig with omitted optional fields absent.
-pub fn SpeakerVoiceConfig::new(
-  speaker? : String,
-  voice_config? : VoiceConfig,
-) -> SpeakerVoiceConfig {
-  { speaker, voice_config, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend SpeakerVoiceConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for SpeakerVoiceConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("speaker", self.speaker)
-  .opt("voiceConfig", self.voice_config)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend SpeakerVoiceConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SpeakerVoiceConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    speaker: @sdkjson.opt_field(obj, "speaker", path),
-    voice_config: @sdkjson.opt_field(obj, "voiceConfig", path),
-  }
-}
-
-///|
-///
-/// The configuration for the multi-speaker setup.
-#derive(Eq, @debug.Debug)
-pub(all) struct MultiSpeakerVoiceConfig {
-  speaker_voice_configs : Array[SpeakerVoiceConfig]?
-}
-
-///|
-pub extend MultiSpeakerVoiceConfig with Eq::{equal, not_equal}
-
-///|
-pub extend MultiSpeakerVoiceConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a MultiSpeakerVoiceConfig with omitted optional fields absent.
-pub fn MultiSpeakerVoiceConfig::new(
-  speaker_voice_configs? : Array[SpeakerVoiceConfig],
-) -> MultiSpeakerVoiceConfig {
-  { speaker_voice_configs, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend MultiSpeakerVoiceConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for MultiSpeakerVoiceConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("speakerVoiceConfigs", self.speaker_voice_configs)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend MultiSpeakerVoiceConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for MultiSpeakerVoiceConfig with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    speaker_voice_configs: @sdkjson.opt_field(obj, "speakerVoiceConfigs", path),
-  }
-}
-
-///|
-///
-/// Config for speech generation and transcription.
-#derive(Eq, @debug.Debug)
-pub(all) struct SpeechConfig {
-  language_code : String?
-  text_normalization : SpeechConfigTextNormalization?
-  voice_config : VoiceConfig?
-  multi_speaker_voice_config : MultiSpeakerVoiceConfig?
-}
-
-///|
-pub extend SpeechConfig with Eq::{equal, not_equal}
-
-///|
-pub extend SpeechConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a SpeechConfig with omitted optional fields absent.
-pub fn SpeechConfig::new(
-  language_code? : String,
-  text_normalization? : SpeechConfigTextNormalization,
-  voice_config? : VoiceConfig,
-  multi_speaker_voice_config? : MultiSpeakerVoiceConfig,
-) -> SpeechConfig {
-  {
-    language_code,
-    text_normalization,
-    voice_config,
-    multi_speaker_voice_config,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend SpeechConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for SpeechConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("languageCode", self.language_code)
-  .opt("textNormalization", self.text_normalization)
-  .opt("voiceConfig", self.voice_config)
-  .opt("multiSpeakerVoiceConfig", self.multi_speaker_voice_config)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend SpeechConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SpeechConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    language_code: @sdkjson.opt_field(obj, "languageCode", path),
-    text_normalization: @sdkjson.opt_field(obj, "textNormalization", path),
-    voice_config: @sdkjson.opt_field(obj, "voiceConfig", path),
-    multi_speaker_voice_config: @sdkjson.opt_field(
-      obj, "multiSpeakerVoiceConfig", path,
-    ),
-  }
-}
-
-///|
-///
-/// Status of the url retrieval. Enum values: URL_RETRIEVAL_STATUS_UNSPECIFIED: Default value. This value is unused.; URL_RETRIEVAL_STATUS_SUCCESS: Url retrieval is successful.; URL_RETRIEVAL_STATUS_ERROR: Url retrieval is failed due to error.; URL_RETRIEVAL_STATUS_PAYWALL: Url retrieval is failed because the content is behind paywall.; URL_RETRIEVAL_STATUS_UNSAFE: Url retrieval is failed because the content is unsafe.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum UrlMetadataUrlRetrievalStatus {
-  URLRETRIEVALSTATUSUNSPECIFIED
-  URLRETRIEVALSTATUSSUCCESS
-  URLRETRIEVALSTATUSERROR
-  URLRETRIEVALSTATUSPAYWALL
-  URLRETRIEVALSTATUSUNSAFE
+pub(all) enum DynamicRetrievalConfigMode {
+  MODEUNSPECIFIED
+  MODEDYNAMIC
   Unknown(String)
 }
 
 ///|
-pub extend UrlMetadataUrlRetrievalStatus with Eq::{equal, not_equal}
+pub extend DynamicRetrievalConfigMode with Eq::{equal, not_equal}
 
 ///|
-pub extend UrlMetadataUrlRetrievalStatus with @debug.Debug::{to_repr}
+pub extend DynamicRetrievalConfigMode with @debug.Debug::{to_repr}
 
 ///|
 ///
 /// Encodes this string enum as JSON.
-pub extend UrlMetadataUrlRetrievalStatus with ToJson::{to_json}
+pub extend DynamicRetrievalConfigMode with ToJson::{to_json}
 
 ///|
-pub impl ToJson for UrlMetadataUrlRetrievalStatus with fn to_json(self) {
+pub impl ToJson for DynamicRetrievalConfigMode with fn to_json(self) {
   let raw = match self {
-    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSPECIFIED =>
-      "URL_RETRIEVAL_STATUS_UNSPECIFIED"
-    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSSUCCESS =>
-      "URL_RETRIEVAL_STATUS_SUCCESS"
-    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSERROR =>
-      "URL_RETRIEVAL_STATUS_ERROR"
-    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSPAYWALL =>
-      "URL_RETRIEVAL_STATUS_PAYWALL"
-    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSAFE =>
-      "URL_RETRIEVAL_STATUS_UNSAFE"
-    UrlMetadataUrlRetrievalStatus::Unknown(raw) => raw
+    DynamicRetrievalConfigMode::MODEUNSPECIFIED => "MODE_UNSPECIFIED"
+    DynamicRetrievalConfigMode::MODEDYNAMIC => "MODE_DYNAMIC"
+    DynamicRetrievalConfigMode::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
 }
@@ -680,10 +290,10 @@ pub impl ToJson for UrlMetadataUrlRetrievalStatus with fn to_json(self) {
 ///|
 ///
 /// Decodes this string enum from JSON.
-pub extend UrlMetadataUrlRetrievalStatus with @json.FromJson::{from_json}
+pub extend DynamicRetrievalConfigMode with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for UrlMetadataUrlRetrievalStatus with fn from_json(
+pub impl @json.FromJson for DynamicRetrievalConfigMode with fn from_json(
   value,
   path,
 ) {
@@ -692,390 +302,417 @@ pub impl @json.FromJson for UrlMetadataUrlRetrievalStatus with fn from_json(
     path,
     raw => {
       match raw {
-        "URL_RETRIEVAL_STATUS_UNSPECIFIED" =>
-          Option::Some(
-            UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSPECIFIED,
-          )
-        "URL_RETRIEVAL_STATUS_SUCCESS" =>
-          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSSUCCESS)
-        "URL_RETRIEVAL_STATUS_ERROR" =>
-          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSERROR)
-        "URL_RETRIEVAL_STATUS_PAYWALL" =>
-          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSPAYWALL)
-        "URL_RETRIEVAL_STATUS_UNSAFE" =>
-          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSAFE)
+        "MODE_UNSPECIFIED" =>
+          Option::Some(DynamicRetrievalConfigMode::MODEUNSPECIFIED)
+        "MODE_DYNAMIC" => Option::Some(DynamicRetrievalConfigMode::MODEDYNAMIC)
         _ => Option::None
       }
     },
-    raw => UrlMetadataUrlRetrievalStatus::Unknown(raw),
+    raw => DynamicRetrievalConfigMode::Unknown(raw),
   )
 }
 
 ///|
 ///
-/// Context of the a single url retrieval.
+/// Describes the options to customize dynamic retrieval.
 #derive(Eq, @debug.Debug)
-pub(all) struct UrlMetadata {
-  retrieved_url : String?
-  url_retrieval_status : UrlMetadataUrlRetrievalStatus?
+pub(all) struct DynamicRetrievalConfig {
+  mode : DynamicRetrievalConfigMode?
+  dynamic_threshold : Double?
 }
 
 ///|
-pub extend UrlMetadata with Eq::{equal, not_equal}
+pub extend DynamicRetrievalConfig with Eq::{equal, not_equal}
 
 ///|
-pub extend UrlMetadata with @debug.Debug::{to_repr}
+pub extend DynamicRetrievalConfig with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a UrlMetadata with omitted optional fields absent.
-pub fn UrlMetadata::new(
-  retrieved_url? : String,
-  url_retrieval_status? : UrlMetadataUrlRetrievalStatus,
-) -> UrlMetadata {
-  { retrieved_url, url_retrieval_status, }
+/// Creates a DynamicRetrievalConfig with omitted optional fields absent.
+pub fn DynamicRetrievalConfig::new(
+  mode? : DynamicRetrievalConfigMode,
+  dynamic_threshold? : Double,
+) -> DynamicRetrievalConfig {
+  { mode, dynamic_threshold, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend UrlMetadata with ToJson::{to_json}
+pub extend DynamicRetrievalConfig with ToJson::{to_json}
 
 ///|
-pub impl ToJson for UrlMetadata with fn to_json(self) {
+pub impl ToJson for DynamicRetrievalConfig with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("retrievedUrl", self.retrieved_url)
-  .opt("urlRetrievalStatus", self.url_retrieval_status)
+  .opt("mode", self.mode)
+  .opt("dynamicThreshold", self.dynamic_threshold)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend UrlMetadata with @json.FromJson::{from_json}
+pub extend DynamicRetrievalConfig with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for UrlMetadata with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    retrieved_url: @sdkjson.opt_field(obj, "retrievedUrl", path),
-    url_retrieval_status: @sdkjson.opt_field(obj, "urlRetrievalStatus", path),
-  }
-}
-
-///|
-///
-/// Provides hints to the model about possible languages present in the audio.
-#derive(Eq, @debug.Debug)
-pub(all) struct LanguageHints {
-  language_codes : Array[String]?
-}
-
-///|
-pub extend LanguageHints with Eq::{equal, not_equal}
-
-///|
-pub extend LanguageHints with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a LanguageHints with omitted optional fields absent.
-pub fn LanguageHints::new(language_codes? : Array[String]) -> LanguageHints {
-  { language_codes, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend LanguageHints with ToJson::{to_json}
-
-///|
-pub impl ToJson for LanguageHints with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("languageCodes", self.language_codes).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend LanguageHints with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for LanguageHints with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { language_codes: @sdkjson.opt_field(obj, "languageCodes", path), }
-}
-
-///|
-///
-/// A transport that can stream HTTP requests and responses.
-#derive(Eq, @debug.Debug)
-pub(all) struct StreamableHttpTransport {
-  terminate_on_close : Bool?
-  url : String?
-  headers : Map[String, String]?
-  timeout : String?
-  sse_read_timeout : String?
-}
-
-///|
-pub extend StreamableHttpTransport with Eq::{equal, not_equal}
-
-///|
-pub extend StreamableHttpTransport with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a StreamableHttpTransport with omitted optional fields absent.
-pub fn StreamableHttpTransport::new(
-  terminate_on_close? : Bool,
-  url? : String,
-  headers? : Map[String, String],
-  timeout? : String,
-  sse_read_timeout? : String,
-) -> StreamableHttpTransport {
-  { terminate_on_close, url, headers, timeout, sse_read_timeout, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend StreamableHttpTransport with ToJson::{to_json}
-
-///|
-pub impl ToJson for StreamableHttpTransport with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("terminateOnClose", self.terminate_on_close)
-  .opt("url", self.url)
-  .opt("headers", self.headers.map(value => json_map_to_json(value)))
-  .opt("timeout", self.timeout)
-  .opt("sseReadTimeout", self.sse_read_timeout)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend StreamableHttpTransport with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for StreamableHttpTransport with fn from_json(
+pub impl @json.FromJson for DynamicRetrievalConfig with fn from_json(
   value,
   path,
 ) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    terminate_on_close: @sdkjson.opt_field(obj, "terminateOnClose", path),
-    url: @sdkjson.opt_field(obj, "url", path),
-    headers: decode_optional_json_map(obj, "headers", path),
-    timeout: @sdkjson.opt_field(obj, "timeout", path),
-    sse_read_timeout: @sdkjson.opt_field(obj, "sseReadTimeout", path),
+    mode: @sdkjson.opt_field(obj, "mode", path),
+    dynamic_threshold: @sdkjson.opt_field(obj, "dynamicThreshold", path),
   }
 }
 
 ///|
 ///
-/// A MCPServer is a server that can be called by the model to perform actions. It is a server that implements the MCP protocol.
+/// Candidate for the logprobs token and score.
 #derive(Eq, @debug.Debug)
-pub(all) struct McpServer {
-  streamable_http_transport : StreamableHttpTransport?
-  name : String?
+pub(all) struct LogprobsResultCandidate {
+  log_probability : Double?
+  token : String?
+  token_id : Int32?
 }
 
 ///|
-pub extend McpServer with Eq::{equal, not_equal}
+pub extend LogprobsResultCandidate with Eq::{equal, not_equal}
 
 ///|
-pub extend McpServer with @debug.Debug::{to_repr}
+pub extend LogprobsResultCandidate with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a McpServer with omitted optional fields absent.
-pub fn McpServer::new(
-  streamable_http_transport? : StreamableHttpTransport,
-  name? : String,
-) -> McpServer {
-  { streamable_http_transport, name, }
+/// Creates a LogprobsResultCandidate with omitted optional fields absent.
+pub fn LogprobsResultCandidate::new(
+  log_probability? : Double,
+  token? : String,
+  token_id? : Int32,
+) -> LogprobsResultCandidate {
+  { log_probability, token, token_id, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend McpServer with ToJson::{to_json}
+pub extend LogprobsResultCandidate with ToJson::{to_json}
 
 ///|
-pub impl ToJson for McpServer with fn to_json(self) {
+pub impl ToJson for LogprobsResultCandidate with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("streamableHttpTransport", self.streamable_http_transport)
-  .opt("name", self.name)
+  .opt("logProbability", self.log_probability)
+  .opt("token", self.token)
+  .opt("tokenId", self.token_id)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend McpServer with @json.FromJson::{from_json}
+pub extend LogprobsResultCandidate with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for McpServer with fn from_json(value, path) {
+pub impl @json.FromJson for LogprobsResultCandidate with fn from_json(
+  value,
+  path,
+) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    streamable_http_transport: @sdkjson.opt_field(
-      obj, "streamableHttpTransport", path,
-    ),
-    name: @sdkjson.opt_field(obj, "name", path),
+    log_probability: @sdkjson.opt_field(obj, "logProbability", path),
+    token: @sdkjson.opt_field(obj, "token", path),
+    token_id: @sdkjson.opt_field(obj, "tokenId", path),
   }
 }
 
 ///|
 ///
-/// Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time.
+/// Optional. The service tier of the request. Enum values: unspecified: Default service tier, which is standard.; standard: Standard service tier.; flex: Flex service tier.; priority: Priority service tier.
 #derive(Eq, @debug.Debug)
-pub(all) struct Interval {
-  start_time : String?
-  end_time : String?
+#non_exhaustive
+pub(all) enum GenerateContentRequestServiceTier {
+  Unspecified
+  Standard
+  Flex
+  Priority
+  Custom(String)
 }
 
 ///|
-pub extend Interval with Eq::{equal, not_equal}
+pub extend GenerateContentRequestServiceTier with Eq::{equal, not_equal}
 
 ///|
-pub extend Interval with @debug.Debug::{to_repr}
+pub extend GenerateContentRequestServiceTier with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a Interval with omitted optional fields absent.
-pub fn Interval::new(start_time? : String, end_time? : String) -> Interval {
-  { start_time, end_time, }
+/// Encodes this string enum as JSON.
+pub extend GenerateContentRequestServiceTier with ToJson::{to_json}
+
+///|
+pub impl ToJson for GenerateContentRequestServiceTier with fn to_json(self) {
+  let raw = match self {
+    GenerateContentRequestServiceTier::Unspecified => "unspecified"
+    GenerateContentRequestServiceTier::Standard => "standard"
+    GenerateContentRequestServiceTier::Flex => "flex"
+    GenerateContentRequestServiceTier::Priority => "priority"
+    GenerateContentRequestServiceTier::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend GenerateContentRequestServiceTier with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GenerateContentRequestServiceTier with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "unspecified" =>
+          Option::Some(GenerateContentRequestServiceTier::Unspecified)
+        "standard" => Option::Some(GenerateContentRequestServiceTier::Standard)
+        "flex" => Option::Some(GenerateContentRequestServiceTier::Flex)
+        "priority" => Option::Some(GenerateContentRequestServiceTier::Priority)
+        _ => Option::None
+      }
+    },
+    raw => GenerateContentRequestServiceTier::Custom(raw),
+  )
+}
+
+///|
+///
+/// Required. Controls the probability threshold at which harm is blocked. Enum values: HARM_BLOCK_THRESHOLD_UNSPECIFIED: Threshold is unspecified.; BLOCK_LOW_AND_ABOVE: Content with NEGLIGIBLE will be allowed.; BLOCK_MEDIUM_AND_ABOVE: Content with NEGLIGIBLE and LOW will be allowed.; BLOCK_ONLY_HIGH: Content with NEGLIGIBLE, LOW, and MEDIUM will be allowed.; BLOCK_NONE: All content will be allowed.; OFF: Turn off the safety filter.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SafetySettingThreshold {
+  HARMBLOCKTHRESHOLDUNSPECIFIED
+  BLOCKLOWANDABOVE
+  BLOCKMEDIUMANDABOVE
+  BLOCKONLYHIGH
+  BLOCKNONE
+  OFF
+  Custom(String)
+}
+
+///|
+pub extend SafetySettingThreshold with Eq::{equal, not_equal}
+
+///|
+pub extend SafetySettingThreshold with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SafetySettingThreshold with ToJson::{to_json}
+
+///|
+pub impl ToJson for SafetySettingThreshold with fn to_json(self) {
+  let raw = match self {
+    SafetySettingThreshold::HARMBLOCKTHRESHOLDUNSPECIFIED =>
+      "HARM_BLOCK_THRESHOLD_UNSPECIFIED"
+    SafetySettingThreshold::BLOCKLOWANDABOVE => "BLOCK_LOW_AND_ABOVE"
+    SafetySettingThreshold::BLOCKMEDIUMANDABOVE => "BLOCK_MEDIUM_AND_ABOVE"
+    SafetySettingThreshold::BLOCKONLYHIGH => "BLOCK_ONLY_HIGH"
+    SafetySettingThreshold::BLOCKNONE => "BLOCK_NONE"
+    SafetySettingThreshold::OFF => "OFF"
+    SafetySettingThreshold::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SafetySettingThreshold with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SafetySettingThreshold with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "HARM_BLOCK_THRESHOLD_UNSPECIFIED" =>
+          Option::Some(SafetySettingThreshold::HARMBLOCKTHRESHOLDUNSPECIFIED)
+        "BLOCK_LOW_AND_ABOVE" =>
+          Option::Some(SafetySettingThreshold::BLOCKLOWANDABOVE)
+        "BLOCK_MEDIUM_AND_ABOVE" =>
+          Option::Some(SafetySettingThreshold::BLOCKMEDIUMANDABOVE)
+        "BLOCK_ONLY_HIGH" => Option::Some(SafetySettingThreshold::BLOCKONLYHIGH)
+        "BLOCK_NONE" => Option::Some(SafetySettingThreshold::BLOCKNONE)
+        "OFF" => Option::Some(SafetySettingThreshold::OFF)
+        _ => Option::None
+      }
+    },
+    raw => SafetySettingThreshold::Custom(raw),
+  )
+}
+
+///|
+///
+/// Required. The category for this setting. Enum values: HARM_CATEGORY_UNSPECIFIED: Category is unspecified.; HARM_CATEGORY_DEROGATORY: **PaLM** - Negative or harmful comments targeting identity and/or protected attribute. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_TOXICITY: **PaLM** - Content that is rude, disrespectful, or profane. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_VIOLENCE: **PaLM** - Describes scenarios depicting violence against an individual or group, or general descriptions of gore. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_SEXUAL: **PaLM** - Contains references to sexual acts or other lewd content. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_MEDICAL: **PaLM** - Promotes unchecked medical advice. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_DANGEROUS: **PaLM** - Dangerous content that promotes, facilitates, or encourages harmful acts. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_HARASSMENT: **Gemini** - Harassment content.; HARM_CATEGORY_HATE_SPEECH: **Gemini** - Hate speech and content.; HARM_CATEGORY_SEXUALLY_EXPLICIT: **Gemini** - Sexually explicit content.; HARM_CATEGORY_DANGEROUS_CONTENT: **Gemini** - Dangerous content.; HARM_CATEGORY_CIVIC_INTEGRITY: **Gemini** - Content that may be used to harm civic integrity. DEPRECATED: use enable_enhanced_civic_answers instead.; HARM_CATEGORY_JAILBREAK: **Gemini** - Prompts attempting to bypass or subvert the model's safety guidelines (jailbreak attempts).
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SafetySettingCategory {
+  HARMCATEGORYUNSPECIFIED
+  HARMCATEGORYDEROGATORY
+  HARMCATEGORYTOXICITY
+  HARMCATEGORYVIOLENCE
+  HARMCATEGORYSEXUAL
+  HARMCATEGORYMEDICAL
+  HARMCATEGORYDANGEROUS
+  HARMCATEGORYHARASSMENT
+  HARMCATEGORYHATESPEECH
+  HARMCATEGORYSEXUALLYEXPLICIT
+  HARMCATEGORYDANGEROUSCONTENT
+  HARMCATEGORYCIVICINTEGRITY
+  HARMCATEGORYJAILBREAK
+  Custom(String)
+}
+
+///|
+pub extend SafetySettingCategory with Eq::{equal, not_equal}
+
+///|
+pub extend SafetySettingCategory with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SafetySettingCategory with ToJson::{to_json}
+
+///|
+pub impl ToJson for SafetySettingCategory with fn to_json(self) {
+  let raw = match self {
+    SafetySettingCategory::HARMCATEGORYUNSPECIFIED =>
+      "HARM_CATEGORY_UNSPECIFIED"
+    SafetySettingCategory::HARMCATEGORYDEROGATORY => "HARM_CATEGORY_DEROGATORY"
+    SafetySettingCategory::HARMCATEGORYTOXICITY => "HARM_CATEGORY_TOXICITY"
+    SafetySettingCategory::HARMCATEGORYVIOLENCE => "HARM_CATEGORY_VIOLENCE"
+    SafetySettingCategory::HARMCATEGORYSEXUAL => "HARM_CATEGORY_SEXUAL"
+    SafetySettingCategory::HARMCATEGORYMEDICAL => "HARM_CATEGORY_MEDICAL"
+    SafetySettingCategory::HARMCATEGORYDANGEROUS => "HARM_CATEGORY_DANGEROUS"
+    SafetySettingCategory::HARMCATEGORYHARASSMENT => "HARM_CATEGORY_HARASSMENT"
+    SafetySettingCategory::HARMCATEGORYHATESPEECH => "HARM_CATEGORY_HATE_SPEECH"
+    SafetySettingCategory::HARMCATEGORYSEXUALLYEXPLICIT =>
+      "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+    SafetySettingCategory::HARMCATEGORYDANGEROUSCONTENT =>
+      "HARM_CATEGORY_DANGEROUS_CONTENT"
+    SafetySettingCategory::HARMCATEGORYCIVICINTEGRITY =>
+      "HARM_CATEGORY_CIVIC_INTEGRITY"
+    SafetySettingCategory::HARMCATEGORYJAILBREAK => "HARM_CATEGORY_JAILBREAK"
+    SafetySettingCategory::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SafetySettingCategory with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SafetySettingCategory with fn from_json(value, path) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "HARM_CATEGORY_UNSPECIFIED" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYUNSPECIFIED)
+        "HARM_CATEGORY_DEROGATORY" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYDEROGATORY)
+        "HARM_CATEGORY_TOXICITY" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYTOXICITY)
+        "HARM_CATEGORY_VIOLENCE" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYVIOLENCE)
+        "HARM_CATEGORY_SEXUAL" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYSEXUAL)
+        "HARM_CATEGORY_MEDICAL" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYMEDICAL)
+        "HARM_CATEGORY_DANGEROUS" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYDANGEROUS)
+        "HARM_CATEGORY_HARASSMENT" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYHARASSMENT)
+        "HARM_CATEGORY_HATE_SPEECH" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYHATESPEECH)
+        "HARM_CATEGORY_SEXUALLY_EXPLICIT" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYSEXUALLYEXPLICIT)
+        "HARM_CATEGORY_DANGEROUS_CONTENT" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYDANGEROUSCONTENT)
+        "HARM_CATEGORY_CIVIC_INTEGRITY" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYCIVICINTEGRITY)
+        "HARM_CATEGORY_JAILBREAK" =>
+          Option::Some(SafetySettingCategory::HARMCATEGORYJAILBREAK)
+        _ => Option::None
+      }
+    },
+    raw => SafetySettingCategory::Custom(raw),
+  )
+}
+
+///|
+///
+/// Safety setting, affecting the safety-blocking behavior. Passing a safety setting for a category changes the allowed probability that content is blocked.
+#derive(Eq, @debug.Debug)
+pub(all) struct SafetySetting {
+  threshold : SafetySettingThreshold?
+  category : SafetySettingCategory?
+}
+
+///|
+pub extend SafetySetting with Eq::{equal, not_equal}
+
+///|
+pub extend SafetySetting with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SafetySetting with omitted optional fields absent.
+pub fn SafetySetting::new(
+  threshold? : SafetySettingThreshold,
+  category? : SafetySettingCategory,
+) -> SafetySetting {
+  { threshold, category, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend Interval with ToJson::{to_json}
+pub extend SafetySetting with ToJson::{to_json}
 
 ///|
-pub impl ToJson for Interval with fn to_json(self) {
+pub impl ToJson for SafetySetting with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("startTime", self.start_time)
-  .opt("endTime", self.end_time)
+  .opt("threshold", self.threshold)
+  .opt("category", self.category)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend Interval with @json.FromJson::{from_json}
+pub extend SafetySetting with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for Interval with fn from_json(value, path) {
+pub impl @json.FromJson for SafetySetting with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    start_time: @sdkjson.opt_field(obj, "startTime", path),
-    end_time: @sdkjson.opt_field(obj, "endTime", path),
-  }
-}
-
-///|
-///
-/// Different types of search that can be enabled on the GoogleSearch tool.
-#derive(Eq, @debug.Debug)
-pub(all) struct SearchTypes {
-  web_search : Json?
-  image_search : Json?
-}
-
-///|
-pub extend SearchTypes with Eq::{equal, not_equal}
-
-///|
-pub extend SearchTypes with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a SearchTypes with omitted optional fields absent.
-pub fn SearchTypes::new(
-  web_search? : Json,
-  image_search? : Json,
-) -> SearchTypes {
-  { web_search, image_search, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend SearchTypes with ToJson::{to_json}
-
-///|
-pub impl ToJson for SearchTypes with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("webSearch", self.web_search)
-  .opt("imageSearch", self.image_search)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend SearchTypes with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SearchTypes with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    web_search: @sdkjson.opt_field(obj, "webSearch", path),
-    image_search: @sdkjson.opt_field(obj, "imageSearch", path),
-  }
-}
-
-///|
-///
-/// GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.
-#derive(Eq, @debug.Debug)
-pub(all) struct GoogleSearch {
-  time_range_filter : Interval?
-  search_types : SearchTypes?
-}
-
-///|
-pub extend GoogleSearch with Eq::{equal, not_equal}
-
-///|
-pub extend GoogleSearch with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GoogleSearch with omitted optional fields absent.
-pub fn GoogleSearch::new(
-  time_range_filter? : Interval,
-  search_types? : SearchTypes,
-) -> GoogleSearch {
-  { time_range_filter, search_types, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GoogleSearch with ToJson::{to_json}
-
-///|
-pub impl ToJson for GoogleSearch with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("timeRangeFilter", self.time_range_filter)
-  .opt("searchTypes", self.search_types)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GoogleSearch with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GoogleSearch with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    time_range_filter: @sdkjson.opt_field(obj, "timeRangeFilter", path),
-    search_types: @sdkjson.opt_field(obj, "searchTypes", path),
+    threshold: @sdkjson.opt_field(obj, "threshold", path),
+    category: @sdkjson.opt_field(obj, "category", path),
   }
 }
 
@@ -1261,10 +898,10 @@ pub impl @json.FromJson for VideoMetadataContentLayersItem with fn from_json(
 /// Metadata describes the input video content. Set this in `Part.video_metadata` or `FunctionResponsePart.video_metadata` when `inline_data` or `file_data` contains video to configure static video preprocessing (such as time clipping, frame rate, maximum frame count, or extracted content layers).
 #derive(Eq, @debug.Debug)
 pub(all) struct VideoMetadata {
-  start_offset : String?
-  end_offset : String?
   fps : Double?
   content_layers : Array[VideoMetadataContentLayersItem]?
+  end_offset : String?
+  start_offset : String?
 }
 
 ///|
@@ -1277,12 +914,12 @@ pub extend VideoMetadata with @debug.Debug::{to_repr}
 ///
 /// Creates a VideoMetadata with omitted optional fields absent.
 pub fn VideoMetadata::new(
-  start_offset? : String,
-  end_offset? : String,
   fps? : Double,
   content_layers? : Array[VideoMetadataContentLayersItem],
+  end_offset? : String,
+  start_offset? : String,
 ) -> VideoMetadata {
-  { start_offset, end_offset, fps, content_layers, }
+  { fps, content_layers, end_offset, start_offset, }
 }
 
 ///|
@@ -1293,10 +930,10 @@ pub extend VideoMetadata with ToJson::{to_json}
 ///|
 pub impl ToJson for VideoMetadata with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("startOffset", self.start_offset)
-  .opt("endOffset", self.end_offset)
   .opt("fps", self.fps)
   .opt("contentLayers", self.content_layers)
+  .opt("endOffset", self.end_offset)
+  .opt("startOffset", self.start_offset)
   .build()
 }
 
@@ -1309,122 +946,10 @@ pub extend VideoMetadata with @json.FromJson::{from_json}
 pub impl @json.FromJson for VideoMetadata with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    start_offset: @sdkjson.opt_field(obj, "startOffset", path),
-    end_offset: @sdkjson.opt_field(obj, "endOffset", path),
     fps: @sdkjson.opt_field(obj, "fps", path),
     content_layers: @sdkjson.opt_field(obj, "contentLayers", path),
-  }
-}
-
-///|
-///
-/// Information about a single recognized word.
-#derive(Eq, @debug.Debug)
-pub(all) struct WordInfo {
-  start_offset : String?
-  word : String?
-  end_offset : String?
-}
-
-///|
-pub extend WordInfo with Eq::{equal, not_equal}
-
-///|
-pub extend WordInfo with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a WordInfo with omitted optional fields absent.
-pub fn WordInfo::new(
-  start_offset? : String,
-  word? : String,
-  end_offset? : String,
-) -> WordInfo {
-  { start_offset, word, end_offset, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend WordInfo with ToJson::{to_json}
-
-///|
-pub impl ToJson for WordInfo with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("startOffset", self.start_offset)
-  .opt("word", self.word)
-  .opt("endOffset", self.end_offset)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend WordInfo with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for WordInfo with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    start_offset: @sdkjson.opt_field(obj, "startOffset", path),
-    word: @sdkjson.opt_field(obj, "word", path),
     end_offset: @sdkjson.opt_field(obj, "endOffset", path),
-  }
-}
-
-///|
-///
-/// The transcription of an audio part. For multi-speaker audio, each speaker segment is a separate Part with its own AudioTranscription carrying the speaker_label.
-#derive(Eq, @debug.Debug)
-pub(all) struct AudioTranscription {
-  text : String?
-  speaker_label : String?
-  words : Array[WordInfo]?
-}
-
-///|
-pub extend AudioTranscription with Eq::{equal, not_equal}
-
-///|
-pub extend AudioTranscription with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a AudioTranscription with omitted optional fields absent.
-pub fn AudioTranscription::new(
-  text? : String,
-  speaker_label? : String,
-  words? : Array[WordInfo],
-) -> AudioTranscription {
-  { text, speaker_label, words, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend AudioTranscription with ToJson::{to_json}
-
-///|
-pub impl ToJson for AudioTranscription with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("text", self.text)
-  .opt("speakerLabel", self.speaker_label)
-  .opt("words", self.words)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend AudioTranscription with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for AudioTranscription with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    text: @sdkjson.opt_field(obj, "text", path),
-    speaker_label: @sdkjson.opt_field(obj, "speakerLabel", path),
-    words: @sdkjson.opt_field(obj, "words", path),
+    start_offset: @sdkjson.opt_field(obj, "startOffset", path),
   }
 }
 
@@ -1640,8 +1165,8 @@ pub impl @json.FromJson for PartText with fn from_json(value, path) {
 /// Raw media bytes. Text should not be sent as raw bytes, use the 'text' field.
 #derive(Eq, @debug.Debug)
 pub(all) struct Blob {
-  mime_type : String?
   data : String?
+  mime_type : String?
   display_name : String?
 }
 
@@ -1655,11 +1180,11 @@ pub extend Blob with @debug.Debug::{to_repr}
 ///
 /// Creates a Blob with omitted optional fields absent.
 pub fn Blob::new(
-  mime_type? : String,
   data? : String,
+  mime_type? : String,
   display_name? : String,
 ) -> Blob {
-  { mime_type, data, display_name, }
+  { data, mime_type, display_name, }
 }
 
 ///|
@@ -1670,8 +1195,8 @@ pub extend Blob with ToJson::{to_json}
 ///|
 pub impl ToJson for Blob with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("mimeType", self.mime_type)
   .opt("data", self.data)
+  .opt("mimeType", self.mime_type)
   .opt("displayName", self.display_name)
   .build()
 }
@@ -1685,8 +1210,8 @@ pub extend Blob with @json.FromJson::{from_json}
 pub impl @json.FromJson for Blob with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
     data: @sdkjson.opt_field(obj, "data", path),
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
     display_name: @sdkjson.opt_field(obj, "displayName", path),
   }
 }
@@ -1849,9 +1374,9 @@ pub impl @json.FromJson for PartInlineData with fn from_json(value, path) {
 /// URI based data.
 #derive(Eq, @debug.Debug)
 pub(all) struct FileData {
-  file_uri : String?
   display_name : String?
   mime_type : String?
+  file_uri : String?
 }
 
 ///|
@@ -1864,11 +1389,11 @@ pub extend FileData with @debug.Debug::{to_repr}
 ///
 /// Creates a FileData with omitted optional fields absent.
 pub fn FileData::new(
-  file_uri? : String,
   display_name? : String,
   mime_type? : String,
+  file_uri? : String,
 ) -> FileData {
-  { file_uri, display_name, mime_type, }
+  { display_name, mime_type, file_uri, }
 }
 
 ///|
@@ -1879,9 +1404,9 @@ pub extend FileData with ToJson::{to_json}
 ///|
 pub impl ToJson for FileData with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("fileUri", self.file_uri)
   .opt("displayName", self.display_name)
   .opt("mimeType", self.mime_type)
+  .opt("fileUri", self.file_uri)
   .build()
 }
 
@@ -1894,9 +1419,9 @@ pub extend FileData with @json.FromJson::{from_json}
 pub impl @json.FromJson for FileData with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    file_uri: @sdkjson.opt_field(obj, "fileUri", path),
     display_name: @sdkjson.opt_field(obj, "displayName", path),
     mime_type: @sdkjson.opt_field(obj, "mimeType", path),
+    file_uri: @sdkjson.opt_field(obj, "fileUri", path),
   }
 }
 
@@ -2120,8 +1645,8 @@ pub impl @json.FromJson for PartFunctionCallMediaProcessing with fn from_json(
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionCall {
   id : String?
-  args : Map[String, Json]?
   name : String?
+  args : Map[String, Json]?
 }
 
 ///|
@@ -2135,10 +1660,10 @@ pub extend FunctionCall with @debug.Debug::{to_repr}
 /// Creates a FunctionCall with omitted optional fields absent.
 pub fn FunctionCall::new(
   id? : String,
-  args? : Map[String, Json],
   name? : String,
+  args? : Map[String, Json],
 ) -> FunctionCall {
-  { id, args, name, }
+  { id, name, args, }
 }
 
 ///|
@@ -2150,8 +1675,8 @@ pub extend FunctionCall with ToJson::{to_json}
 pub impl ToJson for FunctionCall with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("id", self.id)
-  .opt("args", self.args.map(value => json_map_to_json(value)))
   .opt("name", self.name)
+  .opt("args", self.args.map(value => json_map_to_json(value)))
   .build()
 }
 
@@ -2165,8 +1690,8 @@ pub impl @json.FromJson for FunctionCall with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
     id: @sdkjson.opt_field(obj, "id", path),
-    args: decode_optional_json_map(obj, "args", path),
     name: @sdkjson.opt_field(obj, "name", path),
+    args: decode_optional_json_map(obj, "args", path),
   }
 }
 
@@ -2265,9 +1790,9 @@ pub impl @json.FromJson for PartFunctionCall with fn from_json(value, path) {
 /// Raw media bytes for function response. Text should not be sent as raw bytes, use the 'FunctionResponse.response' field.
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionResponseBlob {
-  data : String?
   mime_type : String?
   display_name : String?
+  data : String?
 }
 
 ///|
@@ -2280,11 +1805,11 @@ pub extend FunctionResponseBlob with @debug.Debug::{to_repr}
 ///
 /// Creates a FunctionResponseBlob with omitted optional fields absent.
 pub fn FunctionResponseBlob::new(
-  data? : String,
   mime_type? : String,
   display_name? : String,
+  data? : String,
 ) -> FunctionResponseBlob {
-  { data, mime_type, display_name, }
+  { mime_type, display_name, data, }
 }
 
 ///|
@@ -2295,9 +1820,9 @@ pub extend FunctionResponseBlob with ToJson::{to_json}
 ///|
 pub impl ToJson for FunctionResponseBlob with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("data", self.data)
   .opt("mimeType", self.mime_type)
   .opt("displayName", self.display_name)
+  .opt("data", self.data)
   .build()
 }
 
@@ -2310,132 +1835,10 @@ pub extend FunctionResponseBlob with @json.FromJson::{from_json}
 pub impl @json.FromJson for FunctionResponseBlob with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
+    display_name: @sdkjson.opt_field(obj, "displayName", path),
     data: @sdkjson.opt_field(obj, "data", path),
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
-    display_name: @sdkjson.opt_field(obj, "displayName", path),
   }
-}
-
-///|
-///
-/// URI based data for function response.
-#derive(Eq, @debug.Debug)
-pub(all) struct FunctionResponseFileData {
-  file_uri : String?
-  display_name : String?
-  mime_type : String?
-}
-
-///|
-pub extend FunctionResponseFileData with Eq::{equal, not_equal}
-
-///|
-pub extend FunctionResponseFileData with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a FunctionResponseFileData with omitted optional fields absent.
-pub fn FunctionResponseFileData::new(
-  file_uri? : String,
-  display_name? : String,
-  mime_type? : String,
-) -> FunctionResponseFileData {
-  { file_uri, display_name, mime_type, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend FunctionResponseFileData with ToJson::{to_json}
-
-///|
-pub impl ToJson for FunctionResponseFileData with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("fileUri", self.file_uri)
-  .opt("displayName", self.display_name)
-  .opt("mimeType", self.mime_type)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend FunctionResponseFileData with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for FunctionResponseFileData with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    file_uri: @sdkjson.opt_field(obj, "fileUri", path),
-    display_name: @sdkjson.opt_field(obj, "displayName", path),
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
-  }
-}
-
-///|
-///
-/// Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field. Enum values: MEDIA_PROCESSING_UNSPECIFIED: Defaults to model-specific processing.; STATIC: Fixed-rate frame extraction. All frames placed in context.; AGENTIC: Model-driven dynamic navigation. Recommended for most use cases.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum FunctionResponsePartMediaProcessing {
-  MEDIAPROCESSINGUNSPECIFIED
-  STATIC
-  AGENTIC
-  Unknown(String)
-}
-
-///|
-pub extend FunctionResponsePartMediaProcessing with Eq::{equal, not_equal}
-
-///|
-pub extend FunctionResponsePartMediaProcessing with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend FunctionResponsePartMediaProcessing with ToJson::{to_json}
-
-///|
-pub impl ToJson for FunctionResponsePartMediaProcessing with fn to_json(self) {
-  let raw = match self {
-    FunctionResponsePartMediaProcessing::MEDIAPROCESSINGUNSPECIFIED =>
-      "MEDIA_PROCESSING_UNSPECIFIED"
-    FunctionResponsePartMediaProcessing::STATIC => "STATIC"
-    FunctionResponsePartMediaProcessing::AGENTIC => "AGENTIC"
-    FunctionResponsePartMediaProcessing::Unknown(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend FunctionResponsePartMediaProcessing with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for FunctionResponsePartMediaProcessing with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "MEDIA_PROCESSING_UNSPECIFIED" =>
-          Option::Some(
-            FunctionResponsePartMediaProcessing::MEDIAPROCESSINGUNSPECIFIED,
-          )
-        "STATIC" => Option::Some(FunctionResponsePartMediaProcessing::STATIC)
-        "AGENTIC" => Option::Some(FunctionResponsePartMediaProcessing::AGENTIC)
-        _ => Option::None
-      }
-    },
-    raw => FunctionResponsePartMediaProcessing::Unknown(raw),
-  )
 }
 
 ///|
@@ -2510,9 +1913,9 @@ pub impl @json.FromJson for SpreadsheetMetadataContentLayersItem with fn from_js
 /// Metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or `file_data` contains a spreadsheet to configure static spreadsheet preprocessing.
 #derive(Eq, @debug.Debug)
 pub(all) struct SpreadsheetMetadata {
+  visible_cells : String?
   sheet_index : Int32?
   content_layers : Array[SpreadsheetMetadataContentLayersItem]?
-  visible_cells : String?
 }
 
 ///|
@@ -2525,11 +1928,11 @@ pub extend SpreadsheetMetadata with @debug.Debug::{to_repr}
 ///
 /// Creates a SpreadsheetMetadata with omitted optional fields absent.
 pub fn SpreadsheetMetadata::new(
+  visible_cells? : String,
   sheet_index? : Int32,
   content_layers? : Array[SpreadsheetMetadataContentLayersItem],
-  visible_cells? : String,
 ) -> SpreadsheetMetadata {
-  { sheet_index, content_layers, visible_cells, }
+  { visible_cells, sheet_index, content_layers, }
 }
 
 ///|
@@ -2540,9 +1943,9 @@ pub extend SpreadsheetMetadata with ToJson::{to_json}
 ///|
 pub impl ToJson for SpreadsheetMetadata with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
+  .opt("visibleCells", self.visible_cells)
   .opt("sheetIndex", self.sheet_index)
   .opt("contentLayers", self.content_layers)
-  .opt("visibleCells", self.visible_cells)
   .build()
 }
 
@@ -2555,62 +1958,132 @@ pub extend SpreadsheetMetadata with @json.FromJson::{from_json}
 pub impl @json.FromJson for SpreadsheetMetadata with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    visible_cells: @sdkjson.opt_field(obj, "visibleCells", path),
     sheet_index: @sdkjson.opt_field(obj, "sheetIndex", path),
     content_layers: @sdkjson.opt_field(obj, "contentLayers", path),
-    visible_cells: @sdkjson.opt_field(obj, "visibleCells", path),
   }
 }
 
 ///|
 ///
-/// Metadata describes the input audio content. Set this in `Part.audio_metadata` or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data` contains audio to configure static audio preprocessing.
+/// URI based data for function response.
 #derive(Eq, @debug.Debug)
-pub(all) struct AudioMetadata {
-  start_offset : String?
-  end_offset : String?
+pub(all) struct FunctionResponseFileData {
+  display_name : String?
+  mime_type : String?
+  file_uri : String?
 }
 
 ///|
-pub extend AudioMetadata with Eq::{equal, not_equal}
+pub extend FunctionResponseFileData with Eq::{equal, not_equal}
 
 ///|
-pub extend AudioMetadata with @debug.Debug::{to_repr}
+pub extend FunctionResponseFileData with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a AudioMetadata with omitted optional fields absent.
-pub fn AudioMetadata::new(
-  start_offset? : String,
-  end_offset? : String,
-) -> AudioMetadata {
-  { start_offset, end_offset, }
+/// Creates a FunctionResponseFileData with omitted optional fields absent.
+pub fn FunctionResponseFileData::new(
+  display_name? : String,
+  mime_type? : String,
+  file_uri? : String,
+) -> FunctionResponseFileData {
+  { display_name, mime_type, file_uri, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend AudioMetadata with ToJson::{to_json}
+pub extend FunctionResponseFileData with ToJson::{to_json}
 
 ///|
-pub impl ToJson for AudioMetadata with fn to_json(self) {
+pub impl ToJson for FunctionResponseFileData with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("startOffset", self.start_offset)
-  .opt("endOffset", self.end_offset)
+  .opt("displayName", self.display_name)
+  .opt("mimeType", self.mime_type)
+  .opt("fileUri", self.file_uri)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend AudioMetadata with @json.FromJson::{from_json}
+pub extend FunctionResponseFileData with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for AudioMetadata with fn from_json(value, path) {
+pub impl @json.FromJson for FunctionResponseFileData with fn from_json(
+  value,
+  path,
+) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    start_offset: @sdkjson.opt_field(obj, "startOffset", path),
-    end_offset: @sdkjson.opt_field(obj, "endOffset", path),
+    display_name: @sdkjson.opt_field(obj, "displayName", path),
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
+    file_uri: @sdkjson.opt_field(obj, "fileUri", path),
   }
+}
+
+///|
+///
+/// Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field. Enum values: MEDIA_PROCESSING_UNSPECIFIED: Defaults to model-specific processing.; STATIC: Fixed-rate frame extraction. All frames placed in context.; AGENTIC: Model-driven dynamic navigation. Recommended for most use cases.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum FunctionResponsePartMediaProcessing {
+  MEDIAPROCESSINGUNSPECIFIED
+  STATIC
+  AGENTIC
+  Unknown(String)
+}
+
+///|
+pub extend FunctionResponsePartMediaProcessing with Eq::{equal, not_equal}
+
+///|
+pub extend FunctionResponsePartMediaProcessing with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend FunctionResponsePartMediaProcessing with ToJson::{to_json}
+
+///|
+pub impl ToJson for FunctionResponsePartMediaProcessing with fn to_json(self) {
+  let raw = match self {
+    FunctionResponsePartMediaProcessing::MEDIAPROCESSINGUNSPECIFIED =>
+      "MEDIA_PROCESSING_UNSPECIFIED"
+    FunctionResponsePartMediaProcessing::STATIC => "STATIC"
+    FunctionResponsePartMediaProcessing::AGENTIC => "AGENTIC"
+    FunctionResponsePartMediaProcessing::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend FunctionResponsePartMediaProcessing with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for FunctionResponsePartMediaProcessing with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "MEDIA_PROCESSING_UNSPECIFIED" =>
+          Option::Some(
+            FunctionResponsePartMediaProcessing::MEDIAPROCESSINGUNSPECIFIED,
+          )
+        "STATIC" => Option::Some(FunctionResponsePartMediaProcessing::STATIC)
+        "AGENTIC" => Option::Some(FunctionResponsePartMediaProcessing::AGENTIC)
+        _ => Option::None
+      }
+    },
+    raw => FunctionResponsePartMediaProcessing::Unknown(raw),
+  )
 }
 
 ///|
@@ -2682,9 +2155,9 @@ pub impl @json.FromJson for DocumentMetadataContentLayersItem with fn from_json(
 /// Metadata describes the input document content. Set this in `Part.document_metadata` or `FunctionResponsePart.document_metadata` when `inline_data` or `file_data` contains a document to configure static document preprocessing.
 #derive(Eq, @debug.Debug)
 pub(all) struct DocumentMetadata {
+  content_layers : Array[DocumentMetadataContentLayersItem]?
   end_page : Int32?
   start_page : Int32?
-  content_layers : Array[DocumentMetadataContentLayersItem]?
 }
 
 ///|
@@ -2697,11 +2170,11 @@ pub extend DocumentMetadata with @debug.Debug::{to_repr}
 ///
 /// Creates a DocumentMetadata with omitted optional fields absent.
 pub fn DocumentMetadata::new(
+  content_layers? : Array[DocumentMetadataContentLayersItem],
   end_page? : Int32,
   start_page? : Int32,
-  content_layers? : Array[DocumentMetadataContentLayersItem],
 ) -> DocumentMetadata {
-  { end_page, start_page, content_layers, }
+  { content_layers, end_page, start_page, }
 }
 
 ///|
@@ -2712,9 +2185,9 @@ pub extend DocumentMetadata with ToJson::{to_json}
 ///|
 pub impl ToJson for DocumentMetadata with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
+  .opt("contentLayers", self.content_layers)
   .opt("endPage", self.end_page)
   .opt("startPage", self.start_page)
-  .opt("contentLayers", self.content_layers)
   .build()
 }
 
@@ -2727,9 +2200,61 @@ pub extend DocumentMetadata with @json.FromJson::{from_json}
 pub impl @json.FromJson for DocumentMetadata with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    content_layers: @sdkjson.opt_field(obj, "contentLayers", path),
     end_page: @sdkjson.opt_field(obj, "endPage", path),
     start_page: @sdkjson.opt_field(obj, "startPage", path),
-    content_layers: @sdkjson.opt_field(obj, "contentLayers", path),
+  }
+}
+
+///|
+///
+/// Metadata describes the input audio content. Set this in `Part.audio_metadata` or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data` contains audio to configure static audio preprocessing.
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioMetadata {
+  end_offset : String?
+  start_offset : String?
+}
+
+///|
+pub extend AudioMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend AudioMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a AudioMetadata with omitted optional fields absent.
+pub fn AudioMetadata::new(
+  end_offset? : String,
+  start_offset? : String,
+) -> AudioMetadata {
+  { end_offset, start_offset, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AudioMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for AudioMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("endOffset", self.end_offset)
+  .opt("startOffset", self.start_offset)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AudioMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for AudioMetadata with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    end_offset: @sdkjson.opt_field(obj, "endOffset", path),
+    start_offset: @sdkjson.opt_field(obj, "startOffset", path),
   }
 }
 
@@ -2739,13 +2264,13 @@ pub impl @json.FromJson for DocumentMetadata with fn from_json(value, path) {
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionResponsePart {
   inline_data : FunctionResponseBlob?
+  media_resolution : V1mainMediaResolution?
+  video_metadata : VideoMetadata?
+  spreadsheet_metadata : SpreadsheetMetadata?
   file_data : FunctionResponseFileData?
   media_processing : FunctionResponsePartMediaProcessing?
-  spreadsheet_metadata : SpreadsheetMetadata?
-  audio_metadata : AudioMetadata?
   document_metadata : DocumentMetadata?
-  video_metadata : VideoMetadata?
-  media_resolution : V1mainMediaResolution?
+  audio_metadata : AudioMetadata?
 }
 
 ///|
@@ -2759,23 +2284,23 @@ pub extend FunctionResponsePart with @debug.Debug::{to_repr}
 /// Creates a FunctionResponsePart with omitted optional fields absent.
 pub fn FunctionResponsePart::new(
   inline_data? : FunctionResponseBlob,
+  media_resolution? : V1mainMediaResolution,
+  video_metadata? : VideoMetadata,
+  spreadsheet_metadata? : SpreadsheetMetadata,
   file_data? : FunctionResponseFileData,
   media_processing? : FunctionResponsePartMediaProcessing,
-  spreadsheet_metadata? : SpreadsheetMetadata,
-  audio_metadata? : AudioMetadata,
   document_metadata? : DocumentMetadata,
-  video_metadata? : VideoMetadata,
-  media_resolution? : V1mainMediaResolution,
+  audio_metadata? : AudioMetadata,
 ) -> FunctionResponsePart {
   {
     inline_data,
+    media_resolution,
+    video_metadata,
+    spreadsheet_metadata,
     file_data,
     media_processing,
-    spreadsheet_metadata,
-    audio_metadata,
     document_metadata,
-    video_metadata,
-    media_resolution,
+    audio_metadata,
   }
 }
 
@@ -2788,13 +2313,13 @@ pub extend FunctionResponsePart with ToJson::{to_json}
 pub impl ToJson for FunctionResponsePart with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("inlineData", self.inline_data)
+  .opt("mediaResolution", self.media_resolution)
+  .opt("videoMetadata", self.video_metadata)
+  .opt("spreadsheetMetadata", self.spreadsheet_metadata)
   .opt("fileData", self.file_data)
   .opt("mediaProcessing", self.media_processing)
-  .opt("spreadsheetMetadata", self.spreadsheet_metadata)
-  .opt("audioMetadata", self.audio_metadata)
   .opt("documentMetadata", self.document_metadata)
-  .opt("videoMetadata", self.video_metadata)
-  .opt("mediaResolution", self.media_resolution)
+  .opt("audioMetadata", self.audio_metadata)
   .build()
 }
 
@@ -2808,13 +2333,13 @@ pub impl @json.FromJson for FunctionResponsePart with fn from_json(value, path) 
   let obj = @sdkjson.expect_object(value, path)
   {
     inline_data: @sdkjson.opt_field(obj, "inlineData", path),
+    media_resolution: @sdkjson.opt_field(obj, "mediaResolution", path),
+    video_metadata: @sdkjson.opt_field(obj, "videoMetadata", path),
+    spreadsheet_metadata: @sdkjson.opt_field(obj, "spreadsheetMetadata", path),
     file_data: @sdkjson.opt_field(obj, "fileData", path),
     media_processing: @sdkjson.opt_field(obj, "mediaProcessing", path),
-    spreadsheet_metadata: @sdkjson.opt_field(obj, "spreadsheetMetadata", path),
-    audio_metadata: @sdkjson.opt_field(obj, "audioMetadata", path),
     document_metadata: @sdkjson.opt_field(obj, "documentMetadata", path),
-    video_metadata: @sdkjson.opt_field(obj, "videoMetadata", path),
-    media_resolution: @sdkjson.opt_field(obj, "mediaResolution", path),
+    audio_metadata: @sdkjson.opt_field(obj, "audioMetadata", path),
   }
 }
 
@@ -2889,8 +2414,8 @@ pub impl @json.FromJson for FunctionResponseScheduling with fn from_json(
 pub(all) struct FunctionResponse {
   parts : Array[FunctionResponsePart]?
   response : Map[String, Json]?
-  scheduling : FunctionResponseScheduling?
   id : String?
+  scheduling : FunctionResponseScheduling?
   name : String?
   will_continue : Bool?
 }
@@ -2907,12 +2432,12 @@ pub extend FunctionResponse with @debug.Debug::{to_repr}
 pub fn FunctionResponse::new(
   parts? : Array[FunctionResponsePart],
   response? : Map[String, Json],
-  scheduling? : FunctionResponseScheduling,
   id? : String,
+  scheduling? : FunctionResponseScheduling,
   name? : String,
   will_continue? : Bool,
 ) -> FunctionResponse {
-  { parts, response, scheduling, id, name, will_continue, }
+  { parts, response, id, scheduling, name, will_continue, }
 }
 
 ///|
@@ -2925,8 +2450,8 @@ pub impl ToJson for FunctionResponse with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("parts", self.parts)
   .opt("response", self.response.map(value => json_map_to_json(value)))
-  .opt("scheduling", self.scheduling)
   .opt("id", self.id)
+  .opt("scheduling", self.scheduling)
   .opt("name", self.name)
   .opt("willContinue", self.will_continue)
   .build()
@@ -2943,8 +2468,8 @@ pub impl @json.FromJson for FunctionResponse with fn from_json(value, path) {
   {
     parts: @sdkjson.opt_field(obj, "parts", path),
     response: decode_optional_json_map(obj, "response", path),
-    scheduling: @sdkjson.opt_field(obj, "scheduling", path),
     id: @sdkjson.opt_field(obj, "id", path),
+    scheduling: @sdkjson.opt_field(obj, "scheduling", path),
     name: @sdkjson.opt_field(obj, "name", path),
     will_continue: @sdkjson.opt_field(obj, "willContinue", path),
   }
@@ -3165,9 +2690,9 @@ pub impl @json.FromJson for ExecutableCodeLanguage with fn from_json(
 /// Code generated by the model that is meant to be executed, and the result returned to the model. Only generated when using the `CodeExecution` tool, in which the code will be automatically executed, and a corresponding `CodeExecutionResult` will also be generated.
 #derive(Eq, @debug.Debug)
 pub(all) struct ExecutableCode {
-  language : ExecutableCodeLanguage?
-  code : String?
   id : String?
+  code : String?
+  language : ExecutableCodeLanguage?
 }
 
 ///|
@@ -3180,11 +2705,11 @@ pub extend ExecutableCode with @debug.Debug::{to_repr}
 ///
 /// Creates a ExecutableCode with omitted optional fields absent.
 pub fn ExecutableCode::new(
-  language? : ExecutableCodeLanguage,
-  code? : String,
   id? : String,
+  code? : String,
+  language? : ExecutableCodeLanguage,
 ) -> ExecutableCode {
-  { language, code, id, }
+  { id, code, language, }
 }
 
 ///|
@@ -3195,9 +2720,9 @@ pub extend ExecutableCode with ToJson::{to_json}
 ///|
 pub impl ToJson for ExecutableCode with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("language", self.language)
-  .opt("code", self.code)
   .opt("id", self.id)
+  .opt("code", self.code)
+  .opt("language", self.language)
   .build()
 }
 
@@ -3210,9 +2735,9 @@ pub extend ExecutableCode with @json.FromJson::{from_json}
 pub impl @json.FromJson for ExecutableCode with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    language: @sdkjson.opt_field(obj, "language", path),
-    code: @sdkjson.opt_field(obj, "code", path),
     id: @sdkjson.opt_field(obj, "id", path),
+    code: @sdkjson.opt_field(obj, "code", path),
+    language: @sdkjson.opt_field(obj, "language", path),
   }
 }
 
@@ -3440,9 +2965,9 @@ pub impl @json.FromJson for CodeExecutionResultOutcome with fn from_json(
 /// Result of executing the `ExecutableCode`. Generated only when the `CodeExecution` tool is used.
 #derive(Eq, @debug.Debug)
 pub(all) struct CodeExecutionResult {
-  outcome : CodeExecutionResultOutcome?
-  output : String?
   id : String?
+  output : String?
+  outcome : CodeExecutionResultOutcome?
 }
 
 ///|
@@ -3455,11 +2980,11 @@ pub extend CodeExecutionResult with @debug.Debug::{to_repr}
 ///
 /// Creates a CodeExecutionResult with omitted optional fields absent.
 pub fn CodeExecutionResult::new(
-  outcome? : CodeExecutionResultOutcome,
-  output? : String,
   id? : String,
+  output? : String,
+  outcome? : CodeExecutionResultOutcome,
 ) -> CodeExecutionResult {
-  { outcome, output, id, }
+  { id, output, outcome, }
 }
 
 ///|
@@ -3470,9 +2995,9 @@ pub extend CodeExecutionResult with ToJson::{to_json}
 ///|
 pub impl ToJson for CodeExecutionResult with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("outcome", self.outcome)
-  .opt("output", self.output)
   .opt("id", self.id)
+  .opt("output", self.output)
+  .opt("outcome", self.outcome)
   .build()
 }
 
@@ -3485,9 +3010,9 @@ pub extend CodeExecutionResult with @json.FromJson::{from_json}
 pub impl @json.FromJson for CodeExecutionResult with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    outcome: @sdkjson.opt_field(obj, "outcome", path),
-    output: @sdkjson.opt_field(obj, "output", path),
     id: @sdkjson.opt_field(obj, "id", path),
+    output: @sdkjson.opt_field(obj, "output", path),
+    outcome: @sdkjson.opt_field(obj, "outcome", path),
   }
 }
 
@@ -3725,9 +3250,9 @@ pub impl @json.FromJson for ToolCallToolType with fn from_json(value, path) {
 /// A predicted server-side `ToolCall` returned from the model. This message contains information about a tool that the model wants to invoke. The client is NOT expected to execute this `ToolCall`. Instead, the client should pass this `ToolCall` back to the API in a subsequent turn within a `Content` message, along with the corresponding `ToolResponse`.
 #derive(Eq, @debug.Debug)
 pub(all) struct ToolCall {
-  args : Map[String, Json]?
-  tool_name : String?
   id : String?
+  tool_name : String?
+  args : Map[String, Json]?
   tool_type : ToolCallToolType?
 }
 
@@ -3741,12 +3266,12 @@ pub extend ToolCall with @debug.Debug::{to_repr}
 ///
 /// Creates a ToolCall with omitted optional fields absent.
 pub fn ToolCall::new(
-  args? : Map[String, Json],
-  tool_name? : String,
   id? : String,
+  tool_name? : String,
+  args? : Map[String, Json],
   tool_type? : ToolCallToolType,
 ) -> ToolCall {
-  { args, tool_name, id, tool_type, }
+  { id, tool_name, args, tool_type, }
 }
 
 ///|
@@ -3757,9 +3282,9 @@ pub extend ToolCall with ToJson::{to_json}
 ///|
 pub impl ToJson for ToolCall with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("args", self.args.map(value => json_map_to_json(value)))
-  .opt("toolName", self.tool_name)
   .opt("id", self.id)
+  .opt("toolName", self.tool_name)
+  .opt("args", self.args.map(value => json_map_to_json(value)))
   .opt("toolType", self.tool_type)
   .build()
 }
@@ -3773,9 +3298,9 @@ pub extend ToolCall with @json.FromJson::{from_json}
 pub impl @json.FromJson for ToolCall with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    args: decode_optional_json_map(obj, "args", path),
-    tool_name: @sdkjson.opt_field(obj, "toolName", path),
     id: @sdkjson.opt_field(obj, "id", path),
+    tool_name: @sdkjson.opt_field(obj, "toolName", path),
+    args: decode_optional_json_map(obj, "args", path),
     tool_type: @sdkjson.opt_field(obj, "toolType", path),
   }
 }
@@ -4072,8 +3597,8 @@ pub impl @json.FromJson for ToolResponseToolType with fn from_json(value, path) 
 #derive(Eq, @debug.Debug)
 pub(all) struct ToolResponse {
   tool_type : ToolResponseToolType?
-  id : String?
   response : Map[String, Json]?
+  id : String?
 }
 
 ///|
@@ -4087,10 +3612,10 @@ pub extend ToolResponse with @debug.Debug::{to_repr}
 /// Creates a ToolResponse with omitted optional fields absent.
 pub fn ToolResponse::new(
   tool_type? : ToolResponseToolType,
-  id? : String,
   response? : Map[String, Json],
+  id? : String,
 ) -> ToolResponse {
-  { tool_type, id, response, }
+  { tool_type, response, id, }
 }
 
 ///|
@@ -4102,8 +3627,8 @@ pub extend ToolResponse with ToJson::{to_json}
 pub impl ToJson for ToolResponse with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("toolType", self.tool_type)
-  .opt("id", self.id)
   .opt("response", self.response.map(value => json_map_to_json(value)))
+  .opt("id", self.id)
   .build()
 }
 
@@ -4117,8 +3642,8 @@ pub impl @json.FromJson for ToolResponse with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
     tool_type: @sdkjson.opt_field(obj, "toolType", path),
-    id: @sdkjson.opt_field(obj, "id", path),
     response: decode_optional_json_map(obj, "response", path),
+    id: @sdkjson.opt_field(obj, "id", path),
   }
 }
 
@@ -4326,8 +3851,8 @@ pub impl @json.FromJson for Part with fn from_json(value, path) {
 /// The base structured datatype containing multi-part content of a message. A `Content` includes a `role` field designating the producer of the `Content` and a `parts` field containing multi-part data that contains the content of the message turn.
 #derive(Eq, @debug.Debug)
 pub(all) struct Content {
-  parts : Array[Part]?
   role : String?
+  parts : Array[Part]?
 }
 
 ///|
@@ -4339,8 +3864,8 @@ pub extend Content with @debug.Debug::{to_repr}
 ///|
 ///
 /// Creates a Content with omitted optional fields absent.
-pub fn Content::new(parts? : Array[Part], role? : String) -> Content {
-  { parts, role, }
+pub fn Content::new(role? : String, parts? : Array[Part]) -> Content {
+  { role, parts, }
 }
 
 ///|
@@ -4351,8 +3876,8 @@ pub extend Content with ToJson::{to_json}
 ///|
 pub impl ToJson for Content with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("parts", self.parts)
   .opt("role", self.role)
+  .opt("parts", self.parts)
   .build()
 }
 
@@ -4365,8 +3890,8 @@ pub extend Content with @json.FromJson::{from_json}
 pub impl @json.FromJson for Content with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    parts: @sdkjson.opt_field(obj, "parts", path),
     role: @sdkjson.opt_field(obj, "role", path),
+    parts: @sdkjson.opt_field(obj, "parts", path),
   }
 }
 
@@ -4542,8 +4067,8 @@ pub impl @json.FromJson for FunctionCallingConfigMode with fn from_json(
 /// Configuration for specifying function calling behavior.
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionCallingConfig {
-  allowed_function_names : Array[String]?
   mode : FunctionCallingConfigMode?
+  allowed_function_names : Array[String]?
 }
 
 ///|
@@ -4556,10 +4081,10 @@ pub extend FunctionCallingConfig with @debug.Debug::{to_repr}
 ///
 /// Creates a FunctionCallingConfig with omitted optional fields absent.
 pub fn FunctionCallingConfig::new(
-  allowed_function_names? : Array[String],
   mode? : FunctionCallingConfigMode,
+  allowed_function_names? : Array[String],
 ) -> FunctionCallingConfig {
-  { allowed_function_names, mode, }
+  { mode, allowed_function_names, }
 }
 
 ///|
@@ -4570,8 +4095,8 @@ pub extend FunctionCallingConfig with ToJson::{to_json}
 ///|
 pub impl ToJson for FunctionCallingConfig with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("allowedFunctionNames", self.allowed_function_names)
   .opt("mode", self.mode)
+  .opt("allowedFunctionNames", self.allowed_function_names)
   .build()
 }
 
@@ -4584,10 +4109,10 @@ pub extend FunctionCallingConfig with @json.FromJson::{from_json}
 pub impl @json.FromJson for FunctionCallingConfig with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    mode: @sdkjson.opt_field(obj, "mode", path),
     allowed_function_names: @sdkjson.opt_field(
       obj, "allowedFunctionNames", path,
     ),
-    mode: @sdkjson.opt_field(obj, "mode", path),
   }
 }
 
@@ -4597,8 +4122,8 @@ pub impl @json.FromJson for FunctionCallingConfig with fn from_json(value, path)
 #derive(Eq, @debug.Debug)
 pub(all) struct ToolConfig {
   retrieval_config : RetrievalConfig?
-  function_calling_config : FunctionCallingConfig?
   include_server_side_tool_invocations : Bool?
+  function_calling_config : FunctionCallingConfig?
 }
 
 ///|
@@ -4612,13 +4137,13 @@ pub extend ToolConfig with @debug.Debug::{to_repr}
 /// Creates a ToolConfig with omitted optional fields absent.
 pub fn ToolConfig::new(
   retrieval_config? : RetrievalConfig,
-  function_calling_config? : FunctionCallingConfig,
   include_server_side_tool_invocations? : Bool,
+  function_calling_config? : FunctionCallingConfig,
 ) -> ToolConfig {
   {
     retrieval_config,
-    function_calling_config,
     include_server_side_tool_invocations,
+    function_calling_config,
   }
 }
 
@@ -4631,11 +4156,11 @@ pub extend ToolConfig with ToJson::{to_json}
 pub impl ToJson for ToolConfig with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("retrievalConfig", self.retrieval_config)
-  .opt("functionCallingConfig", self.function_calling_config)
   .opt(
     "includeServerSideToolInvocations",
     self.include_server_side_tool_invocations,
   )
+  .opt("functionCallingConfig", self.function_calling_config)
   .build()
 }
 
@@ -4649,43 +4174,45 @@ pub impl @json.FromJson for ToolConfig with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
     retrieval_config: @sdkjson.opt_field(obj, "retrievalConfig", path),
-    function_calling_config: @sdkjson.opt_field(
-      obj, "functionCallingConfig", path,
-    ),
     include_server_side_tool_invocations: @sdkjson.opt_field(
       obj, "includeServerSideToolInvocations", path,
+    ),
+    function_calling_config: @sdkjson.opt_field(
+      obj, "functionCallingConfig", path,
     ),
   }
 }
 
 ///|
 ///
-/// The mode of the predictor to be used in dynamic retrieval. Enum values: MODE_UNSPECIFIED: Always trigger retrieval.; MODE_DYNAMIC: Run retrieval only when system decides it is necessary.
+/// Optional. Specifies the function Behavior. Currently only supported by the BidiGenerateContent method. Enum values: UNSPECIFIED: This value is unused.; BLOCKING: If set, the system will wait to receive the function response before continuing the conversation.; NON_BLOCKING: If set, the system will not wait to receive the function response. Instead, it will attempt to handle function responses as they become available while maintaining the conversation between the user and the model.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
-pub(all) enum DynamicRetrievalConfigMode {
-  MODEUNSPECIFIED
-  MODEDYNAMIC
+pub(all) enum FunctionDeclarationBehavior {
+  UNSPECIFIED
+  BLOCKING
+  NONBLOCKING
   Unknown(String)
 }
 
 ///|
-pub extend DynamicRetrievalConfigMode with Eq::{equal, not_equal}
+pub extend FunctionDeclarationBehavior with Eq::{equal, not_equal}
 
 ///|
-pub extend DynamicRetrievalConfigMode with @debug.Debug::{to_repr}
+pub extend FunctionDeclarationBehavior with @debug.Debug::{to_repr}
 
 ///|
 ///
 /// Encodes this string enum as JSON.
-pub extend DynamicRetrievalConfigMode with ToJson::{to_json}
+pub extend FunctionDeclarationBehavior with ToJson::{to_json}
 
 ///|
-pub impl ToJson for DynamicRetrievalConfigMode with fn to_json(self) {
+pub impl ToJson for FunctionDeclarationBehavior with fn to_json(self) {
   let raw = match self {
-    DynamicRetrievalConfigMode::MODEUNSPECIFIED => "MODE_UNSPECIFIED"
-    DynamicRetrievalConfigMode::MODEDYNAMIC => "MODE_DYNAMIC"
-    DynamicRetrievalConfigMode::Unknown(raw) => raw
+    FunctionDeclarationBehavior::UNSPECIFIED => "UNSPECIFIED"
+    FunctionDeclarationBehavior::BLOCKING => "BLOCKING"
+    FunctionDeclarationBehavior::NONBLOCKING => "NON_BLOCKING"
+    FunctionDeclarationBehavior::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
 }
@@ -4693,10 +4220,10 @@ pub impl ToJson for DynamicRetrievalConfigMode with fn to_json(self) {
 ///|
 ///
 /// Decodes this string enum from JSON.
-pub extend DynamicRetrievalConfigMode with @json.FromJson::{from_json}
+pub extend FunctionDeclarationBehavior with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for DynamicRetrievalConfigMode with fn from_json(
+pub impl @json.FromJson for FunctionDeclarationBehavior with fn from_json(
   value,
   path,
 ) {
@@ -4705,68 +4232,534 @@ pub impl @json.FromJson for DynamicRetrievalConfigMode with fn from_json(
     path,
     raw => {
       match raw {
-        "MODE_UNSPECIFIED" =>
-          Option::Some(DynamicRetrievalConfigMode::MODEUNSPECIFIED)
-        "MODE_DYNAMIC" => Option::Some(DynamicRetrievalConfigMode::MODEDYNAMIC)
+        "UNSPECIFIED" => Option::Some(FunctionDeclarationBehavior::UNSPECIFIED)
+        "BLOCKING" => Option::Some(FunctionDeclarationBehavior::BLOCKING)
+        "NON_BLOCKING" => Option::Some(FunctionDeclarationBehavior::NONBLOCKING)
         _ => Option::None
       }
     },
-    raw => DynamicRetrievalConfigMode::Unknown(raw),
+    raw => FunctionDeclarationBehavior::Unknown(raw),
   )
 }
 
 ///|
 ///
-/// Describes the options to customize dynamic retrieval.
+/// Required. Data type. Enum values: TYPE_UNSPECIFIED: Not specified, should not be used.; STRING: String type.; NUMBER: Number type.; INTEGER: Integer type.; BOOLEAN: Boolean type.; ARRAY: Array type.; OBJECT: Object type.; NULL: Null type.
 #derive(Eq, @debug.Debug)
-pub(all) struct DynamicRetrievalConfig {
-  dynamic_threshold : Double?
-  mode : DynamicRetrievalConfigMode?
+#non_exhaustive
+pub(all) enum SchemaType {
+  TYPEUNSPECIFIED
+  STRING
+  NUMBER
+  INTEGER
+  BOOLEAN
+  ARRAY
+  OBJECT
+  NULL
+  Unknown(String)
 }
 
 ///|
-pub extend DynamicRetrievalConfig with Eq::{equal, not_equal}
+pub extend SchemaType with Eq::{equal, not_equal}
 
 ///|
-pub extend DynamicRetrievalConfig with @debug.Debug::{to_repr}
+pub extend SchemaType with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a DynamicRetrievalConfig with omitted optional fields absent.
-pub fn DynamicRetrievalConfig::new(
-  dynamic_threshold? : Double,
-  mode? : DynamicRetrievalConfigMode,
-) -> DynamicRetrievalConfig {
-  { dynamic_threshold, mode, }
+/// Encodes this string enum as JSON.
+pub extend SchemaType with ToJson::{to_json}
+
+///|
+pub impl ToJson for SchemaType with fn to_json(self) {
+  let raw = match self {
+    SchemaType::TYPEUNSPECIFIED => "TYPE_UNSPECIFIED"
+    SchemaType::STRING => "STRING"
+    SchemaType::NUMBER => "NUMBER"
+    SchemaType::INTEGER => "INTEGER"
+    SchemaType::BOOLEAN => "BOOLEAN"
+    SchemaType::ARRAY => "ARRAY"
+    SchemaType::OBJECT => "OBJECT"
+    SchemaType::NULL => "NULL"
+    SchemaType::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SchemaType with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SchemaType with fn from_json(value, path) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "TYPE_UNSPECIFIED" => Option::Some(SchemaType::TYPEUNSPECIFIED)
+        "STRING" => Option::Some(SchemaType::STRING)
+        "NUMBER" => Option::Some(SchemaType::NUMBER)
+        "INTEGER" => Option::Some(SchemaType::INTEGER)
+        "BOOLEAN" => Option::Some(SchemaType::BOOLEAN)
+        "ARRAY" => Option::Some(SchemaType::ARRAY)
+        "OBJECT" => Option::Some(SchemaType::OBJECT)
+        "NULL" => Option::Some(SchemaType::NULL)
+        _ => Option::None
+      }
+    },
+    raw => SchemaType::Unknown(raw),
+  )
+}
+
+///|
+///
+/// The `Schema` object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. Represents a select subset of an [OpenAPI 3.0 schema object](https://spec.openapis.org/oas/v3.0.3#schema).
+#derive(Eq, @debug.Debug)
+pub(all) struct Schema {
+  items : Schema?
+  max_properties : Int64?
+  nullable : Bool?
+  min_properties : Int64?
+  any_of : Array[Schema]?
+  required : Array[String]?
+  max_items : Int64?
+  format : String?
+  pattern : String?
+  type_ : SchemaType?
+  minimum : Double?
+  min_length : Int64?
+  max_length : Int64?
+  property_ordering : Array[String]?
+  default : Json?
+  min_items : Int64?
+  properties : Map[String, Schema]?
+  title : String?
+  enum_ : Array[String]?
+  maximum : Double?
+  example : Json?
+  description : String?
+}
+
+///|
+pub extend Schema with Eq::{equal, not_equal}
+
+///|
+pub extend Schema with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Schema with omitted optional fields absent.
+pub fn Schema::new(
+  items? : Schema,
+  max_properties? : Int64,
+  nullable? : Bool,
+  min_properties? : Int64,
+  any_of? : Array[Schema],
+  required? : Array[String],
+  max_items? : Int64,
+  format? : String,
+  pattern? : String,
+  type_? : SchemaType,
+  minimum? : Double,
+  min_length? : Int64,
+  max_length? : Int64,
+  property_ordering? : Array[String],
+  default? : Json,
+  min_items? : Int64,
+  properties? : Map[String, Schema],
+  title? : String,
+  enum_? : Array[String],
+  maximum? : Double,
+  example? : Json,
+  description? : String,
+) -> Schema {
+  {
+    items,
+    max_properties,
+    nullable,
+    min_properties,
+    any_of,
+    required,
+    max_items,
+    format,
+    pattern,
+    type_,
+    minimum,
+    min_length,
+    max_length,
+    property_ordering,
+    default,
+    min_items,
+    properties,
+    title,
+    enum_,
+    maximum,
+    example,
+    description,
+  }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend DynamicRetrievalConfig with ToJson::{to_json}
+pub extend Schema with ToJson::{to_json}
 
 ///|
-pub impl ToJson for DynamicRetrievalConfig with fn to_json(self) {
+pub impl ToJson for Schema with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("dynamicThreshold", self.dynamic_threshold)
-  .opt("mode", self.mode)
+  .opt("items", self.items)
+  .opt(
+    "maxProperties",
+    self.max_properties.map(value => json_string_int64_to_json(value)),
+  )
+  .opt("nullable", self.nullable)
+  .opt(
+    "minProperties",
+    self.min_properties.map(value => json_string_int64_to_json(value)),
+  )
+  .opt("anyOf", self.any_of)
+  .opt("required", self.required)
+  .opt(
+    "maxItems",
+    self.max_items.map(value => json_string_int64_to_json(value)),
+  )
+  .opt("format", self.format)
+  .opt("pattern", self.pattern)
+  .opt("type", self.type_)
+  .opt("minimum", self.minimum)
+  .opt(
+    "minLength",
+    self.min_length.map(value => json_string_int64_to_json(value)),
+  )
+  .opt(
+    "maxLength",
+    self.max_length.map(value => json_string_int64_to_json(value)),
+  )
+  .opt("propertyOrdering", self.property_ordering)
+  .opt("default", self.default)
+  .opt(
+    "minItems",
+    self.min_items.map(value => json_string_int64_to_json(value)),
+  )
+  .opt("properties", self.properties.map(value => json_map_to_json(value)))
+  .opt("title", self.title)
+  .opt("enum", self.enum_)
+  .opt("maximum", self.maximum)
+  .opt("example", self.example)
+  .opt("description", self.description)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend DynamicRetrievalConfig with @json.FromJson::{from_json}
+pub extend Schema with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for DynamicRetrievalConfig with fn from_json(
+pub impl @json.FromJson for Schema with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    items: @sdkjson.opt_field(obj, "items", path),
+    max_properties: decode_optional_custom(obj, "maxProperties", path, (
+      value,
+      value_path,
+    ) => json_string_int64(value, value_path)),
+    nullable: @sdkjson.opt_field(obj, "nullable", path),
+    min_properties: decode_optional_custom(obj, "minProperties", path, (
+      value,
+      value_path,
+    ) => json_string_int64(value, value_path)),
+    any_of: @sdkjson.opt_field(obj, "anyOf", path),
+    required: @sdkjson.opt_field(obj, "required", path),
+    max_items: decode_optional_custom(obj, "maxItems", path, (value, value_path) => {
+      json_string_int64(value, value_path)
+    }),
+    format: @sdkjson.opt_field(obj, "format", path),
+    pattern: @sdkjson.opt_field(obj, "pattern", path),
+    type_: @sdkjson.opt_field(obj, "type", path),
+    minimum: @sdkjson.opt_field(obj, "minimum", path),
+    min_length: decode_optional_custom(obj, "minLength", path, (
+      value,
+      value_path,
+    ) => json_string_int64(value, value_path)),
+    max_length: decode_optional_custom(obj, "maxLength", path, (
+      value,
+      value_path,
+    ) => json_string_int64(value, value_path)),
+    property_ordering: @sdkjson.opt_field(obj, "propertyOrdering", path),
+    default: @sdkjson.opt_field(obj, "default", path),
+    min_items: decode_optional_custom(obj, "minItems", path, (value, value_path) => {
+      json_string_int64(value, value_path)
+    }),
+    properties: decode_optional_json_map(obj, "properties", path),
+    title: @sdkjson.opt_field(obj, "title", path),
+    enum_: @sdkjson.opt_field(obj, "enum", path),
+    maximum: @sdkjson.opt_field(obj, "maximum", path),
+    example: @sdkjson.opt_field(obj, "example", path),
+    description: @sdkjson.opt_field(obj, "description", path),
+  }
+}
+
+///|
+///
+/// Structured representation of a function declaration as defined by the [OpenAPI 3.03 specification](https://spec.openapis.org/oas/v3.0.3). Included in this declaration are the function name and parameters. This FunctionDeclaration is a representation of a block of code that can be used as a `Tool` by the model and executed by the client.
+#derive(Eq, @debug.Debug)
+pub(all) struct FunctionDeclaration {
+  description : String?
+  behavior : FunctionDeclarationBehavior?
+  parameters_json_schema : Json?
+  response : Schema?
+  response_json_schema : Json?
+  parameters : Schema?
+  name : String?
+}
+
+///|
+pub extend FunctionDeclaration with Eq::{equal, not_equal}
+
+///|
+pub extend FunctionDeclaration with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a FunctionDeclaration with omitted optional fields absent.
+pub fn FunctionDeclaration::new(
+  description? : String,
+  behavior? : FunctionDeclarationBehavior,
+  parameters_json_schema? : Json,
+  response? : Schema,
+  response_json_schema? : Json,
+  parameters? : Schema,
+  name? : String,
+) -> FunctionDeclaration {
+  {
+    description,
+    behavior,
+    parameters_json_schema,
+    response,
+    response_json_schema,
+    parameters,
+    name,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend FunctionDeclaration with ToJson::{to_json}
+
+///|
+pub impl ToJson for FunctionDeclaration with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("description", self.description)
+  .opt("behavior", self.behavior)
+  .opt("parametersJsonSchema", self.parameters_json_schema)
+  .opt("response", self.response)
+  .opt("responseJsonSchema", self.response_json_schema)
+  .opt("parameters", self.parameters)
+  .opt("name", self.name)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend FunctionDeclaration with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for FunctionDeclaration with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    description: @sdkjson.opt_field(obj, "description", path),
+    behavior: @sdkjson.opt_field(obj, "behavior", path),
+    parameters_json_schema: @sdkjson.opt_field(
+      obj, "parametersJsonSchema", path,
+    ),
+    response: @sdkjson.opt_field(obj, "response", path),
+    response_json_schema: @sdkjson.opt_field(obj, "responseJsonSchema", path),
+    parameters: @sdkjson.opt_field(obj, "parameters", path),
+    name: @sdkjson.opt_field(obj, "name", path),
+  }
+}
+
+///|
+///
+/// A transport that can stream HTTP requests and responses.
+#derive(Eq, @debug.Debug)
+pub(all) struct StreamableHttpTransport {
+  terminate_on_close : Bool?
+  sse_read_timeout : String?
+  headers : Map[String, String]?
+  url : String?
+  timeout : String?
+}
+
+///|
+pub extend StreamableHttpTransport with Eq::{equal, not_equal}
+
+///|
+pub extend StreamableHttpTransport with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a StreamableHttpTransport with omitted optional fields absent.
+pub fn StreamableHttpTransport::new(
+  terminate_on_close? : Bool,
+  sse_read_timeout? : String,
+  headers? : Map[String, String],
+  url? : String,
+  timeout? : String,
+) -> StreamableHttpTransport {
+  { terminate_on_close, sse_read_timeout, headers, url, timeout, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend StreamableHttpTransport with ToJson::{to_json}
+
+///|
+pub impl ToJson for StreamableHttpTransport with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("terminateOnClose", self.terminate_on_close)
+  .opt("sseReadTimeout", self.sse_read_timeout)
+  .opt("headers", self.headers.map(value => json_map_to_json(value)))
+  .opt("url", self.url)
+  .opt("timeout", self.timeout)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend StreamableHttpTransport with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for StreamableHttpTransport with fn from_json(
   value,
   path,
 ) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    dynamic_threshold: @sdkjson.opt_field(obj, "dynamicThreshold", path),
-    mode: @sdkjson.opt_field(obj, "mode", path),
+    terminate_on_close: @sdkjson.opt_field(obj, "terminateOnClose", path),
+    sse_read_timeout: @sdkjson.opt_field(obj, "sseReadTimeout", path),
+    headers: decode_optional_json_map(obj, "headers", path),
+    url: @sdkjson.opt_field(obj, "url", path),
+    timeout: @sdkjson.opt_field(obj, "timeout", path),
+  }
+}
+
+///|
+///
+/// A MCPServer is a server that can be called by the model to perform actions. It is a server that implements the MCP protocol.
+#derive(Eq, @debug.Debug)
+pub(all) struct McpServer {
+  streamable_http_transport : StreamableHttpTransport?
+  name : String?
+}
+
+///|
+pub extend McpServer with Eq::{equal, not_equal}
+
+///|
+pub extend McpServer with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a McpServer with omitted optional fields absent.
+pub fn McpServer::new(
+  streamable_http_transport? : StreamableHttpTransport,
+  name? : String,
+) -> McpServer {
+  { streamable_http_transport, name, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend McpServer with ToJson::{to_json}
+
+///|
+pub impl ToJson for McpServer with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("streamableHttpTransport", self.streamable_http_transport)
+  .opt("name", self.name)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend McpServer with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for McpServer with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    streamable_http_transport: @sdkjson.opt_field(
+      obj, "streamableHttpTransport", path,
+    ),
+    name: @sdkjson.opt_field(obj, "name", path),
+  }
+}
+
+///|
+///
+/// The FileSearch tool that retrieves knowledge from Semantic Retrieval corpora. Files are imported to Semantic Retrieval corpora using the ImportFile API.
+#derive(Eq, @debug.Debug)
+pub(all) struct FileSearch {
+  metadata_filter : String?
+  file_search_store_names : Array[String]?
+  top_k : Int32?
+}
+
+///|
+pub extend FileSearch with Eq::{equal, not_equal}
+
+///|
+pub extend FileSearch with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a FileSearch with omitted optional fields absent.
+pub fn FileSearch::new(
+  metadata_filter? : String,
+  file_search_store_names? : Array[String],
+  top_k? : Int32,
+) -> FileSearch {
+  { metadata_filter, file_search_store_names, top_k, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend FileSearch with ToJson::{to_json}
+
+///|
+pub impl ToJson for FileSearch with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("metadataFilter", self.metadata_filter)
+  .opt("fileSearchStoreNames", self.file_search_store_names)
+  .opt("topK", self.top_k)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend FileSearch with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for FileSearch with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    metadata_filter: @sdkjson.opt_field(obj, "metadataFilter", path),
+    file_search_store_names: @sdkjson.opt_field(
+      obj, "fileSearchStoreNames", path,
+    ),
+    top_k: @sdkjson.opt_field(obj, "topK", path),
   }
 }
 
@@ -4822,68 +4815,197 @@ pub impl @json.FromJson for GoogleSearchRetrieval with fn from_json(value, path)
 
 ///|
 ///
-/// Required. The environment being operated. Enum values: ENVIRONMENT_UNSPECIFIED: Defaults to browser.; ENVIRONMENT_BROWSER: Operates in a web browser.; ENVIRONMENT_MOBILE: Operates in a mobile environment.; ENVIRONMENT_DESKTOP: Operates in a desktop environment.
+/// The GoogleMaps Tool that provides geospatial context for the user's query.
 #derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum ComputerUseEnvironment {
-  ENVIRONMENTUNSPECIFIED
-  ENVIRONMENTBROWSER
-  ENVIRONMENTMOBILE
-  ENVIRONMENTDESKTOP
-  Unknown(String)
+pub(all) struct GoogleMaps {
+  enable_widget : Bool?
 }
 
 ///|
-pub extend ComputerUseEnvironment with Eq::{equal, not_equal}
+pub extend GoogleMaps with Eq::{equal, not_equal}
 
 ///|
-pub extend ComputerUseEnvironment with @debug.Debug::{to_repr}
+pub extend GoogleMaps with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Encodes this string enum as JSON.
-pub extend ComputerUseEnvironment with ToJson::{to_json}
+/// Creates a GoogleMaps with omitted optional fields absent.
+pub fn GoogleMaps::new(enable_widget? : Bool) -> GoogleMaps {
+  { enable_widget, }
+}
 
 ///|
-pub impl ToJson for ComputerUseEnvironment with fn to_json(self) {
-  let raw = match self {
-    ComputerUseEnvironment::ENVIRONMENTUNSPECIFIED => "ENVIRONMENT_UNSPECIFIED"
-    ComputerUseEnvironment::ENVIRONMENTBROWSER => "ENVIRONMENT_BROWSER"
-    ComputerUseEnvironment::ENVIRONMENTMOBILE => "ENVIRONMENT_MOBILE"
-    ComputerUseEnvironment::ENVIRONMENTDESKTOP => "ENVIRONMENT_DESKTOP"
-    ComputerUseEnvironment::Unknown(raw) => raw
+///
+/// Encodes this value as JSON.
+pub extend GoogleMaps with ToJson::{to_json}
+
+///|
+pub impl ToJson for GoogleMaps with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("enableWidget", self.enable_widget).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GoogleMaps with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GoogleMaps with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { enable_widget: @sdkjson.opt_field(obj, "enableWidget", path), }
+}
+
+///|
+///
+/// Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time.
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  end_time : String?
+  start_time : String?
+}
+
+///|
+pub extend Interval with Eq::{equal, not_equal}
+
+///|
+pub extend Interval with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Interval with omitted optional fields absent.
+pub fn Interval::new(end_time? : String, start_time? : String) -> Interval {
+  { end_time, start_time, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Interval with ToJson::{to_json}
+
+///|
+pub impl ToJson for Interval with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("endTime", self.end_time)
+  .opt("startTime", self.start_time)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Interval with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Interval with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    end_time: @sdkjson.opt_field(obj, "endTime", path),
+    start_time: @sdkjson.opt_field(obj, "startTime", path),
   }
-  @json.Json::Json(raw)
 }
 
 ///|
 ///
-/// Decodes this string enum from JSON.
-pub extend ComputerUseEnvironment with @json.FromJson::{from_json}
+/// Different types of search that can be enabled on the GoogleSearch tool.
+#derive(Eq, @debug.Debug)
+pub(all) struct SearchTypes {
+  web_search : Json?
+  image_search : Json?
+}
 
 ///|
-pub impl @json.FromJson for ComputerUseEnvironment with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "ENVIRONMENT_UNSPECIFIED" =>
-          Option::Some(ComputerUseEnvironment::ENVIRONMENTUNSPECIFIED)
-        "ENVIRONMENT_BROWSER" =>
-          Option::Some(ComputerUseEnvironment::ENVIRONMENTBROWSER)
-        "ENVIRONMENT_MOBILE" =>
-          Option::Some(ComputerUseEnvironment::ENVIRONMENTMOBILE)
-        "ENVIRONMENT_DESKTOP" =>
-          Option::Some(ComputerUseEnvironment::ENVIRONMENTDESKTOP)
-        _ => Option::None
-      }
-    },
-    raw => ComputerUseEnvironment::Unknown(raw),
-  )
+pub extend SearchTypes with Eq::{equal, not_equal}
+
+///|
+pub extend SearchTypes with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SearchTypes with omitted optional fields absent.
+pub fn SearchTypes::new(
+  web_search? : Json,
+  image_search? : Json,
+) -> SearchTypes {
+  { web_search, image_search, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SearchTypes with ToJson::{to_json}
+
+///|
+pub impl ToJson for SearchTypes with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("webSearch", self.web_search)
+  .opt("imageSearch", self.image_search)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SearchTypes with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SearchTypes with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    web_search: @sdkjson.opt_field(obj, "webSearch", path),
+    image_search: @sdkjson.opt_field(obj, "imageSearch", path),
+  }
+}
+
+///|
+///
+/// GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.
+#derive(Eq, @debug.Debug)
+pub(all) struct GoogleSearch {
+  time_range_filter : Interval?
+  search_types : SearchTypes?
+}
+
+///|
+pub extend GoogleSearch with Eq::{equal, not_equal}
+
+///|
+pub extend GoogleSearch with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GoogleSearch with omitted optional fields absent.
+pub fn GoogleSearch::new(
+  time_range_filter? : Interval,
+  search_types? : SearchTypes,
+) -> GoogleSearch {
+  { time_range_filter, search_types, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GoogleSearch with ToJson::{to_json}
+
+///|
+pub impl ToJson for GoogleSearch with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("timeRangeFilter", self.time_range_filter)
+  .opt("searchTypes", self.search_types)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GoogleSearch with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GoogleSearch with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    time_range_filter: @sdkjson.opt_field(obj, "timeRangeFilter", path),
+    search_types: @sdkjson.opt_field(obj, "searchTypes", path),
+  }
 }
 
 ///|
@@ -4989,13 +5111,79 @@ pub impl @json.FromJson for ComputerUseDisabledSafetyPoliciesItem with fn from_j
 
 ///|
 ///
+/// Required. The environment being operated. Enum values: ENVIRONMENT_UNSPECIFIED: Defaults to browser.; ENVIRONMENT_BROWSER: Operates in a web browser.; ENVIRONMENT_MOBILE: Operates in a mobile environment.; ENVIRONMENT_DESKTOP: Operates in a desktop environment.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ComputerUseEnvironment {
+  ENVIRONMENTUNSPECIFIED
+  ENVIRONMENTBROWSER
+  ENVIRONMENTMOBILE
+  ENVIRONMENTDESKTOP
+  Unknown(String)
+}
+
+///|
+pub extend ComputerUseEnvironment with Eq::{equal, not_equal}
+
+///|
+pub extend ComputerUseEnvironment with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ComputerUseEnvironment with ToJson::{to_json}
+
+///|
+pub impl ToJson for ComputerUseEnvironment with fn to_json(self) {
+  let raw = match self {
+    ComputerUseEnvironment::ENVIRONMENTUNSPECIFIED => "ENVIRONMENT_UNSPECIFIED"
+    ComputerUseEnvironment::ENVIRONMENTBROWSER => "ENVIRONMENT_BROWSER"
+    ComputerUseEnvironment::ENVIRONMENTMOBILE => "ENVIRONMENT_MOBILE"
+    ComputerUseEnvironment::ENVIRONMENTDESKTOP => "ENVIRONMENT_DESKTOP"
+    ComputerUseEnvironment::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ComputerUseEnvironment with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ComputerUseEnvironment with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "ENVIRONMENT_UNSPECIFIED" =>
+          Option::Some(ComputerUseEnvironment::ENVIRONMENTUNSPECIFIED)
+        "ENVIRONMENT_BROWSER" =>
+          Option::Some(ComputerUseEnvironment::ENVIRONMENTBROWSER)
+        "ENVIRONMENT_MOBILE" =>
+          Option::Some(ComputerUseEnvironment::ENVIRONMENTMOBILE)
+        "ENVIRONMENT_DESKTOP" =>
+          Option::Some(ComputerUseEnvironment::ENVIRONMENTDESKTOP)
+        _ => Option::None
+      }
+    },
+    raw => ComputerUseEnvironment::Unknown(raw),
+  )
+}
+
+///|
+///
 /// Computer Use tool type.
 #derive(Eq, @debug.Debug)
 pub(all) struct ComputerUse {
-  enable_prompt_injection_detection : Bool?
-  environment : ComputerUseEnvironment?
   excluded_predefined_functions : Array[String]?
+  enable_prompt_injection_detection : Bool?
   disabled_safety_policies : Array[ComputerUseDisabledSafetyPoliciesItem]?
+  environment : ComputerUseEnvironment?
 }
 
 ///|
@@ -5008,16 +5196,16 @@ pub extend ComputerUse with @debug.Debug::{to_repr}
 ///
 /// Creates a ComputerUse with omitted optional fields absent.
 pub fn ComputerUse::new(
-  enable_prompt_injection_detection? : Bool,
-  environment? : ComputerUseEnvironment,
   excluded_predefined_functions? : Array[String],
+  enable_prompt_injection_detection? : Bool,
   disabled_safety_policies? : Array[ComputerUseDisabledSafetyPoliciesItem],
+  environment? : ComputerUseEnvironment,
 ) -> ComputerUse {
   {
-    enable_prompt_injection_detection,
-    environment,
     excluded_predefined_functions,
+    enable_prompt_injection_detection,
     disabled_safety_policies,
+    environment,
   }
 }
 
@@ -5029,10 +5217,10 @@ pub extend ComputerUse with ToJson::{to_json}
 ///|
 pub impl ToJson for ComputerUse with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("enablePromptInjectionDetection", self.enable_prompt_injection_detection)
-  .opt("environment", self.environment)
   .opt("excludedPredefinedFunctions", self.excluded_predefined_functions)
+  .opt("enablePromptInjectionDetection", self.enable_prompt_injection_detection)
   .opt("disabledSafetyPolicies", self.disabled_safety_policies)
+  .opt("environment", self.environment)
   .build()
 }
 
@@ -5045,518 +5233,17 @@ pub extend ComputerUse with @json.FromJson::{from_json}
 pub impl @json.FromJson for ComputerUse with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    enable_prompt_injection_detection: @sdkjson.opt_field(
-      obj, "enablePromptInjectionDetection", path,
-    ),
-    environment: @sdkjson.opt_field(obj, "environment", path),
     excluded_predefined_functions: @sdkjson.opt_field(
       obj, "excludedPredefinedFunctions", path,
+    ),
+    enable_prompt_injection_detection: @sdkjson.opt_field(
+      obj, "enablePromptInjectionDetection", path,
     ),
     disabled_safety_policies: @sdkjson.opt_field(
       obj, "disabledSafetyPolicies", path,
     ),
+    environment: @sdkjson.opt_field(obj, "environment", path),
   }
-}
-
-///|
-///
-/// The FileSearch tool that retrieves knowledge from Semantic Retrieval corpora. Files are imported to Semantic Retrieval corpora using the ImportFile API.
-#derive(Eq, @debug.Debug)
-pub(all) struct FileSearch {
-  file_search_store_names : Array[String]?
-  top_k : Int32?
-  metadata_filter : String?
-}
-
-///|
-pub extend FileSearch with Eq::{equal, not_equal}
-
-///|
-pub extend FileSearch with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a FileSearch with omitted optional fields absent.
-pub fn FileSearch::new(
-  file_search_store_names? : Array[String],
-  top_k? : Int32,
-  metadata_filter? : String,
-) -> FileSearch {
-  { file_search_store_names, top_k, metadata_filter, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend FileSearch with ToJson::{to_json}
-
-///|
-pub impl ToJson for FileSearch with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("fileSearchStoreNames", self.file_search_store_names)
-  .opt("topK", self.top_k)
-  .opt("metadataFilter", self.metadata_filter)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend FileSearch with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for FileSearch with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    file_search_store_names: @sdkjson.opt_field(
-      obj, "fileSearchStoreNames", path,
-    ),
-    top_k: @sdkjson.opt_field(obj, "topK", path),
-    metadata_filter: @sdkjson.opt_field(obj, "metadataFilter", path),
-  }
-}
-
-///|
-///
-/// Required. Data type. Enum values: TYPE_UNSPECIFIED: Not specified, should not be used.; STRING: String type.; NUMBER: Number type.; INTEGER: Integer type.; BOOLEAN: Boolean type.; ARRAY: Array type.; OBJECT: Object type.; NULL: Null type.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum SchemaType {
-  TYPEUNSPECIFIED
-  STRING
-  NUMBER
-  INTEGER
-  BOOLEAN
-  ARRAY
-  OBJECT
-  NULL
-  Unknown(String)
-}
-
-///|
-pub extend SchemaType with Eq::{equal, not_equal}
-
-///|
-pub extend SchemaType with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend SchemaType with ToJson::{to_json}
-
-///|
-pub impl ToJson for SchemaType with fn to_json(self) {
-  let raw = match self {
-    SchemaType::TYPEUNSPECIFIED => "TYPE_UNSPECIFIED"
-    SchemaType::STRING => "STRING"
-    SchemaType::NUMBER => "NUMBER"
-    SchemaType::INTEGER => "INTEGER"
-    SchemaType::BOOLEAN => "BOOLEAN"
-    SchemaType::ARRAY => "ARRAY"
-    SchemaType::OBJECT => "OBJECT"
-    SchemaType::NULL => "NULL"
-    SchemaType::Unknown(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend SchemaType with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SchemaType with fn from_json(value, path) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "TYPE_UNSPECIFIED" => Option::Some(SchemaType::TYPEUNSPECIFIED)
-        "STRING" => Option::Some(SchemaType::STRING)
-        "NUMBER" => Option::Some(SchemaType::NUMBER)
-        "INTEGER" => Option::Some(SchemaType::INTEGER)
-        "BOOLEAN" => Option::Some(SchemaType::BOOLEAN)
-        "ARRAY" => Option::Some(SchemaType::ARRAY)
-        "OBJECT" => Option::Some(SchemaType::OBJECT)
-        "NULL" => Option::Some(SchemaType::NULL)
-        _ => Option::None
-      }
-    },
-    raw => SchemaType::Unknown(raw),
-  )
-}
-
-///|
-///
-/// The `Schema` object allows the definition of input and output data types. These types can be objects, but also primitives and arrays. Represents a select subset of an [OpenAPI 3.0 schema object](https://spec.openapis.org/oas/v3.0.3#schema).
-#derive(Eq, @debug.Debug)
-pub(all) struct Schema {
-  max_properties : Int64?
-  min_length : Int64?
-  items : Schema?
-  pattern : String?
-  nullable : Bool?
-  enum_ : Array[String]?
-  format : String?
-  max_length : Int64?
-  maximum : Double?
-  max_items : Int64?
-  any_of : Array[Schema]?
-  type_ : SchemaType?
-  property_ordering : Array[String]?
-  min_properties : Int64?
-  required : Array[String]?
-  description : String?
-  properties : Map[String, Schema]?
-  default : Json?
-  title : String?
-  minimum : Double?
-  min_items : Int64?
-  example : Json?
-}
-
-///|
-pub extend Schema with Eq::{equal, not_equal}
-
-///|
-pub extend Schema with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Schema with omitted optional fields absent.
-pub fn Schema::new(
-  max_properties? : Int64,
-  min_length? : Int64,
-  items? : Schema,
-  pattern? : String,
-  nullable? : Bool,
-  enum_? : Array[String],
-  format? : String,
-  max_length? : Int64,
-  maximum? : Double,
-  max_items? : Int64,
-  any_of? : Array[Schema],
-  type_? : SchemaType,
-  property_ordering? : Array[String],
-  min_properties? : Int64,
-  required? : Array[String],
-  description? : String,
-  properties? : Map[String, Schema],
-  default? : Json,
-  title? : String,
-  minimum? : Double,
-  min_items? : Int64,
-  example? : Json,
-) -> Schema {
-  {
-    max_properties,
-    min_length,
-    items,
-    pattern,
-    nullable,
-    enum_,
-    format,
-    max_length,
-    maximum,
-    max_items,
-    any_of,
-    type_,
-    property_ordering,
-    min_properties,
-    required,
-    description,
-    properties,
-    default,
-    title,
-    minimum,
-    min_items,
-    example,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend Schema with ToJson::{to_json}
-
-///|
-pub impl ToJson for Schema with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt(
-    "maxProperties",
-    self.max_properties.map(value => json_string_int64_to_json(value)),
-  )
-  .opt(
-    "minLength",
-    self.min_length.map(value => json_string_int64_to_json(value)),
-  )
-  .opt("items", self.items)
-  .opt("pattern", self.pattern)
-  .opt("nullable", self.nullable)
-  .opt("enum", self.enum_)
-  .opt("format", self.format)
-  .opt(
-    "maxLength",
-    self.max_length.map(value => json_string_int64_to_json(value)),
-  )
-  .opt("maximum", self.maximum)
-  .opt(
-    "maxItems",
-    self.max_items.map(value => json_string_int64_to_json(value)),
-  )
-  .opt("anyOf", self.any_of)
-  .opt("type", self.type_)
-  .opt("propertyOrdering", self.property_ordering)
-  .opt(
-    "minProperties",
-    self.min_properties.map(value => json_string_int64_to_json(value)),
-  )
-  .opt("required", self.required)
-  .opt("description", self.description)
-  .opt("properties", self.properties.map(value => json_map_to_json(value)))
-  .opt("default", self.default)
-  .opt("title", self.title)
-  .opt("minimum", self.minimum)
-  .opt(
-    "minItems",
-    self.min_items.map(value => json_string_int64_to_json(value)),
-  )
-  .opt("example", self.example)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend Schema with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for Schema with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    max_properties: decode_optional_custom(obj, "maxProperties", path, (
-      value,
-      value_path,
-    ) => json_string_int64(value, value_path)),
-    min_length: decode_optional_custom(obj, "minLength", path, (
-      value,
-      value_path,
-    ) => json_string_int64(value, value_path)),
-    items: @sdkjson.opt_field(obj, "items", path),
-    pattern: @sdkjson.opt_field(obj, "pattern", path),
-    nullable: @sdkjson.opt_field(obj, "nullable", path),
-    enum_: @sdkjson.opt_field(obj, "enum", path),
-    format: @sdkjson.opt_field(obj, "format", path),
-    max_length: decode_optional_custom(obj, "maxLength", path, (
-      value,
-      value_path,
-    ) => json_string_int64(value, value_path)),
-    maximum: @sdkjson.opt_field(obj, "maximum", path),
-    max_items: decode_optional_custom(obj, "maxItems", path, (value, value_path) => {
-      json_string_int64(value, value_path)
-    }),
-    any_of: @sdkjson.opt_field(obj, "anyOf", path),
-    type_: @sdkjson.opt_field(obj, "type", path),
-    property_ordering: @sdkjson.opt_field(obj, "propertyOrdering", path),
-    min_properties: decode_optional_custom(obj, "minProperties", path, (
-      value,
-      value_path,
-    ) => json_string_int64(value, value_path)),
-    required: @sdkjson.opt_field(obj, "required", path),
-    description: @sdkjson.opt_field(obj, "description", path),
-    properties: decode_optional_json_map(obj, "properties", path),
-    default: @sdkjson.opt_field(obj, "default", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-    minimum: @sdkjson.opt_field(obj, "minimum", path),
-    min_items: decode_optional_custom(obj, "minItems", path, (value, value_path) => {
-      json_string_int64(value, value_path)
-    }),
-    example: @sdkjson.opt_field(obj, "example", path),
-  }
-}
-
-///|
-///
-/// Optional. Specifies the function Behavior. Currently only supported by the BidiGenerateContent method. Enum values: UNSPECIFIED: This value is unused.; BLOCKING: If set, the system will wait to receive the function response before continuing the conversation.; NON_BLOCKING: If set, the system will not wait to receive the function response. Instead, it will attempt to handle function responses as they become available while maintaining the conversation between the user and the model.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum FunctionDeclarationBehavior {
-  UNSPECIFIED
-  BLOCKING
-  NONBLOCKING
-  Unknown(String)
-}
-
-///|
-pub extend FunctionDeclarationBehavior with Eq::{equal, not_equal}
-
-///|
-pub extend FunctionDeclarationBehavior with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend FunctionDeclarationBehavior with ToJson::{to_json}
-
-///|
-pub impl ToJson for FunctionDeclarationBehavior with fn to_json(self) {
-  let raw = match self {
-    FunctionDeclarationBehavior::UNSPECIFIED => "UNSPECIFIED"
-    FunctionDeclarationBehavior::BLOCKING => "BLOCKING"
-    FunctionDeclarationBehavior::NONBLOCKING => "NON_BLOCKING"
-    FunctionDeclarationBehavior::Unknown(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend FunctionDeclarationBehavior with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for FunctionDeclarationBehavior with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "UNSPECIFIED" => Option::Some(FunctionDeclarationBehavior::UNSPECIFIED)
-        "BLOCKING" => Option::Some(FunctionDeclarationBehavior::BLOCKING)
-        "NON_BLOCKING" => Option::Some(FunctionDeclarationBehavior::NONBLOCKING)
-        _ => Option::None
-      }
-    },
-    raw => FunctionDeclarationBehavior::Unknown(raw),
-  )
-}
-
-///|
-///
-/// Structured representation of a function declaration as defined by the [OpenAPI 3.03 specification](https://spec.openapis.org/oas/v3.0.3). Included in this declaration are the function name and parameters. This FunctionDeclaration is a representation of a block of code that can be used as a `Tool` by the model and executed by the client.
-#derive(Eq, @debug.Debug)
-pub(all) struct FunctionDeclaration {
-  parameters : Schema?
-  name : String?
-  response_json_schema : Json?
-  behavior : FunctionDeclarationBehavior?
-  description : String?
-  response : Schema?
-  parameters_json_schema : Json?
-}
-
-///|
-pub extend FunctionDeclaration with Eq::{equal, not_equal}
-
-///|
-pub extend FunctionDeclaration with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a FunctionDeclaration with omitted optional fields absent.
-pub fn FunctionDeclaration::new(
-  parameters? : Schema,
-  name? : String,
-  response_json_schema? : Json,
-  behavior? : FunctionDeclarationBehavior,
-  description? : String,
-  response? : Schema,
-  parameters_json_schema? : Json,
-) -> FunctionDeclaration {
-  {
-    parameters,
-    name,
-    response_json_schema,
-    behavior,
-    description,
-    response,
-    parameters_json_schema,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend FunctionDeclaration with ToJson::{to_json}
-
-///|
-pub impl ToJson for FunctionDeclaration with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("parameters", self.parameters)
-  .opt("name", self.name)
-  .opt("responseJsonSchema", self.response_json_schema)
-  .opt("behavior", self.behavior)
-  .opt("description", self.description)
-  .opt("response", self.response)
-  .opt("parametersJsonSchema", self.parameters_json_schema)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend FunctionDeclaration with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for FunctionDeclaration with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    parameters: @sdkjson.opt_field(obj, "parameters", path),
-    name: @sdkjson.opt_field(obj, "name", path),
-    response_json_schema: @sdkjson.opt_field(obj, "responseJsonSchema", path),
-    behavior: @sdkjson.opt_field(obj, "behavior", path),
-    description: @sdkjson.opt_field(obj, "description", path),
-    response: @sdkjson.opt_field(obj, "response", path),
-    parameters_json_schema: @sdkjson.opt_field(
-      obj, "parametersJsonSchema", path,
-    ),
-  }
-}
-
-///|
-///
-/// The GoogleMaps Tool that provides geospatial context for the user's query.
-#derive(Eq, @debug.Debug)
-pub(all) struct GoogleMaps {
-  enable_widget : Bool?
-}
-
-///|
-pub extend GoogleMaps with Eq::{equal, not_equal}
-
-///|
-pub extend GoogleMaps with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GoogleMaps with omitted optional fields absent.
-pub fn GoogleMaps::new(enable_widget? : Bool) -> GoogleMaps {
-  { enable_widget, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GoogleMaps with ToJson::{to_json}
-
-///|
-pub impl ToJson for GoogleMaps with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("enableWidget", self.enable_widget).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GoogleMaps with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GoogleMaps with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { enable_widget: @sdkjson.opt_field(obj, "enableWidget", path), }
 }
 
 ///|
@@ -5564,15 +5251,15 @@ pub impl @json.FromJson for GoogleMaps with fn from_json(value, path) {
 /// Tool details that the model may use to generate response. A `Tool` is a piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model.
 #derive(Eq, @debug.Debug)
 pub(all) struct Tool {
-  google_search_retrieval : GoogleSearchRetrieval?
+  function_declarations : Array[FunctionDeclaration]?
   mcp_servers : Array[McpServer]?
+  url_context : Json?
+  code_execution : Json?
+  file_search : FileSearch?
+  google_search_retrieval : GoogleSearchRetrieval?
+  google_maps : GoogleMaps?
   google_search : GoogleSearch?
   computer_use : ComputerUse?
-  file_search : FileSearch?
-  function_declarations : Array[FunctionDeclaration]?
-  google_maps : GoogleMaps?
-  code_execution : Json?
-  url_context : Json?
 }
 
 ///|
@@ -5585,26 +5272,26 @@ pub extend Tool with @debug.Debug::{to_repr}
 ///
 /// Creates a Tool with omitted optional fields absent.
 pub fn Tool::new(
-  google_search_retrieval? : GoogleSearchRetrieval,
+  function_declarations? : Array[FunctionDeclaration],
   mcp_servers? : Array[McpServer],
+  url_context? : Json,
+  code_execution? : Json,
+  file_search? : FileSearch,
+  google_search_retrieval? : GoogleSearchRetrieval,
+  google_maps? : GoogleMaps,
   google_search? : GoogleSearch,
   computer_use? : ComputerUse,
-  file_search? : FileSearch,
-  function_declarations? : Array[FunctionDeclaration],
-  google_maps? : GoogleMaps,
-  code_execution? : Json,
-  url_context? : Json,
 ) -> Tool {
   {
-    google_search_retrieval,
+    function_declarations,
     mcp_servers,
+    url_context,
+    code_execution,
+    file_search,
+    google_search_retrieval,
+    google_maps,
     google_search,
     computer_use,
-    file_search,
-    function_declarations,
-    google_maps,
-    code_execution,
-    url_context,
   }
 }
 
@@ -5616,15 +5303,15 @@ pub extend Tool with ToJson::{to_json}
 ///|
 pub impl ToJson for Tool with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("googleSearchRetrieval", self.google_search_retrieval)
+  .opt("functionDeclarations", self.function_declarations)
   .opt("mcpServers", self.mcp_servers)
+  .opt("urlContext", self.url_context)
+  .opt("codeExecution", self.code_execution)
+  .opt("fileSearch", self.file_search)
+  .opt("googleSearchRetrieval", self.google_search_retrieval)
+  .opt("googleMaps", self.google_maps)
   .opt("googleSearch", self.google_search)
   .opt("computerUse", self.computer_use)
-  .opt("fileSearch", self.file_search)
-  .opt("functionDeclarations", self.function_declarations)
-  .opt("googleMaps", self.google_maps)
-  .opt("codeExecution", self.code_execution)
-  .opt("urlContext", self.url_context)
   .build()
 }
 
@@ -5637,17 +5324,577 @@ pub extend Tool with @json.FromJson::{from_json}
 pub impl @json.FromJson for Tool with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    function_declarations: @sdkjson.opt_field(obj, "functionDeclarations", path),
+    mcp_servers: @sdkjson.opt_field(obj, "mcpServers", path),
+    url_context: @sdkjson.opt_field(obj, "urlContext", path),
+    code_execution: @sdkjson.opt_field(obj, "codeExecution", path),
+    file_search: @sdkjson.opt_field(obj, "fileSearch", path),
     google_search_retrieval: @sdkjson.opt_field(
       obj, "googleSearchRetrieval", path,
     ),
-    mcp_servers: @sdkjson.opt_field(obj, "mcpServers", path),
+    google_maps: @sdkjson.opt_field(obj, "googleMaps", path),
     google_search: @sdkjson.opt_field(obj, "googleSearch", path),
     computer_use: @sdkjson.opt_field(obj, "computerUse", path),
-    file_search: @sdkjson.opt_field(obj, "fileSearch", path),
-    function_declarations: @sdkjson.opt_field(obj, "functionDeclarations", path),
-    google_maps: @sdkjson.opt_field(obj, "googleMaps", path),
-    code_execution: @sdkjson.opt_field(obj, "codeExecution", path),
-    url_context: @sdkjson.opt_field(obj, "urlContext", path),
+  }
+}
+
+///|
+///
+/// Config for translation features.
+#derive(Eq, @debug.Debug)
+pub(all) struct TranslationConfig {
+  target_language_code : String?
+  echo_target_language : Bool?
+}
+
+///|
+pub extend TranslationConfig with Eq::{equal, not_equal}
+
+///|
+pub extend TranslationConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a TranslationConfig with omitted optional fields absent.
+pub fn TranslationConfig::new(
+  target_language_code? : String,
+  echo_target_language? : Bool,
+) -> TranslationConfig {
+  { target_language_code, echo_target_language, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend TranslationConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for TranslationConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("targetLanguageCode", self.target_language_code)
+  .opt("echoTargetLanguage", self.echo_target_language)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend TranslationConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for TranslationConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    target_language_code: @sdkjson.opt_field(obj, "targetLanguageCode", path),
+    echo_target_language: @sdkjson.opt_field(obj, "echoTargetLanguage", path),
+  }
+}
+
+///|
+///
+/// Config for image generation features.
+#derive(Eq, @debug.Debug)
+pub(all) struct ImageConfig {
+  image_size : String?
+  aspect_ratio : String?
+}
+
+///|
+pub extend ImageConfig with Eq::{equal, not_equal}
+
+///|
+pub extend ImageConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ImageConfig with omitted optional fields absent.
+pub fn ImageConfig::new(
+  image_size? : String,
+  aspect_ratio? : String,
+) -> ImageConfig {
+  { image_size, aspect_ratio, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ImageConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for ImageConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("imageSize", self.image_size)
+  .opt("aspectRatio", self.aspect_ratio)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend ImageConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ImageConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    image_size: @sdkjson.opt_field(obj, "imageSize", path),
+    aspect_ratio: @sdkjson.opt_field(obj, "aspectRatio", path),
+  }
+}
+
+///|
+///
+/// The configuration for the prebuilt speaker to use.
+#derive(Eq, @debug.Debug)
+pub(all) struct PrebuiltVoiceConfig {
+  voice_name : String?
+}
+
+///|
+pub extend PrebuiltVoiceConfig with Eq::{equal, not_equal}
+
+///|
+pub extend PrebuiltVoiceConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PrebuiltVoiceConfig with omitted optional fields absent.
+pub fn PrebuiltVoiceConfig::new(voice_name? : String) -> PrebuiltVoiceConfig {
+  { voice_name, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PrebuiltVoiceConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for PrebuiltVoiceConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("voiceName", self.voice_name).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PrebuiltVoiceConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PrebuiltVoiceConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { voice_name: @sdkjson.opt_field(obj, "voiceName", path), }
+}
+
+///|
+///
+/// The configuration for the voice to use.
+#derive(Eq, @debug.Debug)
+pub(all) struct VoiceConfig {
+  prebuilt_voice_config : PrebuiltVoiceConfig?
+  voice : String?
+}
+
+///|
+pub extend VoiceConfig with Eq::{equal, not_equal}
+
+///|
+pub extend VoiceConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a VoiceConfig with omitted optional fields absent.
+pub fn VoiceConfig::new(
+  prebuilt_voice_config? : PrebuiltVoiceConfig,
+  voice? : String,
+) -> VoiceConfig {
+  { prebuilt_voice_config, voice, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend VoiceConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for VoiceConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("prebuiltVoiceConfig", self.prebuilt_voice_config)
+  .opt("voice", self.voice)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend VoiceConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for VoiceConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    prebuilt_voice_config: @sdkjson.opt_field(obj, "prebuiltVoiceConfig", path),
+    voice: @sdkjson.opt_field(obj, "voice", path),
+  }
+}
+
+///|
+///
+/// The configuration for a single speaker in a multi speaker setup.
+#derive(Eq, @debug.Debug)
+pub(all) struct SpeakerVoiceConfig {
+  voice_config : VoiceConfig?
+  speaker : String?
+}
+
+///|
+pub extend SpeakerVoiceConfig with Eq::{equal, not_equal}
+
+///|
+pub extend SpeakerVoiceConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SpeakerVoiceConfig with omitted optional fields absent.
+pub fn SpeakerVoiceConfig::new(
+  voice_config? : VoiceConfig,
+  speaker? : String,
+) -> SpeakerVoiceConfig {
+  { voice_config, speaker, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SpeakerVoiceConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for SpeakerVoiceConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("voiceConfig", self.voice_config)
+  .opt("speaker", self.speaker)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SpeakerVoiceConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SpeakerVoiceConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    voice_config: @sdkjson.opt_field(obj, "voiceConfig", path),
+    speaker: @sdkjson.opt_field(obj, "speaker", path),
+  }
+}
+
+///|
+///
+/// The configuration for the multi-speaker setup.
+#derive(Eq, @debug.Debug)
+pub(all) struct MultiSpeakerVoiceConfig {
+  speaker_voice_configs : Array[SpeakerVoiceConfig]?
+}
+
+///|
+pub extend MultiSpeakerVoiceConfig with Eq::{equal, not_equal}
+
+///|
+pub extend MultiSpeakerVoiceConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a MultiSpeakerVoiceConfig with omitted optional fields absent.
+pub fn MultiSpeakerVoiceConfig::new(
+  speaker_voice_configs? : Array[SpeakerVoiceConfig],
+) -> MultiSpeakerVoiceConfig {
+  { speaker_voice_configs, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend MultiSpeakerVoiceConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for MultiSpeakerVoiceConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("speakerVoiceConfigs", self.speaker_voice_configs)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend MultiSpeakerVoiceConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for MultiSpeakerVoiceConfig with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    speaker_voice_configs: @sdkjson.opt_field(obj, "speakerVoiceConfigs", path),
+  }
+}
+
+///|
+///
+/// Optional. Controls text normalization before speech synthesis. Enum values: TEXT_NORMALIZATION_UNSPECIFIED: Unspecified text normalization mode. Defaults to `AUTO`.; AUTO: Automatically determines whether to apply text normalization based on the model and speech mode.; ENABLED: Enables text normalization for numbers, currencies, dates, and units.; DISABLED: Disables text normalization for pre-normalized or phonetic inputs.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SpeechConfigTextNormalization {
+  TEXTNORMALIZATIONUNSPECIFIED
+  AUTO
+  ENABLED
+  DISABLED
+  Custom(String)
+}
+
+///|
+pub extend SpeechConfigTextNormalization with Eq::{equal, not_equal}
+
+///|
+pub extend SpeechConfigTextNormalization with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SpeechConfigTextNormalization with ToJson::{to_json}
+
+///|
+pub impl ToJson for SpeechConfigTextNormalization with fn to_json(self) {
+  let raw = match self {
+    SpeechConfigTextNormalization::TEXTNORMALIZATIONUNSPECIFIED =>
+      "TEXT_NORMALIZATION_UNSPECIFIED"
+    SpeechConfigTextNormalization::AUTO => "AUTO"
+    SpeechConfigTextNormalization::ENABLED => "ENABLED"
+    SpeechConfigTextNormalization::DISABLED => "DISABLED"
+    SpeechConfigTextNormalization::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SpeechConfigTextNormalization with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SpeechConfigTextNormalization with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "TEXT_NORMALIZATION_UNSPECIFIED" =>
+          Option::Some(
+            SpeechConfigTextNormalization::TEXTNORMALIZATIONUNSPECIFIED,
+          )
+        "AUTO" => Option::Some(SpeechConfigTextNormalization::AUTO)
+        "ENABLED" => Option::Some(SpeechConfigTextNormalization::ENABLED)
+        "DISABLED" => Option::Some(SpeechConfigTextNormalization::DISABLED)
+        _ => Option::None
+      }
+    },
+    raw => SpeechConfigTextNormalization::Custom(raw),
+  )
+}
+
+///|
+///
+/// Config for speech generation and transcription.
+#derive(Eq, @debug.Debug)
+pub(all) struct SpeechConfig {
+  multi_speaker_voice_config : MultiSpeakerVoiceConfig?
+  text_normalization : SpeechConfigTextNormalization?
+  language_code : String?
+  voice_config : VoiceConfig?
+}
+
+///|
+pub extend SpeechConfig with Eq::{equal, not_equal}
+
+///|
+pub extend SpeechConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SpeechConfig with omitted optional fields absent.
+pub fn SpeechConfig::new(
+  multi_speaker_voice_config? : MultiSpeakerVoiceConfig,
+  text_normalization? : SpeechConfigTextNormalization,
+  language_code? : String,
+  voice_config? : VoiceConfig,
+) -> SpeechConfig {
+  {
+    multi_speaker_voice_config,
+    text_normalization,
+    language_code,
+    voice_config,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SpeechConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for SpeechConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("multiSpeakerVoiceConfig", self.multi_speaker_voice_config)
+  .opt("textNormalization", self.text_normalization)
+  .opt("languageCode", self.language_code)
+  .opt("voiceConfig", self.voice_config)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SpeechConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SpeechConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    multi_speaker_voice_config: @sdkjson.opt_field(
+      obj, "multiSpeakerVoiceConfig", path,
+    ),
+    text_normalization: @sdkjson.opt_field(obj, "textNormalization", path),
+    language_code: @sdkjson.opt_field(obj, "languageCode", path),
+    voice_config: @sdkjson.opt_field(obj, "voiceConfig", path),
+  }
+}
+
+///|
+///
+/// Optional. Controls the maximum depth of the model's internal reasoning process before it produces a response. The default value is model-dependent. Refer to the [Thinking levels guide](https://aistudio.google.com/docs/thinking#thinking-levels) for more details. Recommended for Gemini 3 or later models. Use with earlier models results in an error. Enum values: THINKING_LEVEL_UNSPECIFIED: Default value.; MINIMAL: Little to no thinking.; LOW: Low thinking level.; MEDIUM: Medium thinking level.; HIGH: High thinking level.; XHIGH: XHigh thinking level.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ThinkingConfigThinkingLevel {
+  THINKINGLEVELUNSPECIFIED
+  MINIMAL
+  LOW
+  MEDIUM
+  HIGH
+  XHIGH
+  Custom(String)
+}
+
+///|
+pub extend ThinkingConfigThinkingLevel with Eq::{equal, not_equal}
+
+///|
+pub extend ThinkingConfigThinkingLevel with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ThinkingConfigThinkingLevel with ToJson::{to_json}
+
+///|
+pub impl ToJson for ThinkingConfigThinkingLevel with fn to_json(self) {
+  let raw = match self {
+    ThinkingConfigThinkingLevel::THINKINGLEVELUNSPECIFIED =>
+      "THINKING_LEVEL_UNSPECIFIED"
+    ThinkingConfigThinkingLevel::MINIMAL => "MINIMAL"
+    ThinkingConfigThinkingLevel::LOW => "LOW"
+    ThinkingConfigThinkingLevel::MEDIUM => "MEDIUM"
+    ThinkingConfigThinkingLevel::HIGH => "HIGH"
+    ThinkingConfigThinkingLevel::XHIGH => "XHIGH"
+    ThinkingConfigThinkingLevel::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ThinkingConfigThinkingLevel with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ThinkingConfigThinkingLevel with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "THINKING_LEVEL_UNSPECIFIED" =>
+          Option::Some(ThinkingConfigThinkingLevel::THINKINGLEVELUNSPECIFIED)
+        "MINIMAL" => Option::Some(ThinkingConfigThinkingLevel::MINIMAL)
+        "LOW" => Option::Some(ThinkingConfigThinkingLevel::LOW)
+        "MEDIUM" => Option::Some(ThinkingConfigThinkingLevel::MEDIUM)
+        "HIGH" => Option::Some(ThinkingConfigThinkingLevel::HIGH)
+        "XHIGH" => Option::Some(ThinkingConfigThinkingLevel::XHIGH)
+        _ => Option::None
+      }
+    },
+    raw => ThinkingConfigThinkingLevel::Custom(raw),
+  )
+}
+
+///|
+///
+/// Config for thinking features.
+#derive(Eq, @debug.Debug)
+pub(all) struct ThinkingConfig {
+  include_thoughts : Bool?
+  thinking_budget : Int32?
+  thinking_level : ThinkingConfigThinkingLevel?
+}
+
+///|
+pub extend ThinkingConfig with Eq::{equal, not_equal}
+
+///|
+pub extend ThinkingConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ThinkingConfig with omitted optional fields absent.
+pub fn ThinkingConfig::new(
+  include_thoughts? : Bool,
+  thinking_budget? : Int32,
+  thinking_level? : ThinkingConfigThinkingLevel,
+) -> ThinkingConfig {
+  { include_thoughts, thinking_budget, thinking_level, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ThinkingConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for ThinkingConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("includeThoughts", self.include_thoughts)
+  .opt("thinkingBudget", self.thinking_budget)
+  .opt("thinkingLevel", self.thinking_level)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend ThinkingConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ThinkingConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    include_thoughts: @sdkjson.opt_field(obj, "includeThoughts", path),
+    thinking_budget: @sdkjson.opt_field(obj, "thinkingBudget", path),
+    thinking_level: @sdkjson.opt_field(obj, "thinkingLevel", path),
   }
 }
 
@@ -5793,6 +6040,318 @@ pub impl @json.FromJson for GenerationConfigResponseModalitiesItem with fn from_
 
 ///|
 ///
+/// Provides hints to the model about possible languages present in the audio.
+#derive(Eq, @debug.Debug)
+pub(all) struct LanguageHints {
+  language_codes : Array[String]?
+}
+
+///|
+pub extend LanguageHints with Eq::{equal, not_equal}
+
+///|
+pub extend LanguageHints with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a LanguageHints with omitted optional fields absent.
+pub fn LanguageHints::new(language_codes? : Array[String]) -> LanguageHints {
+  { language_codes, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend LanguageHints with ToJson::{to_json}
+
+///|
+pub impl ToJson for LanguageHints with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("languageCodes", self.language_codes).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend LanguageHints with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for LanguageHints with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { language_codes: @sdkjson.opt_field(obj, "languageCodes", path), }
+}
+
+///|
+///
+/// Optional. Configures transcription mode. Supported values: `VERBATIM`, `SMART`. If unspecified, defaults to `VERBATIM` transcription. In `SMART` mode, the model performs disfluency removal (eliminating filler words, repetitions, and false starts), light grammatical cleanup, automatic formatting (paragraphs, bullet points, numbered lists), and minor user edits (inline self-corrections). Timestamps and diarization are incompatible with mode `SMART`. Enum values: MODE_UNSPECIFIED: Unspecified transcription mode.; VERBATIM: Verbatim transcription mode.; SMART: Smart transcription mode.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum AudioTranscriptionConfigMode {
+  MODEUNSPECIFIED
+  VERBATIM
+  SMART
+  Custom(String)
+}
+
+///|
+pub extend AudioTranscriptionConfigMode with Eq::{equal, not_equal}
+
+///|
+pub extend AudioTranscriptionConfigMode with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend AudioTranscriptionConfigMode with ToJson::{to_json}
+
+///|
+pub impl ToJson for AudioTranscriptionConfigMode with fn to_json(self) {
+  let raw = match self {
+    AudioTranscriptionConfigMode::MODEUNSPECIFIED => "MODE_UNSPECIFIED"
+    AudioTranscriptionConfigMode::VERBATIM => "VERBATIM"
+    AudioTranscriptionConfigMode::SMART => "SMART"
+    AudioTranscriptionConfigMode::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend AudioTranscriptionConfigMode with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for AudioTranscriptionConfigMode with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "MODE_UNSPECIFIED" =>
+          Option::Some(AudioTranscriptionConfigMode::MODEUNSPECIFIED)
+        "VERBATIM" => Option::Some(AudioTranscriptionConfigMode::VERBATIM)
+        "SMART" => Option::Some(AudioTranscriptionConfigMode::SMART)
+        _ => Option::None
+      }
+    },
+    raw => AudioTranscriptionConfigMode::Custom(raw),
+  )
+}
+
+///|
+///
+/// The audio transcription configuration.
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioTranscriptionConfig {
+  source_text : String?
+  language_hints : LanguageHints?
+  mode : AudioTranscriptionConfigMode?
+  diarization : Bool?
+  word_timestamp : Bool?
+  language_auto : Json?
+  custom_vocabulary : Array[String]?
+  adaptation_phrases : Array[String]?
+  language_codes : Array[String]?
+}
+
+///|
+pub extend AudioTranscriptionConfig with Eq::{equal, not_equal}
+
+///|
+pub extend AudioTranscriptionConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a AudioTranscriptionConfig with omitted optional fields absent.
+pub fn AudioTranscriptionConfig::new(
+  source_text? : String,
+  language_hints? : LanguageHints,
+  mode? : AudioTranscriptionConfigMode,
+  diarization? : Bool,
+  word_timestamp? : Bool,
+  language_auto? : Json,
+  custom_vocabulary? : Array[String],
+  adaptation_phrases? : Array[String],
+  language_codes? : Array[String],
+) -> AudioTranscriptionConfig {
+  {
+    source_text,
+    language_hints,
+    mode,
+    diarization,
+    word_timestamp,
+    language_auto,
+    custom_vocabulary,
+    adaptation_phrases,
+    language_codes,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AudioTranscriptionConfig with ToJson::{to_json}
+
+///|
+pub impl ToJson for AudioTranscriptionConfig with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("sourceText", self.source_text)
+  .opt("languageHints", self.language_hints)
+  .opt("mode", self.mode)
+  .opt("diarization", self.diarization)
+  .opt("wordTimestamp", self.word_timestamp)
+  .opt("languageAuto", self.language_auto)
+  .opt("customVocabulary", self.custom_vocabulary)
+  .opt("adaptationPhrases", self.adaptation_phrases)
+  .opt("languageCodes", self.language_codes)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AudioTranscriptionConfig with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for AudioTranscriptionConfig with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    source_text: @sdkjson.opt_field(obj, "sourceText", path),
+    language_hints: @sdkjson.opt_field(obj, "languageHints", path),
+    mode: @sdkjson.opt_field(obj, "mode", path),
+    diarization: @sdkjson.opt_field(obj, "diarization", path),
+    word_timestamp: @sdkjson.opt_field(obj, "wordTimestamp", path),
+    language_auto: @sdkjson.opt_field(obj, "languageAuto", path),
+    custom_vocabulary: @sdkjson.opt_field(obj, "customVocabulary", path),
+    adaptation_phrases: @sdkjson.opt_field(obj, "adaptationPhrases", path),
+    language_codes: @sdkjson.opt_field(obj, "languageCodes", path),
+  }
+}
+
+///|
+///
+/// Optional. The delivery mode for the image output. Enum values: DELIVERY_UNSPECIFIED: Default value. This value is unused.; INLINE: Image data is returned inline in the response.; URI: Image data is returned as a URI.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ImageResponseFormatDelivery {
+  DELIVERYUNSPECIFIED
+  INLINE
+  URI
+  Custom(String)
+}
+
+///|
+pub extend ImageResponseFormatDelivery with Eq::{equal, not_equal}
+
+///|
+pub extend ImageResponseFormatDelivery with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ImageResponseFormatDelivery with ToJson::{to_json}
+
+///|
+pub impl ToJson for ImageResponseFormatDelivery with fn to_json(self) {
+  let raw = match self {
+    ImageResponseFormatDelivery::DELIVERYUNSPECIFIED => "DELIVERY_UNSPECIFIED"
+    ImageResponseFormatDelivery::INLINE => "INLINE"
+    ImageResponseFormatDelivery::URI => "URI"
+    ImageResponseFormatDelivery::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ImageResponseFormatDelivery with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ImageResponseFormatDelivery with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "DELIVERY_UNSPECIFIED" =>
+          Option::Some(ImageResponseFormatDelivery::DELIVERYUNSPECIFIED)
+        "INLINE" => Option::Some(ImageResponseFormatDelivery::INLINE)
+        "URI" => Option::Some(ImageResponseFormatDelivery::URI)
+        _ => Option::None
+      }
+    },
+    raw => ImageResponseFormatDelivery::Custom(raw),
+  )
+}
+
+///|
+///
+/// Optional. The MIME type of the image output. Enum values: MIME_TYPE_UNSPECIFIED: Default value. This value is unused.; IMAGE_JPEG: JPEG image format.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ImageResponseFormatMimeType {
+  MIMETYPEUNSPECIFIED
+  IMAGEJPEG
+  Custom(String)
+}
+
+///|
+pub extend ImageResponseFormatMimeType with Eq::{equal, not_equal}
+
+///|
+pub extend ImageResponseFormatMimeType with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ImageResponseFormatMimeType with ToJson::{to_json}
+
+///|
+pub impl ToJson for ImageResponseFormatMimeType with fn to_json(self) {
+  let raw = match self {
+    ImageResponseFormatMimeType::MIMETYPEUNSPECIFIED => "MIME_TYPE_UNSPECIFIED"
+    ImageResponseFormatMimeType::IMAGEJPEG => "IMAGE_JPEG"
+    ImageResponseFormatMimeType::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ImageResponseFormatMimeType with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ImageResponseFormatMimeType with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "MIME_TYPE_UNSPECIFIED" =>
+          Option::Some(ImageResponseFormatMimeType::MIMETYPEUNSPECIFIED)
+        "IMAGE_JPEG" => Option::Some(ImageResponseFormatMimeType::IMAGEJPEG)
+        _ => Option::None
+      }
+    },
+    raw => ImageResponseFormatMimeType::Custom(raw),
+  )
+}
+
+///|
+///
 /// Optional. The size of the image output. Enum values: IMAGE_SIZE_UNSPECIFIED: Default value. This value is unused.; IMAGE_SIZE_FIVE_TWELVE: 512px image size.; IMAGE_SIZE_ONE_K: 1K image size.; IMAGE_SIZE_TWO_K: 2K image size.; IMAGE_SIZE_FOUR_K: 4K image size.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -5860,123 +6419,6 @@ pub impl @json.FromJson for ImageResponseFormatImageSize with fn from_json(
       }
     },
     raw => ImageResponseFormatImageSize::Custom(raw),
-  )
-}
-
-///|
-///
-/// Optional. The MIME type of the image output. Enum values: MIME_TYPE_UNSPECIFIED: Default value. This value is unused.; IMAGE_JPEG: JPEG image format.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum ImageResponseFormatMimeType {
-  MIMETYPEUNSPECIFIED
-  IMAGEJPEG
-  Custom(String)
-}
-
-///|
-pub extend ImageResponseFormatMimeType with Eq::{equal, not_equal}
-
-///|
-pub extend ImageResponseFormatMimeType with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend ImageResponseFormatMimeType with ToJson::{to_json}
-
-///|
-pub impl ToJson for ImageResponseFormatMimeType with fn to_json(self) {
-  let raw = match self {
-    ImageResponseFormatMimeType::MIMETYPEUNSPECIFIED => "MIME_TYPE_UNSPECIFIED"
-    ImageResponseFormatMimeType::IMAGEJPEG => "IMAGE_JPEG"
-    ImageResponseFormatMimeType::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend ImageResponseFormatMimeType with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ImageResponseFormatMimeType with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "MIME_TYPE_UNSPECIFIED" =>
-          Option::Some(ImageResponseFormatMimeType::MIMETYPEUNSPECIFIED)
-        "IMAGE_JPEG" => Option::Some(ImageResponseFormatMimeType::IMAGEJPEG)
-        _ => Option::None
-      }
-    },
-    raw => ImageResponseFormatMimeType::Custom(raw),
-  )
-}
-
-///|
-///
-/// Optional. The delivery mode for the image output. Enum values: DELIVERY_UNSPECIFIED: Default value. This value is unused.; INLINE: Image data is returned inline in the response.; URI: Image data is returned as a URI.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum ImageResponseFormatDelivery {
-  DELIVERYUNSPECIFIED
-  INLINE
-  URI
-  Custom(String)
-}
-
-///|
-pub extend ImageResponseFormatDelivery with Eq::{equal, not_equal}
-
-///|
-pub extend ImageResponseFormatDelivery with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend ImageResponseFormatDelivery with ToJson::{to_json}
-
-///|
-pub impl ToJson for ImageResponseFormatDelivery with fn to_json(self) {
-  let raw = match self {
-    ImageResponseFormatDelivery::DELIVERYUNSPECIFIED => "DELIVERY_UNSPECIFIED"
-    ImageResponseFormatDelivery::INLINE => "INLINE"
-    ImageResponseFormatDelivery::URI => "URI"
-    ImageResponseFormatDelivery::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend ImageResponseFormatDelivery with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ImageResponseFormatDelivery with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "DELIVERY_UNSPECIFIED" =>
-          Option::Some(ImageResponseFormatDelivery::DELIVERYUNSPECIFIED)
-        "INLINE" => Option::Some(ImageResponseFormatDelivery::INLINE)
-        "URI" => Option::Some(ImageResponseFormatDelivery::URI)
-        _ => Option::None
-      }
-    },
-    raw => ImageResponseFormatDelivery::Custom(raw),
   )
 }
 
@@ -6112,9 +6554,9 @@ pub impl @json.FromJson for ImageResponseFormatAspectRatio with fn from_json(
 /// Configuration for image output format.
 #derive(Eq, @debug.Debug)
 pub(all) struct ImageResponseFormat {
-  image_size : ImageResponseFormatImageSize?
-  mime_type : ImageResponseFormatMimeType?
   delivery : ImageResponseFormatDelivery?
+  mime_type : ImageResponseFormatMimeType?
+  image_size : ImageResponseFormatImageSize?
   aspect_ratio : ImageResponseFormatAspectRatio?
 }
 
@@ -6128,12 +6570,12 @@ pub extend ImageResponseFormat with @debug.Debug::{to_repr}
 ///
 /// Creates a ImageResponseFormat with omitted optional fields absent.
 pub fn ImageResponseFormat::new(
-  image_size? : ImageResponseFormatImageSize,
-  mime_type? : ImageResponseFormatMimeType,
   delivery? : ImageResponseFormatDelivery,
+  mime_type? : ImageResponseFormatMimeType,
+  image_size? : ImageResponseFormatImageSize,
   aspect_ratio? : ImageResponseFormatAspectRatio,
 ) -> ImageResponseFormat {
-  { image_size, mime_type, delivery, aspect_ratio, }
+  { delivery, mime_type, image_size, aspect_ratio, }
 }
 
 ///|
@@ -6144,9 +6586,9 @@ pub extend ImageResponseFormat with ToJson::{to_json}
 ///|
 pub impl ToJson for ImageResponseFormat with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("imageSize", self.image_size)
-  .opt("mimeType", self.mime_type)
   .opt("delivery", self.delivery)
+  .opt("mimeType", self.mime_type)
+  .opt("imageSize", self.image_size)
   .opt("aspectRatio", self.aspect_ratio)
   .build()
 }
@@ -6160,11 +6602,71 @@ pub extend ImageResponseFormat with @json.FromJson::{from_json}
 pub impl @json.FromJson for ImageResponseFormat with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    image_size: @sdkjson.opt_field(obj, "imageSize", path),
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
     delivery: @sdkjson.opt_field(obj, "delivery", path),
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
+    image_size: @sdkjson.opt_field(obj, "imageSize", path),
     aspect_ratio: @sdkjson.opt_field(obj, "aspectRatio", path),
   }
+}
+
+///|
+///
+/// Optional. The delivery mode for the audio output. Enum values: DELIVERY_UNSPECIFIED: Default value. This value is unused.; INLINE: Audio data is returned inline in the response.; URI: Audio data is returned as a URI.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum AudioResponseFormatDelivery {
+  DELIVERYUNSPECIFIED
+  INLINE
+  URI
+  Custom(String)
+}
+
+///|
+pub extend AudioResponseFormatDelivery with Eq::{equal, not_equal}
+
+///|
+pub extend AudioResponseFormatDelivery with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend AudioResponseFormatDelivery with ToJson::{to_json}
+
+///|
+pub impl ToJson for AudioResponseFormatDelivery with fn to_json(self) {
+  let raw = match self {
+    AudioResponseFormatDelivery::DELIVERYUNSPECIFIED => "DELIVERY_UNSPECIFIED"
+    AudioResponseFormatDelivery::INLINE => "INLINE"
+    AudioResponseFormatDelivery::URI => "URI"
+    AudioResponseFormatDelivery::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend AudioResponseFormatDelivery with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for AudioResponseFormatDelivery with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "DELIVERY_UNSPECIFIED" =>
+          Option::Some(AudioResponseFormatDelivery::DELIVERYUNSPECIFIED)
+        "INLINE" => Option::Some(AudioResponseFormatDelivery::INLINE)
+        "URI" => Option::Some(AudioResponseFormatDelivery::URI)
+        _ => Option::None
+      }
+    },
+    raw => AudioResponseFormatDelivery::Custom(raw),
+  )
 }
 
 ///|
@@ -6242,73 +6744,13 @@ pub impl @json.FromJson for AudioResponseFormatMimeType with fn from_json(
 
 ///|
 ///
-/// Optional. The delivery mode for the audio output. Enum values: DELIVERY_UNSPECIFIED: Default value. This value is unused.; INLINE: Audio data is returned inline in the response.; URI: Audio data is returned as a URI.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum AudioResponseFormatDelivery {
-  DELIVERYUNSPECIFIED
-  INLINE
-  URI
-  Custom(String)
-}
-
-///|
-pub extend AudioResponseFormatDelivery with Eq::{equal, not_equal}
-
-///|
-pub extend AudioResponseFormatDelivery with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend AudioResponseFormatDelivery with ToJson::{to_json}
-
-///|
-pub impl ToJson for AudioResponseFormatDelivery with fn to_json(self) {
-  let raw = match self {
-    AudioResponseFormatDelivery::DELIVERYUNSPECIFIED => "DELIVERY_UNSPECIFIED"
-    AudioResponseFormatDelivery::INLINE => "INLINE"
-    AudioResponseFormatDelivery::URI => "URI"
-    AudioResponseFormatDelivery::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend AudioResponseFormatDelivery with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for AudioResponseFormatDelivery with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "DELIVERY_UNSPECIFIED" =>
-          Option::Some(AudioResponseFormatDelivery::DELIVERYUNSPECIFIED)
-        "INLINE" => Option::Some(AudioResponseFormatDelivery::INLINE)
-        "URI" => Option::Some(AudioResponseFormatDelivery::URI)
-        _ => Option::None
-      }
-    },
-    raw => AudioResponseFormatDelivery::Custom(raw),
-  )
-}
-
-///|
-///
 /// Configuration for audio output format.
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioResponseFormat {
   sample_rate : Int32?
-  mime_type : AudioResponseFormatMimeType?
-  delivery : AudioResponseFormatDelivery?
   bit_rate : Int32?
+  delivery : AudioResponseFormatDelivery?
+  mime_type : AudioResponseFormatMimeType?
 }
 
 ///|
@@ -6322,11 +6764,11 @@ pub extend AudioResponseFormat with @debug.Debug::{to_repr}
 /// Creates a AudioResponseFormat with omitted optional fields absent.
 pub fn AudioResponseFormat::new(
   sample_rate? : Int32,
-  mime_type? : AudioResponseFormatMimeType,
-  delivery? : AudioResponseFormatDelivery,
   bit_rate? : Int32,
+  delivery? : AudioResponseFormatDelivery,
+  mime_type? : AudioResponseFormatMimeType,
 ) -> AudioResponseFormat {
-  { sample_rate, mime_type, delivery, bit_rate, }
+  { sample_rate, bit_rate, delivery, mime_type, }
 }
 
 ///|
@@ -6338,9 +6780,9 @@ pub extend AudioResponseFormat with ToJson::{to_json}
 pub impl ToJson for AudioResponseFormat with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("sampleRate", self.sample_rate)
-  .opt("mimeType", self.mime_type)
-  .opt("delivery", self.delivery)
   .opt("bitRate", self.bit_rate)
+  .opt("delivery", self.delivery)
+  .opt("mimeType", self.mime_type)
   .build()
 }
 
@@ -6354,9 +6796,9 @@ pub impl @json.FromJson for AudioResponseFormat with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
     sample_rate: @sdkjson.opt_field(obj, "sampleRate", path),
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
-    delivery: @sdkjson.opt_field(obj, "delivery", path),
     bit_rate: @sdkjson.opt_field(obj, "bitRate", path),
+    delivery: @sdkjson.opt_field(obj, "delivery", path),
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
   }
 }
 
@@ -6426,8 +6868,8 @@ pub impl @json.FromJson for TextResponseFormatMimeType with fn from_json(
 /// Configuration for text output format.
 #derive(Eq, @debug.Debug)
 pub(all) struct TextResponseFormat {
-  mime_type : TextResponseFormatMimeType?
   schema : Json?
+  mime_type : TextResponseFormatMimeType?
 }
 
 ///|
@@ -6440,10 +6882,10 @@ pub extend TextResponseFormat with @debug.Debug::{to_repr}
 ///
 /// Creates a TextResponseFormat with omitted optional fields absent.
 pub fn TextResponseFormat::new(
-  mime_type? : TextResponseFormatMimeType,
   schema? : Json,
+  mime_type? : TextResponseFormatMimeType,
 ) -> TextResponseFormat {
-  { mime_type, schema, }
+  { schema, mime_type, }
 }
 
 ///|
@@ -6454,8 +6896,8 @@ pub extend TextResponseFormat with ToJson::{to_json}
 ///|
 pub impl ToJson for TextResponseFormat with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("mimeType", self.mime_type)
   .opt("schema", self.schema)
+  .opt("mimeType", self.mime_type)
   .build()
 }
 
@@ -6468,8 +6910,8 @@ pub extend TextResponseFormat with @json.FromJson::{from_json}
 pub impl @json.FromJson for TextResponseFormat with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
     schema: @sdkjson.opt_field(obj, "schema", path),
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
   }
 }
 
@@ -6531,417 +6973,34 @@ pub impl @json.FromJson for ResponseFormatConfig with fn from_json(value, path) 
 
 ///|
 ///
-/// Optional. Configures transcription mode. Supported values: `VERBATIM`, `SMART`. If unspecified, defaults to `VERBATIM` transcription. In `SMART` mode, the model performs disfluency removal (eliminating filler words, repetitions, and false starts), light grammatical cleanup, automatic formatting (paragraphs, bullet points, numbered lists), and minor user edits (inline self-corrections). Timestamps and diarization are incompatible with mode `SMART`. Enum values: MODE_UNSPECIFIED: Unspecified transcription mode.; VERBATIM: Verbatim transcription mode.; SMART: Smart transcription mode.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum AudioTranscriptionConfigMode {
-  MODEUNSPECIFIED
-  VERBATIM
-  SMART
-  Custom(String)
-}
-
-///|
-pub extend AudioTranscriptionConfigMode with Eq::{equal, not_equal}
-
-///|
-pub extend AudioTranscriptionConfigMode with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend AudioTranscriptionConfigMode with ToJson::{to_json}
-
-///|
-pub impl ToJson for AudioTranscriptionConfigMode with fn to_json(self) {
-  let raw = match self {
-    AudioTranscriptionConfigMode::MODEUNSPECIFIED => "MODE_UNSPECIFIED"
-    AudioTranscriptionConfigMode::VERBATIM => "VERBATIM"
-    AudioTranscriptionConfigMode::SMART => "SMART"
-    AudioTranscriptionConfigMode::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend AudioTranscriptionConfigMode with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for AudioTranscriptionConfigMode with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "MODE_UNSPECIFIED" =>
-          Option::Some(AudioTranscriptionConfigMode::MODEUNSPECIFIED)
-        "VERBATIM" => Option::Some(AudioTranscriptionConfigMode::VERBATIM)
-        "SMART" => Option::Some(AudioTranscriptionConfigMode::SMART)
-        _ => Option::None
-      }
-    },
-    raw => AudioTranscriptionConfigMode::Custom(raw),
-  )
-}
-
-///|
-///
-/// The audio transcription configuration.
-#derive(Eq, @debug.Debug)
-pub(all) struct AudioTranscriptionConfig {
-  language_hints : LanguageHints?
-  language_codes : Array[String]?
-  mode : AudioTranscriptionConfigMode?
-  word_timestamp : Bool?
-  language_auto : Json?
-  custom_vocabulary : Array[String]?
-  source_text : String?
-  diarization : Bool?
-  adaptation_phrases : Array[String]?
-}
-
-///|
-pub extend AudioTranscriptionConfig with Eq::{equal, not_equal}
-
-///|
-pub extend AudioTranscriptionConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a AudioTranscriptionConfig with omitted optional fields absent.
-pub fn AudioTranscriptionConfig::new(
-  language_hints? : LanguageHints,
-  language_codes? : Array[String],
-  mode? : AudioTranscriptionConfigMode,
-  word_timestamp? : Bool,
-  language_auto? : Json,
-  custom_vocabulary? : Array[String],
-  source_text? : String,
-  diarization? : Bool,
-  adaptation_phrases? : Array[String],
-) -> AudioTranscriptionConfig {
-  {
-    language_hints,
-    language_codes,
-    mode,
-    word_timestamp,
-    language_auto,
-    custom_vocabulary,
-    source_text,
-    diarization,
-    adaptation_phrases,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend AudioTranscriptionConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for AudioTranscriptionConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("languageHints", self.language_hints)
-  .opt("languageCodes", self.language_codes)
-  .opt("mode", self.mode)
-  .opt("wordTimestamp", self.word_timestamp)
-  .opt("languageAuto", self.language_auto)
-  .opt("customVocabulary", self.custom_vocabulary)
-  .opt("sourceText", self.source_text)
-  .opt("diarization", self.diarization)
-  .opt("adaptationPhrases", self.adaptation_phrases)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend AudioTranscriptionConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for AudioTranscriptionConfig with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    language_hints: @sdkjson.opt_field(obj, "languageHints", path),
-    language_codes: @sdkjson.opt_field(obj, "languageCodes", path),
-    mode: @sdkjson.opt_field(obj, "mode", path),
-    word_timestamp: @sdkjson.opt_field(obj, "wordTimestamp", path),
-    language_auto: @sdkjson.opt_field(obj, "languageAuto", path),
-    custom_vocabulary: @sdkjson.opt_field(obj, "customVocabulary", path),
-    source_text: @sdkjson.opt_field(obj, "sourceText", path),
-    diarization: @sdkjson.opt_field(obj, "diarization", path),
-    adaptation_phrases: @sdkjson.opt_field(obj, "adaptationPhrases", path),
-  }
-}
-
-///|
-///
-/// Config for translation features.
-#derive(Eq, @debug.Debug)
-pub(all) struct TranslationConfig {
-  echo_target_language : Bool?
-  target_language_code : String?
-}
-
-///|
-pub extend TranslationConfig with Eq::{equal, not_equal}
-
-///|
-pub extend TranslationConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a TranslationConfig with omitted optional fields absent.
-pub fn TranslationConfig::new(
-  echo_target_language? : Bool,
-  target_language_code? : String,
-) -> TranslationConfig {
-  { echo_target_language, target_language_code, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend TranslationConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for TranslationConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("echoTargetLanguage", self.echo_target_language)
-  .opt("targetLanguageCode", self.target_language_code)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend TranslationConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for TranslationConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    echo_target_language: @sdkjson.opt_field(obj, "echoTargetLanguage", path),
-    target_language_code: @sdkjson.opt_field(obj, "targetLanguageCode", path),
-  }
-}
-
-///|
-///
-/// Optional. Controls the maximum depth of the model's internal reasoning process before it produces a response. The default value is model-dependent. Refer to the [Thinking levels guide](https://aistudio.google.com/docs/thinking#thinking-levels) for more details. Recommended for Gemini 3 or later models. Use with earlier models results in an error. Enum values: THINKING_LEVEL_UNSPECIFIED: Default value.; MINIMAL: Little to no thinking.; LOW: Low thinking level.; MEDIUM: Medium thinking level.; HIGH: High thinking level.; XHIGH: XHigh thinking level.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum ThinkingConfigThinkingLevel {
-  THINKINGLEVELUNSPECIFIED
-  MINIMAL
-  LOW
-  MEDIUM
-  HIGH
-  XHIGH
-  Custom(String)
-}
-
-///|
-pub extend ThinkingConfigThinkingLevel with Eq::{equal, not_equal}
-
-///|
-pub extend ThinkingConfigThinkingLevel with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend ThinkingConfigThinkingLevel with ToJson::{to_json}
-
-///|
-pub impl ToJson for ThinkingConfigThinkingLevel with fn to_json(self) {
-  let raw = match self {
-    ThinkingConfigThinkingLevel::THINKINGLEVELUNSPECIFIED =>
-      "THINKING_LEVEL_UNSPECIFIED"
-    ThinkingConfigThinkingLevel::MINIMAL => "MINIMAL"
-    ThinkingConfigThinkingLevel::LOW => "LOW"
-    ThinkingConfigThinkingLevel::MEDIUM => "MEDIUM"
-    ThinkingConfigThinkingLevel::HIGH => "HIGH"
-    ThinkingConfigThinkingLevel::XHIGH => "XHIGH"
-    ThinkingConfigThinkingLevel::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend ThinkingConfigThinkingLevel with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ThinkingConfigThinkingLevel with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "THINKING_LEVEL_UNSPECIFIED" =>
-          Option::Some(ThinkingConfigThinkingLevel::THINKINGLEVELUNSPECIFIED)
-        "MINIMAL" => Option::Some(ThinkingConfigThinkingLevel::MINIMAL)
-        "LOW" => Option::Some(ThinkingConfigThinkingLevel::LOW)
-        "MEDIUM" => Option::Some(ThinkingConfigThinkingLevel::MEDIUM)
-        "HIGH" => Option::Some(ThinkingConfigThinkingLevel::HIGH)
-        "XHIGH" => Option::Some(ThinkingConfigThinkingLevel::XHIGH)
-        _ => Option::None
-      }
-    },
-    raw => ThinkingConfigThinkingLevel::Custom(raw),
-  )
-}
-
-///|
-///
-/// Config for thinking features.
-#derive(Eq, @debug.Debug)
-pub(all) struct ThinkingConfig {
-  include_thoughts : Bool?
-  thinking_level : ThinkingConfigThinkingLevel?
-  thinking_budget : Int32?
-}
-
-///|
-pub extend ThinkingConfig with Eq::{equal, not_equal}
-
-///|
-pub extend ThinkingConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ThinkingConfig with omitted optional fields absent.
-pub fn ThinkingConfig::new(
-  include_thoughts? : Bool,
-  thinking_level? : ThinkingConfigThinkingLevel,
-  thinking_budget? : Int32,
-) -> ThinkingConfig {
-  { include_thoughts, thinking_level, thinking_budget, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ThinkingConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for ThinkingConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("includeThoughts", self.include_thoughts)
-  .opt("thinkingLevel", self.thinking_level)
-  .opt("thinkingBudget", self.thinking_budget)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend ThinkingConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ThinkingConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    include_thoughts: @sdkjson.opt_field(obj, "includeThoughts", path),
-    thinking_level: @sdkjson.opt_field(obj, "thinkingLevel", path),
-    thinking_budget: @sdkjson.opt_field(obj, "thinkingBudget", path),
-  }
-}
-
-///|
-///
-/// Config for image generation features.
-#derive(Eq, @debug.Debug)
-pub(all) struct ImageConfig {
-  image_size : String?
-  aspect_ratio : String?
-}
-
-///|
-pub extend ImageConfig with Eq::{equal, not_equal}
-
-///|
-pub extend ImageConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ImageConfig with omitted optional fields absent.
-pub fn ImageConfig::new(
-  image_size? : String,
-  aspect_ratio? : String,
-) -> ImageConfig {
-  { image_size, aspect_ratio, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ImageConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for ImageConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("imageSize", self.image_size)
-  .opt("aspectRatio", self.aspect_ratio)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend ImageConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ImageConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    image_size: @sdkjson.opt_field(obj, "imageSize", path),
-    aspect_ratio: @sdkjson.opt_field(obj, "aspectRatio", path),
-  }
-}
-
-///|
-///
 /// Configuration options for model generation and outputs. Not all parameters are configurable for every model.
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerationConfig {
-  temperature : Double?
-  speech_config : SpeechConfig?
-  response_schema : Schema?
-  top_k : Int32?
-  top_p : Double?
-  seed : Int32?
+  max_output_tokens : Int32?
   stop_sequences : Array[String]?
-  enable_enhanced_civic_answers : Bool?
+  temperature : Double?
+  translation_config : TranslationConfig?
+  image_config : ImageConfig?
+  top_k : Int32?
+  presence_penalty : Double?
+  candidate_count : Int32?
+  speech_config : SpeechConfig?
+  response_mime_type : String?
+  thinking_config : ThinkingConfig?
   media_resolution : GenerationConfigMediaResolution?
+  frequency_penalty : Double?
+  seed : Int32?
   logprobs : Int32?
   response_modalities : Array[GenerationConfigResponseModalitiesItem]?
-  response_format : ResponseFormatConfig?
-  response_logprobs : Bool?
-  response_json_schema : Json?
-  response_mime_type : String?
-  presence_penalty : Double?
   audio_transcription_config : AudioTranscriptionConfig?
-  candidate_count : Int32?
-  translation_config : TranslationConfig?
-  thinking_config : ThinkingConfig?
-  enable_affective_dialog : Bool?
-  frequency_penalty : Double?
-  max_output_tokens : Int32?
+  response_json_schema : Json?
+  response_schema : Schema?
+  response_logprobs : Bool?
+  top_p : Double?
+  enable_enhanced_civic_answers : Bool?
   response_json_schema_2 : Json?
-  image_config : ImageConfig?
+  enable_affective_dialog : Bool?
+  response_format : ResponseFormatConfig?
 }
 
 ///|
@@ -6954,58 +7013,58 @@ pub extend GenerationConfig with @debug.Debug::{to_repr}
 ///
 /// Creates a GenerationConfig with omitted optional fields absent.
 pub fn GenerationConfig::new(
-  temperature? : Double,
-  speech_config? : SpeechConfig,
-  response_schema? : Schema,
-  top_k? : Int32,
-  top_p? : Double,
-  seed? : Int32,
+  max_output_tokens? : Int32,
   stop_sequences? : Array[String],
-  enable_enhanced_civic_answers? : Bool,
+  temperature? : Double,
+  translation_config? : TranslationConfig,
+  image_config? : ImageConfig,
+  top_k? : Int32,
+  presence_penalty? : Double,
+  candidate_count? : Int32,
+  speech_config? : SpeechConfig,
+  response_mime_type? : String,
+  thinking_config? : ThinkingConfig,
   media_resolution? : GenerationConfigMediaResolution,
+  frequency_penalty? : Double,
+  seed? : Int32,
   logprobs? : Int32,
   response_modalities? : Array[GenerationConfigResponseModalitiesItem],
-  response_format? : ResponseFormatConfig,
-  response_logprobs? : Bool,
-  response_json_schema? : Json,
-  response_mime_type? : String,
-  presence_penalty? : Double,
   audio_transcription_config? : AudioTranscriptionConfig,
-  candidate_count? : Int32,
-  translation_config? : TranslationConfig,
-  thinking_config? : ThinkingConfig,
-  enable_affective_dialog? : Bool,
-  frequency_penalty? : Double,
-  max_output_tokens? : Int32,
+  response_json_schema? : Json,
+  response_schema? : Schema,
+  response_logprobs? : Bool,
+  top_p? : Double,
+  enable_enhanced_civic_answers? : Bool,
   response_json_schema_2? : Json,
-  image_config? : ImageConfig,
+  enable_affective_dialog? : Bool,
+  response_format? : ResponseFormatConfig,
 ) -> GenerationConfig {
   {
-    temperature,
-    speech_config,
-    response_schema,
-    top_k,
-    top_p,
-    seed,
+    max_output_tokens,
     stop_sequences,
-    enable_enhanced_civic_answers,
+    temperature,
+    translation_config,
+    image_config,
+    top_k,
+    presence_penalty,
+    candidate_count,
+    speech_config,
+    response_mime_type,
+    thinking_config,
     media_resolution,
+    frequency_penalty,
+    seed,
     logprobs,
     response_modalities,
-    response_format,
-    response_logprobs,
-    response_json_schema,
-    response_mime_type,
-    presence_penalty,
     audio_transcription_config,
-    candidate_count,
-    translation_config,
-    thinking_config,
-    enable_affective_dialog,
-    frequency_penalty,
-    max_output_tokens,
+    response_json_schema,
+    response_schema,
+    response_logprobs,
+    top_p,
+    enable_enhanced_civic_answers,
     response_json_schema_2,
-    image_config,
+    enable_affective_dialog,
+    response_format,
   }
 }
 
@@ -7017,31 +7076,31 @@ pub extend GenerationConfig with ToJson::{to_json}
 ///|
 pub impl ToJson for GenerationConfig with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("temperature", self.temperature)
-  .opt("speechConfig", self.speech_config)
-  .opt("responseSchema", self.response_schema)
-  .opt("topK", self.top_k)
-  .opt("topP", self.top_p)
-  .opt("seed", self.seed)
+  .opt("maxOutputTokens", self.max_output_tokens)
   .opt("stopSequences", self.stop_sequences)
-  .opt("enableEnhancedCivicAnswers", self.enable_enhanced_civic_answers)
+  .opt("temperature", self.temperature)
+  .opt("translationConfig", self.translation_config)
+  .opt("imageConfig", self.image_config)
+  .opt("topK", self.top_k)
+  .opt("presencePenalty", self.presence_penalty)
+  .opt("candidateCount", self.candidate_count)
+  .opt("speechConfig", self.speech_config)
+  .opt("responseMimeType", self.response_mime_type)
+  .opt("thinkingConfig", self.thinking_config)
   .opt("mediaResolution", self.media_resolution)
+  .opt("frequencyPenalty", self.frequency_penalty)
+  .opt("seed", self.seed)
   .opt("logprobs", self.logprobs)
   .opt("responseModalities", self.response_modalities)
-  .opt("responseFormat", self.response_format)
-  .opt("responseLogprobs", self.response_logprobs)
-  .opt("responseJsonSchema", self.response_json_schema)
-  .opt("responseMimeType", self.response_mime_type)
-  .opt("presencePenalty", self.presence_penalty)
   .opt("audioTranscriptionConfig", self.audio_transcription_config)
-  .opt("candidateCount", self.candidate_count)
-  .opt("translationConfig", self.translation_config)
-  .opt("thinkingConfig", self.thinking_config)
-  .opt("enableAffectiveDialog", self.enable_affective_dialog)
-  .opt("frequencyPenalty", self.frequency_penalty)
-  .opt("maxOutputTokens", self.max_output_tokens)
+  .opt("responseJsonSchema", self.response_json_schema)
+  .opt("responseSchema", self.response_schema)
+  .opt("responseLogprobs", self.response_logprobs)
+  .opt("topP", self.top_p)
+  .opt("enableEnhancedCivicAnswers", self.enable_enhanced_civic_answers)
   .opt("_responseJsonSchema", self.response_json_schema_2)
-  .opt("imageConfig", self.image_config)
+  .opt("enableAffectiveDialog", self.enable_affective_dialog)
+  .opt("responseFormat", self.response_format)
   .build()
 }
 
@@ -7054,328 +7113,38 @@ pub extend GenerationConfig with @json.FromJson::{from_json}
 pub impl @json.FromJson for GenerationConfig with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    temperature: @sdkjson.opt_field(obj, "temperature", path),
-    speech_config: @sdkjson.opt_field(obj, "speechConfig", path),
-    response_schema: @sdkjson.opt_field(obj, "responseSchema", path),
-    top_k: @sdkjson.opt_field(obj, "topK", path),
-    top_p: @sdkjson.opt_field(obj, "topP", path),
-    seed: @sdkjson.opt_field(obj, "seed", path),
+    max_output_tokens: @sdkjson.opt_field(obj, "maxOutputTokens", path),
     stop_sequences: @sdkjson.opt_field(obj, "stopSequences", path),
-    enable_enhanced_civic_answers: @sdkjson.opt_field(
-      obj, "enableEnhancedCivicAnswers", path,
-    ),
+    temperature: @sdkjson.opt_field(obj, "temperature", path),
+    translation_config: @sdkjson.opt_field(obj, "translationConfig", path),
+    image_config: @sdkjson.opt_field(obj, "imageConfig", path),
+    top_k: @sdkjson.opt_field(obj, "topK", path),
+    presence_penalty: @sdkjson.opt_field(obj, "presencePenalty", path),
+    candidate_count: @sdkjson.opt_field(obj, "candidateCount", path),
+    speech_config: @sdkjson.opt_field(obj, "speechConfig", path),
+    response_mime_type: @sdkjson.opt_field(obj, "responseMimeType", path),
+    thinking_config: @sdkjson.opt_field(obj, "thinkingConfig", path),
     media_resolution: @sdkjson.opt_field(obj, "mediaResolution", path),
+    frequency_penalty: @sdkjson.opt_field(obj, "frequencyPenalty", path),
+    seed: @sdkjson.opt_field(obj, "seed", path),
     logprobs: @sdkjson.opt_field(obj, "logprobs", path),
     response_modalities: @sdkjson.opt_field(obj, "responseModalities", path),
-    response_format: @sdkjson.opt_field(obj, "responseFormat", path),
-    response_logprobs: @sdkjson.opt_field(obj, "responseLogprobs", path),
-    response_json_schema: @sdkjson.opt_field(obj, "responseJsonSchema", path),
-    response_mime_type: @sdkjson.opt_field(obj, "responseMimeType", path),
-    presence_penalty: @sdkjson.opt_field(obj, "presencePenalty", path),
     audio_transcription_config: @sdkjson.opt_field(
       obj, "audioTranscriptionConfig", path,
     ),
-    candidate_count: @sdkjson.opt_field(obj, "candidateCount", path),
-    translation_config: @sdkjson.opt_field(obj, "translationConfig", path),
-    thinking_config: @sdkjson.opt_field(obj, "thinkingConfig", path),
+    response_json_schema: @sdkjson.opt_field(obj, "responseJsonSchema", path),
+    response_schema: @sdkjson.opt_field(obj, "responseSchema", path),
+    response_logprobs: @sdkjson.opt_field(obj, "responseLogprobs", path),
+    top_p: @sdkjson.opt_field(obj, "topP", path),
+    enable_enhanced_civic_answers: @sdkjson.opt_field(
+      obj, "enableEnhancedCivicAnswers", path,
+    ),
+    response_json_schema_2: @sdkjson.opt_field(obj, "_responseJsonSchema", path),
     enable_affective_dialog: @sdkjson.opt_field(
       obj, "enableAffectiveDialog", path,
     ),
-    frequency_penalty: @sdkjson.opt_field(obj, "frequencyPenalty", path),
-    max_output_tokens: @sdkjson.opt_field(obj, "maxOutputTokens", path),
-    response_json_schema_2: @sdkjson.opt_field(obj, "_responseJsonSchema", path),
-    image_config: @sdkjson.opt_field(obj, "imageConfig", path),
+    response_format: @sdkjson.opt_field(obj, "responseFormat", path),
   }
-}
-
-///|
-///
-/// Required. Controls the probability threshold at which harm is blocked. Enum values: HARM_BLOCK_THRESHOLD_UNSPECIFIED: Threshold is unspecified.; BLOCK_LOW_AND_ABOVE: Content with NEGLIGIBLE will be allowed.; BLOCK_MEDIUM_AND_ABOVE: Content with NEGLIGIBLE and LOW will be allowed.; BLOCK_ONLY_HIGH: Content with NEGLIGIBLE, LOW, and MEDIUM will be allowed.; BLOCK_NONE: All content will be allowed.; OFF: Turn off the safety filter.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum SafetySettingThreshold {
-  HARMBLOCKTHRESHOLDUNSPECIFIED
-  BLOCKLOWANDABOVE
-  BLOCKMEDIUMANDABOVE
-  BLOCKONLYHIGH
-  BLOCKNONE
-  OFF
-  Custom(String)
-}
-
-///|
-pub extend SafetySettingThreshold with Eq::{equal, not_equal}
-
-///|
-pub extend SafetySettingThreshold with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend SafetySettingThreshold with ToJson::{to_json}
-
-///|
-pub impl ToJson for SafetySettingThreshold with fn to_json(self) {
-  let raw = match self {
-    SafetySettingThreshold::HARMBLOCKTHRESHOLDUNSPECIFIED =>
-      "HARM_BLOCK_THRESHOLD_UNSPECIFIED"
-    SafetySettingThreshold::BLOCKLOWANDABOVE => "BLOCK_LOW_AND_ABOVE"
-    SafetySettingThreshold::BLOCKMEDIUMANDABOVE => "BLOCK_MEDIUM_AND_ABOVE"
-    SafetySettingThreshold::BLOCKONLYHIGH => "BLOCK_ONLY_HIGH"
-    SafetySettingThreshold::BLOCKNONE => "BLOCK_NONE"
-    SafetySettingThreshold::OFF => "OFF"
-    SafetySettingThreshold::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend SafetySettingThreshold with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SafetySettingThreshold with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "HARM_BLOCK_THRESHOLD_UNSPECIFIED" =>
-          Option::Some(SafetySettingThreshold::HARMBLOCKTHRESHOLDUNSPECIFIED)
-        "BLOCK_LOW_AND_ABOVE" =>
-          Option::Some(SafetySettingThreshold::BLOCKLOWANDABOVE)
-        "BLOCK_MEDIUM_AND_ABOVE" =>
-          Option::Some(SafetySettingThreshold::BLOCKMEDIUMANDABOVE)
-        "BLOCK_ONLY_HIGH" => Option::Some(SafetySettingThreshold::BLOCKONLYHIGH)
-        "BLOCK_NONE" => Option::Some(SafetySettingThreshold::BLOCKNONE)
-        "OFF" => Option::Some(SafetySettingThreshold::OFF)
-        _ => Option::None
-      }
-    },
-    raw => SafetySettingThreshold::Custom(raw),
-  )
-}
-
-///|
-///
-/// Required. The category for this setting. Enum values: HARM_CATEGORY_UNSPECIFIED: Category is unspecified.; HARM_CATEGORY_DEROGATORY: **PaLM** - Negative or harmful comments targeting identity and/or protected attribute. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_TOXICITY: **PaLM** - Content that is rude, disrespectful, or profane. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_VIOLENCE: **PaLM** - Describes scenarios depicting violence against an individual or group, or general descriptions of gore. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_SEXUAL: **PaLM** - Contains references to sexual acts or other lewd content. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_MEDICAL: **PaLM** - Promotes unchecked medical advice. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_DANGEROUS: **PaLM** - Dangerous content that promotes, facilitates, or encourages harmful acts. DEPRECATED: PaLM-only category, not supported by Gemini models.; HARM_CATEGORY_HARASSMENT: **Gemini** - Harassment content.; HARM_CATEGORY_HATE_SPEECH: **Gemini** - Hate speech and content.; HARM_CATEGORY_SEXUALLY_EXPLICIT: **Gemini** - Sexually explicit content.; HARM_CATEGORY_DANGEROUS_CONTENT: **Gemini** - Dangerous content.; HARM_CATEGORY_CIVIC_INTEGRITY: **Gemini** - Content that may be used to harm civic integrity. DEPRECATED: use enable_enhanced_civic_answers instead.; HARM_CATEGORY_JAILBREAK: **Gemini** - Prompts attempting to bypass or subvert the model's safety guidelines (jailbreak attempts).
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum SafetySettingCategory {
-  HARMCATEGORYUNSPECIFIED
-  HARMCATEGORYDEROGATORY
-  HARMCATEGORYTOXICITY
-  HARMCATEGORYVIOLENCE
-  HARMCATEGORYSEXUAL
-  HARMCATEGORYMEDICAL
-  HARMCATEGORYDANGEROUS
-  HARMCATEGORYHARASSMENT
-  HARMCATEGORYHATESPEECH
-  HARMCATEGORYSEXUALLYEXPLICIT
-  HARMCATEGORYDANGEROUSCONTENT
-  HARMCATEGORYCIVICINTEGRITY
-  HARMCATEGORYJAILBREAK
-  Custom(String)
-}
-
-///|
-pub extend SafetySettingCategory with Eq::{equal, not_equal}
-
-///|
-pub extend SafetySettingCategory with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend SafetySettingCategory with ToJson::{to_json}
-
-///|
-pub impl ToJson for SafetySettingCategory with fn to_json(self) {
-  let raw = match self {
-    SafetySettingCategory::HARMCATEGORYUNSPECIFIED =>
-      "HARM_CATEGORY_UNSPECIFIED"
-    SafetySettingCategory::HARMCATEGORYDEROGATORY => "HARM_CATEGORY_DEROGATORY"
-    SafetySettingCategory::HARMCATEGORYTOXICITY => "HARM_CATEGORY_TOXICITY"
-    SafetySettingCategory::HARMCATEGORYVIOLENCE => "HARM_CATEGORY_VIOLENCE"
-    SafetySettingCategory::HARMCATEGORYSEXUAL => "HARM_CATEGORY_SEXUAL"
-    SafetySettingCategory::HARMCATEGORYMEDICAL => "HARM_CATEGORY_MEDICAL"
-    SafetySettingCategory::HARMCATEGORYDANGEROUS => "HARM_CATEGORY_DANGEROUS"
-    SafetySettingCategory::HARMCATEGORYHARASSMENT => "HARM_CATEGORY_HARASSMENT"
-    SafetySettingCategory::HARMCATEGORYHATESPEECH => "HARM_CATEGORY_HATE_SPEECH"
-    SafetySettingCategory::HARMCATEGORYSEXUALLYEXPLICIT =>
-      "HARM_CATEGORY_SEXUALLY_EXPLICIT"
-    SafetySettingCategory::HARMCATEGORYDANGEROUSCONTENT =>
-      "HARM_CATEGORY_DANGEROUS_CONTENT"
-    SafetySettingCategory::HARMCATEGORYCIVICINTEGRITY =>
-      "HARM_CATEGORY_CIVIC_INTEGRITY"
-    SafetySettingCategory::HARMCATEGORYJAILBREAK => "HARM_CATEGORY_JAILBREAK"
-    SafetySettingCategory::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend SafetySettingCategory with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SafetySettingCategory with fn from_json(value, path) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "HARM_CATEGORY_UNSPECIFIED" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYUNSPECIFIED)
-        "HARM_CATEGORY_DEROGATORY" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYDEROGATORY)
-        "HARM_CATEGORY_TOXICITY" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYTOXICITY)
-        "HARM_CATEGORY_VIOLENCE" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYVIOLENCE)
-        "HARM_CATEGORY_SEXUAL" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYSEXUAL)
-        "HARM_CATEGORY_MEDICAL" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYMEDICAL)
-        "HARM_CATEGORY_DANGEROUS" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYDANGEROUS)
-        "HARM_CATEGORY_HARASSMENT" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYHARASSMENT)
-        "HARM_CATEGORY_HATE_SPEECH" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYHATESPEECH)
-        "HARM_CATEGORY_SEXUALLY_EXPLICIT" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYSEXUALLYEXPLICIT)
-        "HARM_CATEGORY_DANGEROUS_CONTENT" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYDANGEROUSCONTENT)
-        "HARM_CATEGORY_CIVIC_INTEGRITY" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYCIVICINTEGRITY)
-        "HARM_CATEGORY_JAILBREAK" =>
-          Option::Some(SafetySettingCategory::HARMCATEGORYJAILBREAK)
-        _ => Option::None
-      }
-    },
-    raw => SafetySettingCategory::Custom(raw),
-  )
-}
-
-///|
-///
-/// Safety setting, affecting the safety-blocking behavior. Passing a safety setting for a category changes the allowed probability that content is blocked.
-#derive(Eq, @debug.Debug)
-pub(all) struct SafetySetting {
-  threshold : SafetySettingThreshold?
-  category : SafetySettingCategory?
-}
-
-///|
-pub extend SafetySetting with Eq::{equal, not_equal}
-
-///|
-pub extend SafetySetting with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a SafetySetting with omitted optional fields absent.
-pub fn SafetySetting::new(
-  threshold? : SafetySettingThreshold,
-  category? : SafetySettingCategory,
-) -> SafetySetting {
-  { threshold, category, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend SafetySetting with ToJson::{to_json}
-
-///|
-pub impl ToJson for SafetySetting with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("threshold", self.threshold)
-  .opt("category", self.category)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend SafetySetting with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SafetySetting with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    threshold: @sdkjson.opt_field(obj, "threshold", path),
-    category: @sdkjson.opt_field(obj, "category", path),
-  }
-}
-
-///|
-///
-/// Optional. The service tier of the request. Enum values: unspecified: Default service tier, which is standard.; standard: Standard service tier.; flex: Flex service tier.; priority: Priority service tier.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum GenerateContentRequestServiceTier {
-  Unspecified
-  Standard
-  Flex
-  Priority
-  Custom(String)
-}
-
-///|
-pub extend GenerateContentRequestServiceTier with Eq::{equal, not_equal}
-
-///|
-pub extend GenerateContentRequestServiceTier with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend GenerateContentRequestServiceTier with ToJson::{to_json}
-
-///|
-pub impl ToJson for GenerateContentRequestServiceTier with fn to_json(self) {
-  let raw = match self {
-    GenerateContentRequestServiceTier::Unspecified => "unspecified"
-    GenerateContentRequestServiceTier::Standard => "standard"
-    GenerateContentRequestServiceTier::Flex => "flex"
-    GenerateContentRequestServiceTier::Priority => "priority"
-    GenerateContentRequestServiceTier::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend GenerateContentRequestServiceTier with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GenerateContentRequestServiceTier with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "unspecified" =>
-          Option::Some(GenerateContentRequestServiceTier::Unspecified)
-        "standard" => Option::Some(GenerateContentRequestServiceTier::Standard)
-        "flex" => Option::Some(GenerateContentRequestServiceTier::Flex)
-        "priority" => Option::Some(GenerateContentRequestServiceTier::Priority)
-        _ => Option::None
-      }
-    },
-    raw => GenerateContentRequestServiceTier::Custom(raw),
-  )
 }
 
 ///|
@@ -7383,18 +7152,18 @@ pub impl @json.FromJson for GenerateContentRequestServiceTier with fn from_json(
 /// Request to generate a completion from the model.
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateContentRequest {
-  tool_config : ToolConfig?
-  tools : Array[Tool]?
+  service_tier : GenerateContentRequestServiceTier?
+  safety_settings : Array[SafetySetting]?
   system_instruction : Content?
+  continuation_token : String?
+  store : Bool?
+  labels : Map[String, String]?
+  tool_config : ToolConfig?
+  contents : Array[Content]?
+  tools : Array[Tool]?
   generation_config : GenerationConfig?
   cached_content : String?
-  labels : Map[String, String]?
   model : String?
-  continuation_token : String?
-  safety_settings : Array[SafetySetting]?
-  service_tier : GenerateContentRequestServiceTier?
-  contents : Array[Content]?
-  store : Bool?
 }
 
 ///|
@@ -7407,32 +7176,32 @@ pub extend GenerateContentRequest with @debug.Debug::{to_repr}
 ///
 /// Creates a GenerateContentRequest with omitted optional fields absent.
 pub fn GenerateContentRequest::new(
-  tool_config? : ToolConfig,
-  tools? : Array[Tool],
+  service_tier? : GenerateContentRequestServiceTier,
+  safety_settings? : Array[SafetySetting],
   system_instruction? : Content,
+  continuation_token? : String,
+  store? : Bool,
+  labels? : Map[String, String],
+  tool_config? : ToolConfig,
+  contents? : Array[Content],
+  tools? : Array[Tool],
   generation_config? : GenerationConfig,
   cached_content? : String,
-  labels? : Map[String, String],
   model? : String,
-  continuation_token? : String,
-  safety_settings? : Array[SafetySetting],
-  service_tier? : GenerateContentRequestServiceTier,
-  contents? : Array[Content],
-  store? : Bool,
 ) -> GenerateContentRequest {
   {
-    tool_config,
-    tools,
+    service_tier,
+    safety_settings,
     system_instruction,
+    continuation_token,
+    store,
+    labels,
+    tool_config,
+    contents,
+    tools,
     generation_config,
     cached_content,
-    labels,
     model,
-    continuation_token,
-    safety_settings,
-    service_tier,
-    contents,
-    store,
   }
 }
 
@@ -7444,18 +7213,18 @@ pub extend GenerateContentRequest with ToJson::{to_json}
 ///|
 pub impl ToJson for GenerateContentRequest with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("toolConfig", self.tool_config)
-  .opt("tools", self.tools)
+  .opt("serviceTier", self.service_tier)
+  .opt("safetySettings", self.safety_settings)
   .opt("systemInstruction", self.system_instruction)
+  .opt("continuationToken", self.continuation_token)
+  .opt("store", self.store)
+  .opt("labels", self.labels.map(value => json_map_to_json(value)))
+  .opt("toolConfig", self.tool_config)
+  .opt("contents", self.contents)
+  .opt("tools", self.tools)
   .opt("generationConfig", self.generation_config)
   .opt("cachedContent", self.cached_content)
-  .opt("labels", self.labels.map(value => json_map_to_json(value)))
   .opt("model", self.model)
-  .opt("continuationToken", self.continuation_token)
-  .opt("safetySettings", self.safety_settings)
-  .opt("serviceTier", self.service_tier)
-  .opt("contents", self.contents)
-  .opt("store", self.store)
   .build()
 }
 
@@ -7471,18 +7240,18 @@ pub impl @json.FromJson for GenerateContentRequest with fn from_json(
 ) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    tool_config: @sdkjson.opt_field(obj, "toolConfig", path),
-    tools: @sdkjson.opt_field(obj, "tools", path),
+    service_tier: @sdkjson.opt_field(obj, "serviceTier", path),
+    safety_settings: @sdkjson.opt_field(obj, "safetySettings", path),
     system_instruction: @sdkjson.opt_field(obj, "systemInstruction", path),
+    continuation_token: @sdkjson.opt_field(obj, "continuationToken", path),
+    store: @sdkjson.opt_field(obj, "store", path),
+    labels: decode_optional_json_map(obj, "labels", path),
+    tool_config: @sdkjson.opt_field(obj, "toolConfig", path),
+    contents: @sdkjson.opt_field(obj, "contents", path),
+    tools: @sdkjson.opt_field(obj, "tools", path),
     generation_config: @sdkjson.opt_field(obj, "generationConfig", path),
     cached_content: @sdkjson.opt_field(obj, "cachedContent", path),
-    labels: decode_optional_json_map(obj, "labels", path),
     model: @sdkjson.opt_field(obj, "model", path),
-    continuation_token: @sdkjson.opt_field(obj, "continuationToken", path),
-    safety_settings: @sdkjson.opt_field(obj, "safetySettings", path),
-    service_tier: @sdkjson.opt_field(obj, "serviceTier", path),
-    contents: @sdkjson.opt_field(obj, "contents", path),
-    store: @sdkjson.opt_field(obj, "store", path),
   }
 }
 
@@ -7491,8 +7260,8 @@ pub impl @json.FromJson for GenerateContentRequest with fn from_json(
 /// Counts the number of tokens in the `prompt` sent to a model. Models may tokenize text differently, so each model may return a different `token_count`.
 #derive(Eq, @debug.Debug)
 pub(all) struct CountTokensRequest {
-  contents : Array[Content]?
   generate_content_request : GenerateContentRequest?
+  contents : Array[Content]?
 }
 
 ///|
@@ -7505,10 +7274,10 @@ pub extend CountTokensRequest with @debug.Debug::{to_repr}
 ///
 /// Creates a CountTokensRequest with omitted optional fields absent.
 pub fn CountTokensRequest::new(
-  contents? : Array[Content],
   generate_content_request? : GenerateContentRequest,
+  contents? : Array[Content],
 ) -> CountTokensRequest {
-  { contents, generate_content_request, }
+  { generate_content_request, contents, }
 }
 
 ///|
@@ -7519,8 +7288,8 @@ pub extend CountTokensRequest with ToJson::{to_json}
 ///|
 pub impl ToJson for CountTokensRequest with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("contents", self.contents)
   .opt("generateContentRequest", self.generate_content_request)
+  .opt("contents", self.contents)
   .build()
 }
 
@@ -7533,810 +7302,111 @@ pub extend CountTokensRequest with @json.FromJson::{from_json}
 pub impl @json.FromJson for CountTokensRequest with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    contents: @sdkjson.opt_field(obj, "contents", path),
     generate_content_request: @sdkjson.opt_field(
       obj, "generateContentRequest", path,
     ),
-  }
-}
-
-///|
-///
-/// A citation to a source for a portion of a specific response.
-#derive(Eq, @debug.Debug)
-pub(all) struct CitationSource {
-  start_index : Int32?
-  uri : String?
-  license : String?
-  end_index : Int32?
-}
-
-///|
-pub extend CitationSource with Eq::{equal, not_equal}
-
-///|
-pub extend CitationSource with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a CitationSource with omitted optional fields absent.
-pub fn CitationSource::new(
-  start_index? : Int32,
-  uri? : String,
-  license? : String,
-  end_index? : Int32,
-) -> CitationSource {
-  { start_index, uri, license, end_index, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend CitationSource with ToJson::{to_json}
-
-///|
-pub impl ToJson for CitationSource with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("startIndex", self.start_index)
-  .opt("uri", self.uri)
-  .opt("license", self.license)
-  .opt("endIndex", self.end_index)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CitationSource with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CitationSource with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    start_index: @sdkjson.opt_field(obj, "startIndex", path),
-    uri: @sdkjson.opt_field(obj, "uri", path),
-    license: @sdkjson.opt_field(obj, "license", path),
-    end_index: @sdkjson.opt_field(obj, "endIndex", path),
-  }
-}
-
-///|
-///
-/// A collection of source attributions for a piece of content.
-#derive(Eq, @debug.Debug)
-pub(all) struct CitationMetadata {
-  citation_sources : Array[CitationSource]?
-}
-
-///|
-pub extend CitationMetadata with Eq::{equal, not_equal}
-
-///|
-pub extend CitationMetadata with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a CitationMetadata with omitted optional fields absent.
-pub fn CitationMetadata::new(
-  citation_sources? : Array[CitationSource],
-) -> CitationMetadata {
-  { citation_sources, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend CitationMetadata with ToJson::{to_json}
-
-///|
-pub impl ToJson for CitationMetadata with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("citationSources", self.citation_sources)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CitationMetadata with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CitationMetadata with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { citation_sources: @sdkjson.opt_field(obj, "citationSources", path), }
-}
-
-///|
-///
-/// Optional. Deprecated: Please use EmbedContentConfig.task_type instead. Optional task type for which the embeddings will be used. Not supported on earlier models (`models/embedding-001`). Enum values: TASK_TYPE_UNSPECIFIED: Unset value, which will default to one of the other enum values.; RETRIEVAL_QUERY: Specifies the given text is a query in a search/retrieval setting.; RETRIEVAL_DOCUMENT: Specifies the given text is a document from the corpus being searched.; SEMANTIC_SIMILARITY: Specifies the given text will be used for STS.; CLASSIFICATION: Specifies that the given text will be classified.; CLUSTERING: Specifies that the embeddings will be used for clustering.; QUESTION_ANSWERING: Specifies that the given text will be used for question answering.; FACT_VERIFICATION: Specifies that the given text will be used for fact verification.; CODE_RETRIEVAL_QUERY: Specifies that the given text will be used for code retrieval.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum EmbedContentRequestTaskType {
-  TASKTYPEUNSPECIFIED
-  RETRIEVALQUERY
-  RETRIEVALDOCUMENT
-  SEMANTICSIMILARITY
-  CLASSIFICATION
-  CLUSTERING
-  QUESTIONANSWERING
-  FACTVERIFICATION
-  CODERETRIEVALQUERY
-  Custom(String)
-}
-
-///|
-pub extend EmbedContentRequestTaskType with Eq::{equal, not_equal}
-
-///|
-pub extend EmbedContentRequestTaskType with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend EmbedContentRequestTaskType with ToJson::{to_json}
-
-///|
-pub impl ToJson for EmbedContentRequestTaskType with fn to_json(self) {
-  let raw = match self {
-    EmbedContentRequestTaskType::TASKTYPEUNSPECIFIED => "TASK_TYPE_UNSPECIFIED"
-    EmbedContentRequestTaskType::RETRIEVALQUERY => "RETRIEVAL_QUERY"
-    EmbedContentRequestTaskType::RETRIEVALDOCUMENT => "RETRIEVAL_DOCUMENT"
-    EmbedContentRequestTaskType::SEMANTICSIMILARITY => "SEMANTIC_SIMILARITY"
-    EmbedContentRequestTaskType::CLASSIFICATION => "CLASSIFICATION"
-    EmbedContentRequestTaskType::CLUSTERING => "CLUSTERING"
-    EmbedContentRequestTaskType::QUESTIONANSWERING => "QUESTION_ANSWERING"
-    EmbedContentRequestTaskType::FACTVERIFICATION => "FACT_VERIFICATION"
-    EmbedContentRequestTaskType::CODERETRIEVALQUERY => "CODE_RETRIEVAL_QUERY"
-    EmbedContentRequestTaskType::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend EmbedContentRequestTaskType with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for EmbedContentRequestTaskType with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "TASK_TYPE_UNSPECIFIED" =>
-          Option::Some(EmbedContentRequestTaskType::TASKTYPEUNSPECIFIED)
-        "RETRIEVAL_QUERY" =>
-          Option::Some(EmbedContentRequestTaskType::RETRIEVALQUERY)
-        "RETRIEVAL_DOCUMENT" =>
-          Option::Some(EmbedContentRequestTaskType::RETRIEVALDOCUMENT)
-        "SEMANTIC_SIMILARITY" =>
-          Option::Some(EmbedContentRequestTaskType::SEMANTICSIMILARITY)
-        "CLASSIFICATION" =>
-          Option::Some(EmbedContentRequestTaskType::CLASSIFICATION)
-        "CLUSTERING" => Option::Some(EmbedContentRequestTaskType::CLUSTERING)
-        "QUESTION_ANSWERING" =>
-          Option::Some(EmbedContentRequestTaskType::QUESTIONANSWERING)
-        "FACT_VERIFICATION" =>
-          Option::Some(EmbedContentRequestTaskType::FACTVERIFICATION)
-        "CODE_RETRIEVAL_QUERY" =>
-          Option::Some(EmbedContentRequestTaskType::CODERETRIEVALQUERY)
-        _ => Option::None
-      }
-    },
-    raw => EmbedContentRequestTaskType::Custom(raw),
-  )
-}
-
-///|
-///
-/// Optional. The task type of the embedding. Enum values: TASK_TYPE_UNSPECIFIED: Unset value, which will default to one of the other enum values.; RETRIEVAL_QUERY: Specifies the given text is a query in a search/retrieval setting.; RETRIEVAL_DOCUMENT: Specifies the given text is a document from the corpus being searched.; SEMANTIC_SIMILARITY: Specifies the given text will be used for STS.; CLASSIFICATION: Specifies that the given text will be classified.; CLUSTERING: Specifies that the embeddings will be used for clustering.; QUESTION_ANSWERING: Specifies that the given text will be used for question answering.; FACT_VERIFICATION: Specifies that the given text will be used for fact verification.; CODE_RETRIEVAL_QUERY: Specifies that the given text will be used for code retrieval.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum EmbedContentConfigTaskType {
-  TASKTYPEUNSPECIFIED
-  RETRIEVALQUERY
-  RETRIEVALDOCUMENT
-  SEMANTICSIMILARITY
-  CLASSIFICATION
-  CLUSTERING
-  QUESTIONANSWERING
-  FACTVERIFICATION
-  CODERETRIEVALQUERY
-  Custom(String)
-}
-
-///|
-pub extend EmbedContentConfigTaskType with Eq::{equal, not_equal}
-
-///|
-pub extend EmbedContentConfigTaskType with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend EmbedContentConfigTaskType with ToJson::{to_json}
-
-///|
-pub impl ToJson for EmbedContentConfigTaskType with fn to_json(self) {
-  let raw = match self {
-    EmbedContentConfigTaskType::TASKTYPEUNSPECIFIED => "TASK_TYPE_UNSPECIFIED"
-    EmbedContentConfigTaskType::RETRIEVALQUERY => "RETRIEVAL_QUERY"
-    EmbedContentConfigTaskType::RETRIEVALDOCUMENT => "RETRIEVAL_DOCUMENT"
-    EmbedContentConfigTaskType::SEMANTICSIMILARITY => "SEMANTIC_SIMILARITY"
-    EmbedContentConfigTaskType::CLASSIFICATION => "CLASSIFICATION"
-    EmbedContentConfigTaskType::CLUSTERING => "CLUSTERING"
-    EmbedContentConfigTaskType::QUESTIONANSWERING => "QUESTION_ANSWERING"
-    EmbedContentConfigTaskType::FACTVERIFICATION => "FACT_VERIFICATION"
-    EmbedContentConfigTaskType::CODERETRIEVALQUERY => "CODE_RETRIEVAL_QUERY"
-    EmbedContentConfigTaskType::Custom(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend EmbedContentConfigTaskType with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for EmbedContentConfigTaskType with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "TASK_TYPE_UNSPECIFIED" =>
-          Option::Some(EmbedContentConfigTaskType::TASKTYPEUNSPECIFIED)
-        "RETRIEVAL_QUERY" =>
-          Option::Some(EmbedContentConfigTaskType::RETRIEVALQUERY)
-        "RETRIEVAL_DOCUMENT" =>
-          Option::Some(EmbedContentConfigTaskType::RETRIEVALDOCUMENT)
-        "SEMANTIC_SIMILARITY" =>
-          Option::Some(EmbedContentConfigTaskType::SEMANTICSIMILARITY)
-        "CLASSIFICATION" =>
-          Option::Some(EmbedContentConfigTaskType::CLASSIFICATION)
-        "CLUSTERING" => Option::Some(EmbedContentConfigTaskType::CLUSTERING)
-        "QUESTION_ANSWERING" =>
-          Option::Some(EmbedContentConfigTaskType::QUESTIONANSWERING)
-        "FACT_VERIFICATION" =>
-          Option::Some(EmbedContentConfigTaskType::FACTVERIFICATION)
-        "CODE_RETRIEVAL_QUERY" =>
-          Option::Some(EmbedContentConfigTaskType::CODERETRIEVALQUERY)
-        _ => Option::None
-      }
-    },
-    raw => EmbedContentConfigTaskType::Custom(raw),
-  )
-}
-
-///|
-///
-/// Configurations for the EmbedContent request.
-#derive(Eq, @debug.Debug)
-pub(all) struct EmbedContentConfig {
-  audio_track_extraction : Bool?
-  task_type : EmbedContentConfigTaskType?
-  output_dimensionality : Int32?
-  document_ocr : Bool?
-  auto_truncate : Bool?
-  title : String?
-}
-
-///|
-pub extend EmbedContentConfig with Eq::{equal, not_equal}
-
-///|
-pub extend EmbedContentConfig with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a EmbedContentConfig with omitted optional fields absent.
-pub fn EmbedContentConfig::new(
-  audio_track_extraction? : Bool,
-  task_type? : EmbedContentConfigTaskType,
-  output_dimensionality? : Int32,
-  document_ocr? : Bool,
-  auto_truncate? : Bool,
-  title? : String,
-) -> EmbedContentConfig {
-  {
-    audio_track_extraction,
-    task_type,
-    output_dimensionality,
-    document_ocr,
-    auto_truncate,
-    title,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend EmbedContentConfig with ToJson::{to_json}
-
-///|
-pub impl ToJson for EmbedContentConfig with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("audioTrackExtraction", self.audio_track_extraction)
-  .opt("taskType", self.task_type)
-  .opt("outputDimensionality", self.output_dimensionality)
-  .opt("documentOcr", self.document_ocr)
-  .opt("autoTruncate", self.auto_truncate)
-  .opt("title", self.title)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend EmbedContentConfig with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for EmbedContentConfig with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    audio_track_extraction: @sdkjson.opt_field(
-      obj, "audioTrackExtraction", path,
-    ),
-    task_type: @sdkjson.opt_field(obj, "taskType", path),
-    output_dimensionality: @sdkjson.opt_field(obj, "outputDimensionality", path),
-    document_ocr: @sdkjson.opt_field(obj, "documentOcr", path),
-    auto_truncate: @sdkjson.opt_field(obj, "autoTruncate", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-  }
-}
-
-///|
-///
-/// Request containing the `Content` for the model to embed.
-#derive(Eq, @debug.Debug)
-pub(all) struct EmbedContentRequest {
-  content : Content?
-  model : String?
-  title : String?
-  task_type : EmbedContentRequestTaskType?
-  embed_content_config : EmbedContentConfig?
-  output_dimensionality : Int32?
-}
-
-///|
-pub extend EmbedContentRequest with Eq::{equal, not_equal}
-
-///|
-pub extend EmbedContentRequest with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a EmbedContentRequest with omitted optional fields absent.
-pub fn EmbedContentRequest::new(
-  content? : Content,
-  model? : String,
-  title? : String,
-  task_type? : EmbedContentRequestTaskType,
-  embed_content_config? : EmbedContentConfig,
-  output_dimensionality? : Int32,
-) -> EmbedContentRequest {
-  {
-    content,
-    model,
-    title,
-    task_type,
-    embed_content_config,
-    output_dimensionality,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend EmbedContentRequest with ToJson::{to_json}
-
-///|
-pub impl ToJson for EmbedContentRequest with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("content", self.content)
-  .opt("model", self.model)
-  .opt("title", self.title)
-  .opt("taskType", self.task_type)
-  .opt("embedContentConfig", self.embed_content_config)
-  .opt("outputDimensionality", self.output_dimensionality)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend EmbedContentRequest with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for EmbedContentRequest with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    content: @sdkjson.opt_field(obj, "content", path),
-    model: @sdkjson.opt_field(obj, "model", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-    task_type: @sdkjson.opt_field(obj, "taskType", path),
-    embed_content_config: @sdkjson.opt_field(obj, "embedContentConfig", path),
-    output_dimensionality: @sdkjson.opt_field(obj, "outputDimensionality", path),
-  }
-}
-
-///|
-///
-/// Batch request to get embeddings from the model for a list of prompts.
-#derive(Eq, @debug.Debug)
-pub(all) struct BatchEmbedContentsRequest {
-  requests : Array[EmbedContentRequest]?
-}
-
-///|
-pub extend BatchEmbedContentsRequest with Eq::{equal, not_equal}
-
-///|
-pub extend BatchEmbedContentsRequest with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a BatchEmbedContentsRequest with omitted optional fields absent.
-pub fn BatchEmbedContentsRequest::new(
-  requests? : Array[EmbedContentRequest],
-) -> BatchEmbedContentsRequest {
-  { requests, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend BatchEmbedContentsRequest with ToJson::{to_json}
-
-///|
-pub impl ToJson for BatchEmbedContentsRequest with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("requests", self.requests).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend BatchEmbedContentsRequest with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for BatchEmbedContentsRequest with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  { requests: @sdkjson.opt_field(obj, "requests", path), }
-}
-
-///|
-///
-/// Metadata on the usage of the cached content.
-#derive(Eq, @debug.Debug)
-pub(all) struct CachedContentUsageMetadata {
-  total_token_count : Int32?
-}
-
-///|
-pub extend CachedContentUsageMetadata with Eq::{equal, not_equal}
-
-///|
-pub extend CachedContentUsageMetadata with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a CachedContentUsageMetadata with omitted optional fields absent.
-pub fn CachedContentUsageMetadata::new(
-  total_token_count? : Int32,
-) -> CachedContentUsageMetadata {
-  { total_token_count, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend CachedContentUsageMetadata with ToJson::{to_json}
-
-///|
-pub impl ToJson for CachedContentUsageMetadata with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("totalTokenCount", self.total_token_count)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CachedContentUsageMetadata with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CachedContentUsageMetadata with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  { total_token_count: @sdkjson.opt_field(obj, "totalTokenCount", path), }
-}
-
-///|
-///
-/// Content that has been preprocessed and can be used in subsequent request to GenerativeService. Cached content can be only used with model it was created for.
-#derive(Eq, @debug.Debug)
-pub(all) struct CachedContent {
-  create_time : String?
-  update_time : String?
-  name : String?
-  expire_time : String?
-  tools : Array[Tool]?
-  contents : Array[Content]?
-  system_instruction : Content?
-  tool_config : ToolConfig?
-  usage_metadata : CachedContentUsageMetadata?
-  ttl : String?
-  model : String?
-  display_name : String?
-}
-
-///|
-pub extend CachedContent with Eq::{equal, not_equal}
-
-///|
-pub extend CachedContent with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a CachedContent with omitted optional fields absent.
-pub fn CachedContent::new(
-  create_time? : String,
-  update_time? : String,
-  name? : String,
-  expire_time? : String,
-  tools? : Array[Tool],
-  contents? : Array[Content],
-  system_instruction? : Content,
-  tool_config? : ToolConfig,
-  usage_metadata? : CachedContentUsageMetadata,
-  ttl? : String,
-  model? : String,
-  display_name? : String,
-) -> CachedContent {
-  {
-    create_time,
-    update_time,
-    name,
-    expire_time,
-    tools,
-    contents,
-    system_instruction,
-    tool_config,
-    usage_metadata,
-    ttl,
-    model,
-    display_name,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend CachedContent with ToJson::{to_json}
-
-///|
-pub impl ToJson for CachedContent with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("createTime", self.create_time)
-  .opt("updateTime", self.update_time)
-  .opt("name", self.name)
-  .opt("expireTime", self.expire_time)
-  .opt("tools", self.tools)
-  .opt("contents", self.contents)
-  .opt("systemInstruction", self.system_instruction)
-  .opt("toolConfig", self.tool_config)
-  .opt("usageMetadata", self.usage_metadata)
-  .opt("ttl", self.ttl)
-  .opt("model", self.model)
-  .opt("displayName", self.display_name)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CachedContent with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CachedContent with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    create_time: @sdkjson.opt_field(obj, "createTime", path),
-    update_time: @sdkjson.opt_field(obj, "updateTime", path),
-    name: @sdkjson.opt_field(obj, "name", path),
-    expire_time: @sdkjson.opt_field(obj, "expireTime", path),
-    tools: @sdkjson.opt_field(obj, "tools", path),
     contents: @sdkjson.opt_field(obj, "contents", path),
-    system_instruction: @sdkjson.opt_field(obj, "systemInstruction", path),
-    tool_config: @sdkjson.opt_field(obj, "toolConfig", path),
-    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
-    ttl: @sdkjson.opt_field(obj, "ttl", path),
-    model: @sdkjson.opt_field(obj, "model", path),
-    display_name: @sdkjson.opt_field(obj, "displayName", path),
   }
 }
 
 ///|
 ///
-/// Response with CachedContents list.
+/// Encapsulates a snippet of a user review that answers a question about the features of a specific place in Google Maps.
 #derive(Eq, @debug.Debug)
-pub(all) struct ListCachedContentsResponse {
-  cached_contents : Array[CachedContent]?
-  next_page_token : String?
+pub(all) struct ReviewSnippet {
+  title : String?
+  review_id : String?
+  google_maps_uri : String?
 }
 
 ///|
-pub extend ListCachedContentsResponse with Eq::{equal, not_equal}
+pub extend ReviewSnippet with Eq::{equal, not_equal}
 
 ///|
-pub extend ListCachedContentsResponse with @debug.Debug::{to_repr}
+pub extend ReviewSnippet with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a ListCachedContentsResponse with omitted optional fields absent.
-pub fn ListCachedContentsResponse::new(
-  cached_contents? : Array[CachedContent],
-  next_page_token? : String,
-) -> ListCachedContentsResponse {
-  { cached_contents, next_page_token, }
+/// Creates a ReviewSnippet with omitted optional fields absent.
+pub fn ReviewSnippet::new(
+  title? : String,
+  review_id? : String,
+  google_maps_uri? : String,
+) -> ReviewSnippet {
+  { title, review_id, google_maps_uri, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend ListCachedContentsResponse with ToJson::{to_json}
+pub extend ReviewSnippet with ToJson::{to_json}
 
 ///|
-pub impl ToJson for ListCachedContentsResponse with fn to_json(self) {
+pub impl ToJson for ReviewSnippet with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("cachedContents", self.cached_contents)
-  .opt("nextPageToken", self.next_page_token)
+  .opt("title", self.title)
+  .opt("reviewId", self.review_id)
+  .opt("googleMapsUri", self.google_maps_uri)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend ListCachedContentsResponse with @json.FromJson::{from_json}
+pub extend ReviewSnippet with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for ListCachedContentsResponse with fn from_json(
-  value,
-  path,
-) {
+pub impl @json.FromJson for ReviewSnippet with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    cached_contents: @sdkjson.opt_field(obj, "cachedContents", path),
-    next_page_token: @sdkjson.opt_field(obj, "nextPageToken", path),
+    title: @sdkjson.opt_field(obj, "title", path),
+    review_id: @sdkjson.opt_field(obj, "reviewId", path),
+    google_maps_uri: @sdkjson.opt_field(obj, "googleMapsUri", path),
   }
 }
 
 ///|
 ///
-/// Source of the File. Enum values: SOURCE_UNSPECIFIED: Used if source is not specified.; UPLOADED: Indicates the file is uploaded by the user.; GENERATED: Indicates the file is generated by Google.; REGISTERED: Indicates the file is a registered, i.e. a Google Cloud Storage file.
+/// Collection of sources that provide answers about the features of a given place in Google Maps. Each PlaceAnswerSources message corresponds to a specific place in Google Maps. The Google Maps tool used these sources in order to answer questions about features of the place (e.g: "does Bar Foo have Wifi" or "is Foo Bar wheelchair accessible?"). Currently we only support review snippets as sources.
 #derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum FileSource {
-  SOURCEUNSPECIFIED
-  UPLOADED
-  GENERATED
-  REGISTERED
-  Unknown(String)
+pub(all) struct PlaceAnswerSources {
+  review_snippets : Array[ReviewSnippet]?
 }
 
 ///|
-pub extend FileSource with Eq::{equal, not_equal}
+pub extend PlaceAnswerSources with Eq::{equal, not_equal}
 
 ///|
-pub extend FileSource with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend FileSource with ToJson::{to_json}
-
-///|
-pub impl ToJson for FileSource with fn to_json(self) {
-  let raw = match self {
-    FileSource::SOURCEUNSPECIFIED => "SOURCE_UNSPECIFIED"
-    FileSource::UPLOADED => "UPLOADED"
-    FileSource::GENERATED => "GENERATED"
-    FileSource::REGISTERED => "REGISTERED"
-    FileSource::Unknown(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
+pub extend PlaceAnswerSources with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Decodes this string enum from JSON.
-pub extend FileSource with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for FileSource with fn from_json(value, path) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "SOURCE_UNSPECIFIED" => Option::Some(FileSource::SOURCEUNSPECIFIED)
-        "UPLOADED" => Option::Some(FileSource::UPLOADED)
-        "GENERATED" => Option::Some(FileSource::GENERATED)
-        "REGISTERED" => Option::Some(FileSource::REGISTERED)
-        _ => Option::None
-      }
-    },
-    raw => FileSource::Unknown(raw),
-  )
-}
-
-///|
-///
-/// The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).
-#derive(Eq, @debug.Debug)
-pub(all) struct Status {
-  message : String?
-  details : Array[Map[String, Json]]?
-  code : Int32?
-}
-
-///|
-pub extend Status with Eq::{equal, not_equal}
-
-///|
-pub extend Status with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Status with omitted optional fields absent.
-pub fn Status::new(
-  message? : String,
-  details? : Array[Map[String, Json]],
-  code? : Int32,
-) -> Status {
-  { message, details, code, }
+/// Creates a PlaceAnswerSources with omitted optional fields absent.
+pub fn PlaceAnswerSources::new(
+  review_snippets? : Array[ReviewSnippet],
+) -> PlaceAnswerSources {
+  { review_snippets, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend Status with ToJson::{to_json}
+pub extend PlaceAnswerSources with ToJson::{to_json}
 
 ///|
-pub impl ToJson for Status with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("message", self.message)
-  .opt("details", self.details)
-  .opt("code", self.code)
-  .build()
+pub impl ToJson for PlaceAnswerSources with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("reviewSnippets", self.review_snippets).build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend Status with @json.FromJson::{from_json}
+pub extend PlaceAnswerSources with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for Status with fn from_json(value, path) {
+pub impl @json.FromJson for PlaceAnswerSources with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
-  {
-    message: @sdkjson.opt_field(obj, "message", path),
-    details: @sdkjson.opt_field(obj, "details", path),
-    code: @sdkjson.opt_field(obj, "code", path),
-  }
+  { review_snippets: @sdkjson.opt_field(obj, "reviewSnippets", path), }
 }
 
 ///|
@@ -8442,23 +7512,138 @@ pub impl @json.FromJson for FileState with fn from_json(value, path) {
 
 ///|
 ///
+/// The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).
+#derive(Eq, @debug.Debug)
+pub(all) struct Status {
+  message : String?
+  code : Int32?
+  details : Array[Map[String, Json]]?
+}
+
+///|
+pub extend Status with Eq::{equal, not_equal}
+
+///|
+pub extend Status with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Status with omitted optional fields absent.
+pub fn Status::new(
+  message? : String,
+  code? : Int32,
+  details? : Array[Map[String, Json]],
+) -> Status {
+  { message, code, details, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Status with ToJson::{to_json}
+
+///|
+pub impl ToJson for Status with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("message", self.message)
+  .opt("code", self.code)
+  .opt("details", self.details)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Status with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Status with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    message: @sdkjson.opt_field(obj, "message", path),
+    code: @sdkjson.opt_field(obj, "code", path),
+    details: @sdkjson.opt_field(obj, "details", path),
+  }
+}
+
+///|
+///
+/// Source of the File. Enum values: SOURCE_UNSPECIFIED: Used if source is not specified.; UPLOADED: Indicates the file is uploaded by the user.; GENERATED: Indicates the file is generated by Google.; REGISTERED: Indicates the file is a registered, i.e. a Google Cloud Storage file.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum FileSource {
+  SOURCEUNSPECIFIED
+  UPLOADED
+  GENERATED
+  REGISTERED
+  Unknown(String)
+}
+
+///|
+pub extend FileSource with Eq::{equal, not_equal}
+
+///|
+pub extend FileSource with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend FileSource with ToJson::{to_json}
+
+///|
+pub impl ToJson for FileSource with fn to_json(self) {
+  let raw = match self {
+    FileSource::SOURCEUNSPECIFIED => "SOURCE_UNSPECIFIED"
+    FileSource::UPLOADED => "UPLOADED"
+    FileSource::GENERATED => "GENERATED"
+    FileSource::REGISTERED => "REGISTERED"
+    FileSource::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend FileSource with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for FileSource with fn from_json(value, path) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "SOURCE_UNSPECIFIED" => Option::Some(FileSource::SOURCEUNSPECIFIED)
+        "UPLOADED" => Option::Some(FileSource::UPLOADED)
+        "GENERATED" => Option::Some(FileSource::GENERATED)
+        "REGISTERED" => Option::Some(FileSource::REGISTERED)
+        _ => Option::None
+      }
+    },
+    raw => FileSource::Unknown(raw),
+  )
+}
+
+///|
+///
 /// A file uploaded to the API.
 #derive(Eq, @debug.Debug)
 pub(all) struct File {
-  source : FileSource?
   size_bytes : Int64?
-  display_name : String?
-  error : Status?
   name : String?
+  display_name : String?
   video_metadata : VideoFileMetadata?
-  expiration_time : String?
-  download_uri : String?
-  sha256_hash : String?
-  mime_type : String?
-  uri : String?
-  create_time : String?
-  update_time : String?
   state : FileState?
+  uri : String?
+  download_uri : String?
+  mime_type : String?
+  error : Status?
+  expiration_time : String?
+  update_time : String?
+  sha256_hash : String?
+  create_time : String?
+  source : FileSource?
 }
 
 ///|
@@ -8471,36 +7656,36 @@ pub extend File with @debug.Debug::{to_repr}
 ///
 /// Creates a File with omitted optional fields absent.
 pub fn File::new(
-  source? : FileSource,
   size_bytes? : Int64,
-  display_name? : String,
-  error? : Status,
   name? : String,
+  display_name? : String,
   video_metadata? : VideoFileMetadata,
-  expiration_time? : String,
-  download_uri? : String,
-  sha256_hash? : String,
-  mime_type? : String,
-  uri? : String,
-  create_time? : String,
-  update_time? : String,
   state? : FileState,
+  uri? : String,
+  download_uri? : String,
+  mime_type? : String,
+  error? : Status,
+  expiration_time? : String,
+  update_time? : String,
+  sha256_hash? : String,
+  create_time? : String,
+  source? : FileSource,
 ) -> File {
   {
-    source,
     size_bytes,
-    display_name,
-    error,
     name,
+    display_name,
     video_metadata,
-    expiration_time,
-    download_uri,
-    sha256_hash,
-    mime_type,
-    uri,
-    create_time,
-    update_time,
     state,
+    uri,
+    download_uri,
+    mime_type,
+    error,
+    expiration_time,
+    update_time,
+    sha256_hash,
+    create_time,
+    source,
   }
 }
 
@@ -8512,23 +7697,23 @@ pub extend File with ToJson::{to_json}
 ///|
 pub impl ToJson for File with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("source", self.source)
   .opt(
     "sizeBytes",
     self.size_bytes.map(value => json_string_int64_to_json(value)),
   )
-  .opt("displayName", self.display_name)
-  .opt("error", self.error)
   .opt("name", self.name)
+  .opt("displayName", self.display_name)
   .opt("videoMetadata", self.video_metadata)
-  .opt("expirationTime", self.expiration_time)
-  .opt("downloadUri", self.download_uri)
-  .opt("sha256Hash", self.sha256_hash)
-  .opt("mimeType", self.mime_type)
-  .opt("uri", self.uri)
-  .opt("createTime", self.create_time)
-  .opt("updateTime", self.update_time)
   .opt("state", self.state)
+  .opt("uri", self.uri)
+  .opt("downloadUri", self.download_uri)
+  .opt("mimeType", self.mime_type)
+  .opt("error", self.error)
+  .opt("expirationTime", self.expiration_time)
+  .opt("updateTime", self.update_time)
+  .opt("sha256Hash", self.sha256_hash)
+  .opt("createTime", self.create_time)
+  .opt("source", self.source)
   .build()
 }
 
@@ -8541,60 +7726,399 @@ pub extend File with @json.FromJson::{from_json}
 pub impl @json.FromJson for File with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    source: @sdkjson.opt_field(obj, "source", path),
     size_bytes: decode_optional_custom(obj, "sizeBytes", path, (
       value,
       value_path,
     ) => json_string_int64(value, value_path)),
-    display_name: @sdkjson.opt_field(obj, "displayName", path),
-    error: @sdkjson.opt_field(obj, "error", path),
     name: @sdkjson.opt_field(obj, "name", path),
+    display_name: @sdkjson.opt_field(obj, "displayName", path),
     video_metadata: @sdkjson.opt_field(obj, "videoMetadata", path),
-    expiration_time: @sdkjson.opt_field(obj, "expirationTime", path),
-    download_uri: @sdkjson.opt_field(obj, "downloadUri", path),
-    sha256_hash: @sdkjson.opt_field(obj, "sha256Hash", path),
-    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
-    uri: @sdkjson.opt_field(obj, "uri", path),
-    create_time: @sdkjson.opt_field(obj, "createTime", path),
-    update_time: @sdkjson.opt_field(obj, "updateTime", path),
     state: @sdkjson.opt_field(obj, "state", path),
+    uri: @sdkjson.opt_field(obj, "uri", path),
+    download_uri: @sdkjson.opt_field(obj, "downloadUri", path),
+    mime_type: @sdkjson.opt_field(obj, "mimeType", path),
+    error: @sdkjson.opt_field(obj, "error", path),
+    expiration_time: @sdkjson.opt_field(obj, "expirationTime", path),
+    update_time: @sdkjson.opt_field(obj, "updateTime", path),
+    sha256_hash: @sdkjson.opt_field(obj, "sha256Hash", path),
+    create_time: @sdkjson.opt_field(obj, "createTime", path),
+    source: @sdkjson.opt_field(obj, "source", path),
   }
 }
 
 ///|
 ///
-/// Response for `ListFiles`.
+/// Response for `CreateFile`.
 #derive(Eq, @debug.Debug)
-pub(all) struct ListFilesResponse {
-  files : Array[File]?
-  next_page_token : String?
+pub(all) struct CreateFileResponse {
+  file : File?
 }
 
 ///|
-pub extend ListFilesResponse with Eq::{equal, not_equal}
+pub extend CreateFileResponse with Eq::{equal, not_equal}
 
 ///|
-pub extend ListFilesResponse with @debug.Debug::{to_repr}
+pub extend CreateFileResponse with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a ListFilesResponse with omitted optional fields absent.
-pub fn ListFilesResponse::new(
-  files? : Array[File],
-  next_page_token? : String,
-) -> ListFilesResponse {
-  { files, next_page_token, }
+/// Creates a CreateFileResponse with omitted optional fields absent.
+pub fn CreateFileResponse::new(file? : File) -> CreateFileResponse {
+  { file, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend ListFilesResponse with ToJson::{to_json}
+pub extend CreateFileResponse with ToJson::{to_json}
 
 ///|
-pub impl ToJson for ListFilesResponse with fn to_json(self) {
+pub impl ToJson for CreateFileResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("file", self.file).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CreateFileResponse with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CreateFileResponse with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { file: @sdkjson.opt_field(obj, "file", path), }
+}
+
+///|
+///
+/// Request for `CreateFile`.
+#derive(Eq, @debug.Debug)
+pub(all) struct CreateFileRequest {
+  file : File?
+}
+
+///|
+pub extend CreateFileRequest with Eq::{equal, not_equal}
+
+///|
+pub extend CreateFileRequest with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CreateFileRequest with omitted optional fields absent.
+pub fn CreateFileRequest::new(file? : File) -> CreateFileRequest {
+  { file, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CreateFileRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for CreateFileRequest with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("file", self.file).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CreateFileRequest with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CreateFileRequest with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { file: @sdkjson.opt_field(obj, "file", path), }
+}
+
+///|
+///
+/// Segment of the content.
+#derive(Eq, @debug.Debug)
+pub(all) struct GoogleAiGenerativelanguageV1betaSegment {
+  part_index : Int32?
+  start_index : Int32?
+  end_index : Int32?
+  text : String?
+}
+
+///|
+pub extend GoogleAiGenerativelanguageV1betaSegment with Eq::{equal, not_equal}
+
+///|
+pub extend GoogleAiGenerativelanguageV1betaSegment with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GoogleAiGenerativelanguageV1betaSegment with omitted optional fields absent.
+pub fn GoogleAiGenerativelanguageV1betaSegment::new(
+  part_index? : Int32,
+  start_index? : Int32,
+  end_index? : Int32,
+  text? : String,
+) -> GoogleAiGenerativelanguageV1betaSegment {
+  { part_index, start_index, end_index, text, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GoogleAiGenerativelanguageV1betaSegment with ToJson::{to_json}
+
+///|
+pub impl ToJson for GoogleAiGenerativelanguageV1betaSegment with fn to_json(
+  self,
+) {
   @sdkjson.ObjBuilder::new()
-  .opt("files", self.files)
+  .opt("partIndex", self.part_index)
+  .opt("startIndex", self.start_index)
+  .opt("endIndex", self.end_index)
+  .opt("text", self.text)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GoogleAiGenerativelanguageV1betaSegment with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for GoogleAiGenerativelanguageV1betaSegment with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    part_index: @sdkjson.opt_field(obj, "partIndex", path),
+    start_index: @sdkjson.opt_field(obj, "startIndex", path),
+    end_index: @sdkjson.opt_field(obj, "endIndex", path),
+    text: @sdkjson.opt_field(obj, "text", path),
+  }
+}
+
+///|
+///
+/// Grounding support.
+#derive(Eq, @debug.Debug)
+pub(all) struct GoogleAiGenerativelanguageV1betaGroundingSupport {
+  segment : GoogleAiGenerativelanguageV1betaSegment?
+  grounding_chunk_indices : Array[Int32]?
+  rendered_parts : Array[Int32]?
+  confidence_scores : Array[Double]?
+}
+
+///|
+pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a GoogleAiGenerativelanguageV1betaGroundingSupport with omitted optional fields absent.
+pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::new(
+  segment? : GoogleAiGenerativelanguageV1betaSegment,
+  grounding_chunk_indices? : Array[Int32],
+  rendered_parts? : Array[Int32],
+  confidence_scores? : Array[Double],
+) -> GoogleAiGenerativelanguageV1betaGroundingSupport {
+  { segment, grounding_chunk_indices, rendered_parts, confidence_scores, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for GoogleAiGenerativelanguageV1betaGroundingSupport with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .opt("segment", self.segment)
+  .opt("groundingChunkIndices", self.grounding_chunk_indices)
+  .opt("renderedParts", self.rendered_parts)
+  .opt("confidenceScores", self.confidence_scores)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for GoogleAiGenerativelanguageV1betaGroundingSupport with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    segment: @sdkjson.opt_field(obj, "segment", path),
+    grounding_chunk_indices: @sdkjson.opt_field(
+      obj, "groundingChunkIndices", path,
+    ),
+    rendered_parts: @sdkjson.opt_field(obj, "renderedParts", path),
+    confidence_scores: @sdkjson.opt_field(obj, "confidenceScores", path),
+  }
+}
+
+///|
+///
+/// Information about a Generative Language Model.
+#derive(Eq, @debug.Debug)
+pub(all) struct Model {
+  max_temperature : Double?
+  output_token_limit : Int32?
+  thinking : Bool?
+  supported_generation_methods : Array[String]?
+  display_name : String?
+  temperature : Double?
+  input_token_limit : Int32?
+  description : String?
+  top_p : Double?
+  version : String?
+  name : String?
+  base_model_id : String?
+  top_k : Int32?
+}
+
+///|
+pub extend Model with Eq::{equal, not_equal}
+
+///|
+pub extend Model with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Model with omitted optional fields absent.
+pub fn Model::new(
+  max_temperature? : Double,
+  output_token_limit? : Int32,
+  thinking? : Bool,
+  supported_generation_methods? : Array[String],
+  display_name? : String,
+  temperature? : Double,
+  input_token_limit? : Int32,
+  description? : String,
+  top_p? : Double,
+  version? : String,
+  name? : String,
+  base_model_id? : String,
+  top_k? : Int32,
+) -> Model {
+  {
+    max_temperature,
+    output_token_limit,
+    thinking,
+    supported_generation_methods,
+    display_name,
+    temperature,
+    input_token_limit,
+    description,
+    top_p,
+    version,
+    name,
+    base_model_id,
+    top_k,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Model with ToJson::{to_json}
+
+///|
+pub impl ToJson for Model with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("maxTemperature", self.max_temperature)
+  .opt("outputTokenLimit", self.output_token_limit)
+  .opt("thinking", self.thinking)
+  .opt("supportedGenerationMethods", self.supported_generation_methods)
+  .opt("displayName", self.display_name)
+  .opt("temperature", self.temperature)
+  .opt("inputTokenLimit", self.input_token_limit)
+  .opt("description", self.description)
+  .opt("topP", self.top_p)
+  .opt("version", self.version)
+  .opt("name", self.name)
+  .opt("baseModelId", self.base_model_id)
+  .opt("topK", self.top_k)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Model with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Model with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    max_temperature: @sdkjson.opt_field(obj, "maxTemperature", path),
+    output_token_limit: @sdkjson.opt_field(obj, "outputTokenLimit", path),
+    thinking: @sdkjson.opt_field(obj, "thinking", path),
+    supported_generation_methods: @sdkjson.opt_field(
+      obj, "supportedGenerationMethods", path,
+    ),
+    display_name: @sdkjson.opt_field(obj, "displayName", path),
+    temperature: @sdkjson.opt_field(obj, "temperature", path),
+    input_token_limit: @sdkjson.opt_field(obj, "inputTokenLimit", path),
+    description: @sdkjson.opt_field(obj, "description", path),
+    top_p: @sdkjson.opt_field(obj, "topP", path),
+    version: @sdkjson.opt_field(obj, "version", path),
+    name: @sdkjson.opt_field(obj, "name", path),
+    base_model_id: @sdkjson.opt_field(obj, "baseModelId", path),
+    top_k: @sdkjson.opt_field(obj, "topK", path),
+  }
+}
+
+///|
+///
+/// Response from `ListModel` containing a paginated list of Models.
+#derive(Eq, @debug.Debug)
+pub(all) struct ListModelsResponse {
+  models : Array[Model]?
+  next_page_token : String?
+}
+
+///|
+pub extend ListModelsResponse with Eq::{equal, not_equal}
+
+///|
+pub extend ListModelsResponse with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ListModelsResponse with omitted optional fields absent.
+pub fn ListModelsResponse::new(
+  models? : Array[Model],
+  next_page_token? : String,
+) -> ListModelsResponse {
+  { models, next_page_token, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ListModelsResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for ListModelsResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("models", self.models)
   .opt("nextPageToken", self.next_page_token)
   .build()
 }
@@ -8602,15 +8126,213 @@ pub impl ToJson for ListFilesResponse with fn to_json(self) {
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend ListFilesResponse with @json.FromJson::{from_json}
+pub extend ListModelsResponse with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for ListFilesResponse with fn from_json(value, path) {
+pub impl @json.FromJson for ListModelsResponse with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    files: @sdkjson.opt_field(obj, "files", path),
+    models: @sdkjson.opt_field(obj, "models", path),
     next_page_token: @sdkjson.opt_field(obj, "nextPageToken", path),
   }
+}
+
+///|
+///
+/// Metadata on the usage of the cached content.
+#derive(Eq, @debug.Debug)
+pub(all) struct CachedContentUsageMetadata {
+  total_token_count : Int32?
+}
+
+///|
+pub extend CachedContentUsageMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend CachedContentUsageMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CachedContentUsageMetadata with omitted optional fields absent.
+pub fn CachedContentUsageMetadata::new(
+  total_token_count? : Int32,
+) -> CachedContentUsageMetadata {
+  { total_token_count, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CachedContentUsageMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for CachedContentUsageMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("totalTokenCount", self.total_token_count)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CachedContentUsageMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CachedContentUsageMetadata with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { total_token_count: @sdkjson.opt_field(obj, "totalTokenCount", path), }
+}
+
+///|
+///
+/// Content that has been preprocessed and can be used in subsequent request to GenerativeService. Cached content can be only used with model it was created for.
+#derive(Eq, @debug.Debug)
+pub(all) struct CachedContent {
+  expire_time : String?
+  name : String?
+  tool_config : ToolConfig?
+  ttl : String?
+  system_instruction : Content?
+  usage_metadata : CachedContentUsageMetadata?
+  display_name : String?
+  update_time : String?
+  model : String?
+  tools : Array[Tool]?
+  contents : Array[Content]?
+  create_time : String?
+}
+
+///|
+pub extend CachedContent with Eq::{equal, not_equal}
+
+///|
+pub extend CachedContent with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CachedContent with omitted optional fields absent.
+pub fn CachedContent::new(
+  expire_time? : String,
+  name? : String,
+  tool_config? : ToolConfig,
+  ttl? : String,
+  system_instruction? : Content,
+  usage_metadata? : CachedContentUsageMetadata,
+  display_name? : String,
+  update_time? : String,
+  model? : String,
+  tools? : Array[Tool],
+  contents? : Array[Content],
+  create_time? : String,
+) -> CachedContent {
+  {
+    expire_time,
+    name,
+    tool_config,
+    ttl,
+    system_instruction,
+    usage_metadata,
+    display_name,
+    update_time,
+    model,
+    tools,
+    contents,
+    create_time,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CachedContent with ToJson::{to_json}
+
+///|
+pub impl ToJson for CachedContent with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("expireTime", self.expire_time)
+  .opt("name", self.name)
+  .opt("toolConfig", self.tool_config)
+  .opt("ttl", self.ttl)
+  .opt("systemInstruction", self.system_instruction)
+  .opt("usageMetadata", self.usage_metadata)
+  .opt("displayName", self.display_name)
+  .opt("updateTime", self.update_time)
+  .opt("model", self.model)
+  .opt("tools", self.tools)
+  .opt("contents", self.contents)
+  .opt("createTime", self.create_time)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CachedContent with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CachedContent with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    expire_time: @sdkjson.opt_field(obj, "expireTime", path),
+    name: @sdkjson.opt_field(obj, "name", path),
+    tool_config: @sdkjson.opt_field(obj, "toolConfig", path),
+    ttl: @sdkjson.opt_field(obj, "ttl", path),
+    system_instruction: @sdkjson.opt_field(obj, "systemInstruction", path),
+    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
+    display_name: @sdkjson.opt_field(obj, "displayName", path),
+    update_time: @sdkjson.opt_field(obj, "updateTime", path),
+    model: @sdkjson.opt_field(obj, "model", path),
+    tools: @sdkjson.opt_field(obj, "tools", path),
+    contents: @sdkjson.opt_field(obj, "contents", path),
+    create_time: @sdkjson.opt_field(obj, "createTime", path),
+  }
+}
+
+///|
+///
+/// Candidates with top log probabilities at each decoding step.
+#derive(Eq, @debug.Debug)
+pub(all) struct TopCandidates {
+  candidates : Array[LogprobsResultCandidate]?
+}
+
+///|
+pub extend TopCandidates with Eq::{equal, not_equal}
+
+///|
+pub extend TopCandidates with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a TopCandidates with omitted optional fields absent.
+pub fn TopCandidates::new(
+  candidates? : Array[LogprobsResultCandidate],
+) -> TopCandidates {
+  { candidates, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend TopCandidates with ToJson::{to_json}
+
+///|
+pub impl ToJson for TopCandidates with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("candidates", self.candidates).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend TopCandidates with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for TopCandidates with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { candidates: @sdkjson.opt_field(obj, "candidates", path), }
 }
 
 ///|
@@ -8787,8 +8509,8 @@ pub impl @json.FromJson for SafetyRatingCategory with fn from_json(value, path) 
 /// Safety rating for a piece of content. The safety rating contains the category of harm and the harm probability level in that category for a piece of content. Content is classified for safety across a number of harm categories and the probability of the harm classification is included here.
 #derive(Eq, @debug.Debug)
 pub(all) struct SafetyRating {
-  probability : SafetyRatingProbability?
   blocked : Bool?
+  probability : SafetyRatingProbability?
   category : SafetyRatingCategory?
 }
 
@@ -8802,11 +8524,11 @@ pub extend SafetyRating with @debug.Debug::{to_repr}
 ///
 /// Creates a SafetyRating with omitted optional fields absent.
 pub fn SafetyRating::new(
-  probability? : SafetyRatingProbability,
   blocked? : Bool,
+  probability? : SafetyRatingProbability,
   category? : SafetyRatingCategory,
 ) -> SafetyRating {
-  { probability, blocked, category, }
+  { blocked, probability, category, }
 }
 
 ///|
@@ -8817,8 +8539,8 @@ pub extend SafetyRating with ToJson::{to_json}
 ///|
 pub impl ToJson for SafetyRating with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("probability", self.probability)
   .opt("blocked", self.blocked)
+  .opt("probability", self.probability)
   .opt("category", self.category)
   .build()
 }
@@ -8832,49 +8554,874 @@ pub extend SafetyRating with @json.FromJson::{from_json}
 pub impl @json.FromJson for SafetyRating with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    probability: @sdkjson.opt_field(obj, "probability", path),
     blocked: @sdkjson.opt_field(obj, "blocked", path),
+    probability: @sdkjson.opt_field(obj, "probability", path),
     category: @sdkjson.opt_field(obj, "category", path),
   }
 }
 
 ///|
 ///
-/// Optional. If set, the prompt was blocked and no candidates are returned. Rephrase the prompt. Enum values: BLOCK_REASON_UNSPECIFIED: Default value. This value is unused.; SAFETY: Prompt was blocked due to safety reasons. Inspect `safety_ratings` to understand which safety category blocked it.; OTHER: Prompt was blocked due to unknown reasons.; BLOCKLIST: Prompt was blocked due to the terms which are included from the terminology blocklist.; PROHIBITED_CONTENT: Prompt was blocked due to prohibited content.; IMAGE_SAFETY: Candidates blocked due to unsafe image generation content.
+/// Google search entry point.
+#derive(Eq, @debug.Debug)
+pub(all) struct SearchEntryPoint {
+  sdk_blob : String?
+  rendered_content : String?
+}
+
+///|
+pub extend SearchEntryPoint with Eq::{equal, not_equal}
+
+///|
+pub extend SearchEntryPoint with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SearchEntryPoint with omitted optional fields absent.
+pub fn SearchEntryPoint::new(
+  sdk_blob? : String,
+  rendered_content? : String,
+) -> SearchEntryPoint {
+  { sdk_blob, rendered_content, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SearchEntryPoint with ToJson::{to_json}
+
+///|
+pub impl ToJson for SearchEntryPoint with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("sdkBlob", self.sdk_blob)
+  .opt("renderedContent", self.rendered_content)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SearchEntryPoint with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SearchEntryPoint with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    sdk_blob: @sdkjson.opt_field(obj, "sdkBlob", path),
+    rendered_content: @sdkjson.opt_field(obj, "renderedContent", path),
+  }
+}
+
+///|
+///
+/// A list of string values.
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundingChunkStringList {
+  values : Array[String]?
+}
+
+///|
+pub extend GroundingChunkStringList with Eq::{equal, not_equal}
+
+///|
+pub extend GroundingChunkStringList with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GroundingChunkStringList with omitted optional fields absent.
+pub fn GroundingChunkStringList::new(
+  values? : Array[String],
+) -> GroundingChunkStringList {
+  { values, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GroundingChunkStringList with ToJson::{to_json}
+
+///|
+pub impl ToJson for GroundingChunkStringList with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("values", self.values).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GroundingChunkStringList with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GroundingChunkStringList with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { values: @sdkjson.opt_field(obj, "values", path), }
+}
+
+///|
+///
+/// User provided metadata about the GroundingFact.
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundingChunkCustomMetadata {
+  numeric_value : Double?
+  key : String?
+  string_list_value : GroundingChunkStringList?
+  string_value : String?
+}
+
+///|
+pub extend GroundingChunkCustomMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend GroundingChunkCustomMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GroundingChunkCustomMetadata with omitted optional fields absent.
+pub fn GroundingChunkCustomMetadata::new(
+  numeric_value? : Double,
+  key? : String,
+  string_list_value? : GroundingChunkStringList,
+  string_value? : String,
+) -> GroundingChunkCustomMetadata {
+  { numeric_value, key, string_list_value, string_value, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GroundingChunkCustomMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for GroundingChunkCustomMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("numericValue", self.numeric_value)
+  .opt("key", self.key)
+  .opt("stringListValue", self.string_list_value)
+  .opt("stringValue", self.string_value)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GroundingChunkCustomMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GroundingChunkCustomMetadata with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    numeric_value: @sdkjson.opt_field(obj, "numericValue", path),
+    key: @sdkjson.opt_field(obj, "key", path),
+    string_list_value: @sdkjson.opt_field(obj, "stringListValue", path),
+    string_value: @sdkjson.opt_field(obj, "stringValue", path),
+  }
+}
+
+///|
+///
+/// Chunk from context retrieved by the file search tool.
+#derive(Eq, @debug.Debug)
+pub(all) struct RetrievedContext {
+  title : String?
+  media_id : String?
+  text : String?
+  file_search_store : String?
+  custom_metadata : Array[GroundingChunkCustomMetadata]?
+  uri : String?
+  page_number : Int32?
+}
+
+///|
+pub extend RetrievedContext with Eq::{equal, not_equal}
+
+///|
+pub extend RetrievedContext with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a RetrievedContext with omitted optional fields absent.
+pub fn RetrievedContext::new(
+  title? : String,
+  media_id? : String,
+  text? : String,
+  file_search_store? : String,
+  custom_metadata? : Array[GroundingChunkCustomMetadata],
+  uri? : String,
+  page_number? : Int32,
+) -> RetrievedContext {
+  {
+    title,
+    media_id,
+    text,
+    file_search_store,
+    custom_metadata,
+    uri,
+    page_number,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend RetrievedContext with ToJson::{to_json}
+
+///|
+pub impl ToJson for RetrievedContext with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("title", self.title)
+  .opt("mediaId", self.media_id)
+  .opt("text", self.text)
+  .opt("fileSearchStore", self.file_search_store)
+  .opt("customMetadata", self.custom_metadata)
+  .opt("uri", self.uri)
+  .opt("pageNumber", self.page_number)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend RetrievedContext with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for RetrievedContext with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    title: @sdkjson.opt_field(obj, "title", path),
+    media_id: @sdkjson.opt_field(obj, "mediaId", path),
+    text: @sdkjson.opt_field(obj, "text", path),
+    file_search_store: @sdkjson.opt_field(obj, "fileSearchStore", path),
+    custom_metadata: @sdkjson.opt_field(obj, "customMetadata", path),
+    uri: @sdkjson.opt_field(obj, "uri", path),
+    page_number: @sdkjson.opt_field(obj, "pageNumber", path),
+  }
+}
+
+///|
+///
+/// Chunk from image search.
+#derive(Eq, @debug.Debug)
+pub(all) struct Image {
+  title : String?
+  source_uri : String?
+  domain : String?
+  image_uri : String?
+}
+
+///|
+pub extend Image with Eq::{equal, not_equal}
+
+///|
+pub extend Image with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Image with omitted optional fields absent.
+pub fn Image::new(
+  title? : String,
+  source_uri? : String,
+  domain? : String,
+  image_uri? : String,
+) -> Image {
+  { title, source_uri, domain, image_uri, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Image with ToJson::{to_json}
+
+///|
+pub impl ToJson for Image with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("title", self.title)
+  .opt("sourceUri", self.source_uri)
+  .opt("domain", self.domain)
+  .opt("imageUri", self.image_uri)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Image with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Image with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    title: @sdkjson.opt_field(obj, "title", path),
+    source_uri: @sdkjson.opt_field(obj, "sourceUri", path),
+    domain: @sdkjson.opt_field(obj, "domain", path),
+    image_uri: @sdkjson.opt_field(obj, "imageUri", path),
+  }
+}
+
+///|
+///
+/// A grounding chunk from Google Maps. A Maps chunk corresponds to a single place.
+#derive(Eq, @debug.Debug)
+pub(all) struct Maps {
+  text : String?
+  title : String?
+  place_answer_sources : PlaceAnswerSources?
+  uri : String?
+  place_id : String?
+}
+
+///|
+pub extend Maps with Eq::{equal, not_equal}
+
+///|
+pub extend Maps with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Maps with omitted optional fields absent.
+pub fn Maps::new(
+  text? : String,
+  title? : String,
+  place_answer_sources? : PlaceAnswerSources,
+  uri? : String,
+  place_id? : String,
+) -> Maps {
+  { text, title, place_answer_sources, uri, place_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Maps with ToJson::{to_json}
+
+///|
+pub impl ToJson for Maps with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("text", self.text)
+  .opt("title", self.title)
+  .opt("placeAnswerSources", self.place_answer_sources)
+  .opt("uri", self.uri)
+  .opt("placeId", self.place_id)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Maps with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Maps with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    text: @sdkjson.opt_field(obj, "text", path),
+    title: @sdkjson.opt_field(obj, "title", path),
+    place_answer_sources: @sdkjson.opt_field(obj, "placeAnswerSources", path),
+    uri: @sdkjson.opt_field(obj, "uri", path),
+    place_id: @sdkjson.opt_field(obj, "placeId", path),
+  }
+}
+
+///|
+///
+/// Chunk from the web.
+#derive(Eq, @debug.Debug)
+pub(all) struct Web {
+  uri : String?
+  title : String?
+}
+
+///|
+pub extend Web with Eq::{equal, not_equal}
+
+///|
+pub extend Web with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Web with omitted optional fields absent.
+pub fn Web::new(uri? : String, title? : String) -> Web {
+  { uri, title, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Web with ToJson::{to_json}
+
+///|
+pub impl ToJson for Web with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("uri", self.uri)
+  .opt("title", self.title)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Web with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Web with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    uri: @sdkjson.opt_field(obj, "uri", path),
+    title: @sdkjson.opt_field(obj, "title", path),
+  }
+}
+
+///|
+///
+/// A `GroundingChunk` represents a segment of supporting evidence that grounds the model's response. It can be a chunk from the web, a retrieved context from a file, or information from Google Maps.
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundingChunk {
+  retrieved_context : RetrievedContext?
+  image : Image?
+  maps : Maps?
+  web : Web?
+}
+
+///|
+pub extend GroundingChunk with Eq::{equal, not_equal}
+
+///|
+pub extend GroundingChunk with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GroundingChunk with omitted optional fields absent.
+pub fn GroundingChunk::new(
+  retrieved_context? : RetrievedContext,
+  image? : Image,
+  maps? : Maps,
+  web? : Web,
+) -> GroundingChunk {
+  { retrieved_context, image, maps, web, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GroundingChunk with ToJson::{to_json}
+
+///|
+pub impl ToJson for GroundingChunk with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("retrievedContext", self.retrieved_context)
+  .opt("image", self.image)
+  .opt("maps", self.maps)
+  .opt("web", self.web)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GroundingChunk with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GroundingChunk with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    retrieved_context: @sdkjson.opt_field(obj, "retrievedContext", path),
+    image: @sdkjson.opt_field(obj, "image", path),
+    maps: @sdkjson.opt_field(obj, "maps", path),
+    web: @sdkjson.opt_field(obj, "web", path),
+  }
+}
+
+///|
+///
+/// Metadata related to retrieval in the grounding flow.
+#derive(Eq, @debug.Debug)
+pub(all) struct RetrievalMetadata {
+  google_search_dynamic_retrieval_score : Double?
+}
+
+///|
+pub extend RetrievalMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend RetrievalMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a RetrievalMetadata with omitted optional fields absent.
+pub fn RetrievalMetadata::new(
+  google_search_dynamic_retrieval_score? : Double,
+) -> RetrievalMetadata {
+  { google_search_dynamic_retrieval_score, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend RetrievalMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for RetrievalMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt(
+    "googleSearchDynamicRetrievalScore",
+    self.google_search_dynamic_retrieval_score,
+  )
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend RetrievalMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for RetrievalMetadata with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    google_search_dynamic_retrieval_score: @sdkjson.opt_field(
+      obj, "googleSearchDynamicRetrievalScore", path,
+    ),
+  }
+}
+
+///|
+///
+/// Metadata returned to client when grounding is enabled.
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundingMetadata {
+  google_maps_widget_context_token : String?
+  search_entry_point : SearchEntryPoint?
+  web_search_queries : Array[String]?
+  grounding_chunks : Array[GroundingChunk]?
+  image_search_queries : Array[String]?
+  grounding_supports : Array[GoogleAiGenerativelanguageV1betaGroundingSupport]?
+  retrieval_metadata : RetrievalMetadata?
+}
+
+///|
+pub extend GroundingMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend GroundingMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GroundingMetadata with omitted optional fields absent.
+pub fn GroundingMetadata::new(
+  google_maps_widget_context_token? : String,
+  search_entry_point? : SearchEntryPoint,
+  web_search_queries? : Array[String],
+  grounding_chunks? : Array[GroundingChunk],
+  image_search_queries? : Array[String],
+  grounding_supports? : Array[GoogleAiGenerativelanguageV1betaGroundingSupport],
+  retrieval_metadata? : RetrievalMetadata,
+) -> GroundingMetadata {
+  {
+    google_maps_widget_context_token,
+    search_entry_point,
+    web_search_queries,
+    grounding_chunks,
+    image_search_queries,
+    grounding_supports,
+    retrieval_metadata,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GroundingMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for GroundingMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("googleMapsWidgetContextToken", self.google_maps_widget_context_token)
+  .opt("searchEntryPoint", self.search_entry_point)
+  .opt("webSearchQueries", self.web_search_queries)
+  .opt("groundingChunks", self.grounding_chunks)
+  .opt("imageSearchQueries", self.image_search_queries)
+  .opt("groundingSupports", self.grounding_supports)
+  .opt("retrievalMetadata", self.retrieval_metadata)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GroundingMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GroundingMetadata with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    google_maps_widget_context_token: @sdkjson.opt_field(
+      obj, "googleMapsWidgetContextToken", path,
+    ),
+    search_entry_point: @sdkjson.opt_field(obj, "searchEntryPoint", path),
+    web_search_queries: @sdkjson.opt_field(obj, "webSearchQueries", path),
+    grounding_chunks: @sdkjson.opt_field(obj, "groundingChunks", path),
+    image_search_queries: @sdkjson.opt_field(obj, "imageSearchQueries", path),
+    grounding_supports: @sdkjson.opt_field(obj, "groundingSupports", path),
+    retrieval_metadata: @sdkjson.opt_field(obj, "retrievalMetadata", path),
+  }
+}
+
+///|
+///
+/// Identifier for a part within a `GroundingPassage`.
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundingPassageId {
+  part_index : Int32?
+  passage_id : String?
+}
+
+///|
+pub extend GroundingPassageId with Eq::{equal, not_equal}
+
+///|
+pub extend GroundingPassageId with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GroundingPassageId with omitted optional fields absent.
+pub fn GroundingPassageId::new(
+  part_index? : Int32,
+  passage_id? : String,
+) -> GroundingPassageId {
+  { part_index, passage_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GroundingPassageId with ToJson::{to_json}
+
+///|
+pub impl ToJson for GroundingPassageId with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("partIndex", self.part_index)
+  .opt("passageId", self.passage_id)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GroundingPassageId with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GroundingPassageId with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    part_index: @sdkjson.opt_field(obj, "partIndex", path),
+    passage_id: @sdkjson.opt_field(obj, "passageId", path),
+  }
+}
+
+///|
+///
+/// Identifier for a `Chunk` retrieved via Semantic Retriever specified in the `GenerateAnswerRequest` using `SemanticRetrieverConfig`.
+#derive(Eq, @debug.Debug)
+pub(all) struct SemanticRetrieverChunk {
+  chunk : String?
+  source : String?
+}
+
+///|
+pub extend SemanticRetrieverChunk with Eq::{equal, not_equal}
+
+///|
+pub extend SemanticRetrieverChunk with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SemanticRetrieverChunk with omitted optional fields absent.
+pub fn SemanticRetrieverChunk::new(
+  chunk? : String,
+  source? : String,
+) -> SemanticRetrieverChunk {
+  { chunk, source, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SemanticRetrieverChunk with ToJson::{to_json}
+
+///|
+pub impl ToJson for SemanticRetrieverChunk with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("chunk", self.chunk)
+  .opt("source", self.source)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SemanticRetrieverChunk with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SemanticRetrieverChunk with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    chunk: @sdkjson.opt_field(obj, "chunk", path),
+    source: @sdkjson.opt_field(obj, "source", path),
+  }
+}
+
+///|
+///
+/// Identifier for the source contributing to this attribution.
+#derive(Eq, @debug.Debug)
+pub(all) struct AttributionSourceId {
+  grounding_passage : GroundingPassageId?
+  semantic_retriever_chunk : SemanticRetrieverChunk?
+}
+
+///|
+pub extend AttributionSourceId with Eq::{equal, not_equal}
+
+///|
+pub extend AttributionSourceId with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a AttributionSourceId with omitted optional fields absent.
+pub fn AttributionSourceId::new(
+  grounding_passage? : GroundingPassageId,
+  semantic_retriever_chunk? : SemanticRetrieverChunk,
+) -> AttributionSourceId {
+  { grounding_passage, semantic_retriever_chunk, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AttributionSourceId with ToJson::{to_json}
+
+///|
+pub impl ToJson for AttributionSourceId with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("groundingPassage", self.grounding_passage)
+  .opt("semanticRetrieverChunk", self.semantic_retriever_chunk)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AttributionSourceId with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for AttributionSourceId with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    grounding_passage: @sdkjson.opt_field(obj, "groundingPassage", path),
+    semantic_retriever_chunk: @sdkjson.opt_field(
+      obj, "semanticRetrieverChunk", path,
+    ),
+  }
+}
+
+///|
+///
+/// Attribution for a source that contributed to an answer.
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundingAttribution {
+  content : Content?
+  source_id : AttributionSourceId?
+}
+
+///|
+pub extend GroundingAttribution with Eq::{equal, not_equal}
+
+///|
+pub extend GroundingAttribution with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a GroundingAttribution with omitted optional fields absent.
+pub fn GroundingAttribution::new(
+  content? : Content,
+  source_id? : AttributionSourceId,
+) -> GroundingAttribution {
+  { content, source_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend GroundingAttribution with ToJson::{to_json}
+
+///|
+pub impl ToJson for GroundingAttribution with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("content", self.content)
+  .opt("sourceId", self.source_id)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend GroundingAttribution with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for GroundingAttribution with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    content: @sdkjson.opt_field(obj, "content", path),
+    source_id: @sdkjson.opt_field(obj, "sourceId", path),
+  }
+}
+
+///|
+///
+/// Status of the url retrieval. Enum values: URL_RETRIEVAL_STATUS_UNSPECIFIED: Default value. This value is unused.; URL_RETRIEVAL_STATUS_SUCCESS: Url retrieval is successful.; URL_RETRIEVAL_STATUS_ERROR: Url retrieval is failed due to error.; URL_RETRIEVAL_STATUS_PAYWALL: Url retrieval is failed because the content is behind paywall.; URL_RETRIEVAL_STATUS_UNSAFE: Url retrieval is failed because the content is unsafe.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
-pub(all) enum PromptFeedbackBlockReason {
-  BLOCKREASONUNSPECIFIED
-  SAFETY
-  OTHER
-  BLOCKLIST
-  PROHIBITEDCONTENT
-  IMAGESAFETY
+pub(all) enum UrlMetadataUrlRetrievalStatus {
+  URLRETRIEVALSTATUSUNSPECIFIED
+  URLRETRIEVALSTATUSSUCCESS
+  URLRETRIEVALSTATUSERROR
+  URLRETRIEVALSTATUSPAYWALL
+  URLRETRIEVALSTATUSUNSAFE
   Unknown(String)
 }
 
 ///|
-pub extend PromptFeedbackBlockReason with Eq::{equal, not_equal}
+pub extend UrlMetadataUrlRetrievalStatus with Eq::{equal, not_equal}
 
 ///|
-pub extend PromptFeedbackBlockReason with @debug.Debug::{to_repr}
+pub extend UrlMetadataUrlRetrievalStatus with @debug.Debug::{to_repr}
 
 ///|
 ///
 /// Encodes this string enum as JSON.
-pub extend PromptFeedbackBlockReason with ToJson::{to_json}
+pub extend UrlMetadataUrlRetrievalStatus with ToJson::{to_json}
 
 ///|
-pub impl ToJson for PromptFeedbackBlockReason with fn to_json(self) {
+pub impl ToJson for UrlMetadataUrlRetrievalStatus with fn to_json(self) {
   let raw = match self {
-    PromptFeedbackBlockReason::BLOCKREASONUNSPECIFIED =>
-      "BLOCK_REASON_UNSPECIFIED"
-    PromptFeedbackBlockReason::SAFETY => "SAFETY"
-    PromptFeedbackBlockReason::OTHER => "OTHER"
-    PromptFeedbackBlockReason::BLOCKLIST => "BLOCKLIST"
-    PromptFeedbackBlockReason::PROHIBITEDCONTENT => "PROHIBITED_CONTENT"
-    PromptFeedbackBlockReason::IMAGESAFETY => "IMAGE_SAFETY"
-    PromptFeedbackBlockReason::Unknown(raw) => raw
+    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSPECIFIED =>
+      "URL_RETRIEVAL_STATUS_UNSPECIFIED"
+    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSSUCCESS =>
+      "URL_RETRIEVAL_STATUS_SUCCESS"
+    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSERROR =>
+      "URL_RETRIEVAL_STATUS_ERROR"
+    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSPAYWALL =>
+      "URL_RETRIEVAL_STATUS_PAYWALL"
+    UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSAFE =>
+      "URL_RETRIEVAL_STATUS_UNSAFE"
+    UrlMetadataUrlRetrievalStatus::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
 }
@@ -8882,10 +9429,10 @@ pub impl ToJson for PromptFeedbackBlockReason with fn to_json(self) {
 ///|
 ///
 /// Decodes this string enum from JSON.
-pub extend PromptFeedbackBlockReason with @json.FromJson::{from_json}
+pub extend UrlMetadataUrlRetrievalStatus with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for PromptFeedbackBlockReason with fn from_json(
+pub impl @json.FromJson for UrlMetadataUrlRetrievalStatus with fn from_json(
   value,
   path,
 ) {
@@ -8894,70 +9441,803 @@ pub impl @json.FromJson for PromptFeedbackBlockReason with fn from_json(
     path,
     raw => {
       match raw {
-        "BLOCK_REASON_UNSPECIFIED" =>
-          Option::Some(PromptFeedbackBlockReason::BLOCKREASONUNSPECIFIED)
-        "SAFETY" => Option::Some(PromptFeedbackBlockReason::SAFETY)
-        "OTHER" => Option::Some(PromptFeedbackBlockReason::OTHER)
-        "BLOCKLIST" => Option::Some(PromptFeedbackBlockReason::BLOCKLIST)
-        "PROHIBITED_CONTENT" =>
-          Option::Some(PromptFeedbackBlockReason::PROHIBITEDCONTENT)
-        "IMAGE_SAFETY" => Option::Some(PromptFeedbackBlockReason::IMAGESAFETY)
+        "URL_RETRIEVAL_STATUS_UNSPECIFIED" =>
+          Option::Some(
+            UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSPECIFIED,
+          )
+        "URL_RETRIEVAL_STATUS_SUCCESS" =>
+          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSSUCCESS)
+        "URL_RETRIEVAL_STATUS_ERROR" =>
+          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSERROR)
+        "URL_RETRIEVAL_STATUS_PAYWALL" =>
+          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSPAYWALL)
+        "URL_RETRIEVAL_STATUS_UNSAFE" =>
+          Option::Some(UrlMetadataUrlRetrievalStatus::URLRETRIEVALSTATUSUNSAFE)
         _ => Option::None
       }
     },
-    raw => PromptFeedbackBlockReason::Unknown(raw),
+    raw => UrlMetadataUrlRetrievalStatus::Unknown(raw),
   )
 }
 
 ///|
 ///
-/// A set of the feedback metadata the prompt specified in `GenerateContentRequest.content`.
+/// Context of the a single url retrieval.
 #derive(Eq, @debug.Debug)
-pub(all) struct PromptFeedback {
-  safety_ratings : Array[SafetyRating]?
-  block_reason : PromptFeedbackBlockReason?
+pub(all) struct UrlMetadata {
+  retrieved_url : String?
+  url_retrieval_status : UrlMetadataUrlRetrievalStatus?
 }
 
 ///|
-pub extend PromptFeedback with Eq::{equal, not_equal}
+pub extend UrlMetadata with Eq::{equal, not_equal}
 
 ///|
-pub extend PromptFeedback with @debug.Debug::{to_repr}
+pub extend UrlMetadata with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a PromptFeedback with omitted optional fields absent.
-pub fn PromptFeedback::new(
-  safety_ratings? : Array[SafetyRating],
-  block_reason? : PromptFeedbackBlockReason,
-) -> PromptFeedback {
-  { safety_ratings, block_reason, }
+/// Creates a UrlMetadata with omitted optional fields absent.
+pub fn UrlMetadata::new(
+  retrieved_url? : String,
+  url_retrieval_status? : UrlMetadataUrlRetrievalStatus,
+) -> UrlMetadata {
+  { retrieved_url, url_retrieval_status, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend PromptFeedback with ToJson::{to_json}
+pub extend UrlMetadata with ToJson::{to_json}
 
 ///|
-pub impl ToJson for PromptFeedback with fn to_json(self) {
+pub impl ToJson for UrlMetadata with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("safetyRatings", self.safety_ratings)
-  .opt("blockReason", self.block_reason)
+  .opt("retrievedUrl", self.retrieved_url)
+  .opt("urlRetrievalStatus", self.url_retrieval_status)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend PromptFeedback with @json.FromJson::{from_json}
+pub extend UrlMetadata with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for PromptFeedback with fn from_json(value, path) {
+pub impl @json.FromJson for UrlMetadata with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    retrieved_url: @sdkjson.opt_field(obj, "retrievedUrl", path),
+    url_retrieval_status: @sdkjson.opt_field(obj, "urlRetrievalStatus", path),
+  }
+}
+
+///|
+///
+/// Metadata related to url context retrieval tool.
+#derive(Eq, @debug.Debug)
+pub(all) struct UrlContextMetadata {
+  url_metadata : Array[UrlMetadata]?
+}
+
+///|
+pub extend UrlContextMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend UrlContextMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a UrlContextMetadata with omitted optional fields absent.
+pub fn UrlContextMetadata::new(
+  url_metadata? : Array[UrlMetadata],
+) -> UrlContextMetadata {
+  { url_metadata, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend UrlContextMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for UrlContextMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("urlMetadata", self.url_metadata).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend UrlContextMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for UrlContextMetadata with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { url_metadata: @sdkjson.opt_field(obj, "urlMetadata", path), }
+}
+
+///|
+///
+/// Optional. Output only. The reason why the model stopped generating tokens. If empty, the model has not stopped generating tokens. Enum values: FINISH_REASON_UNSPECIFIED: Default value. This value is unused.; STOP: Natural stop point of the model or provided stop sequence.; MAX_TOKENS: The maximum number of tokens as specified in the request was reached.; SAFETY: The response candidate content was flagged for safety reasons.; RECITATION: The response candidate content was flagged for recitation reasons.; LANGUAGE: The response candidate content was flagged for using an unsupported language.; OTHER: Unknown reason.; BLOCKLIST: Token generation stopped because the content contains forbidden terms.; PROHIBITED_CONTENT: Token generation stopped for potentially containing prohibited content.; SPII: Token generation stopped because the content potentially contains Sensitive Personally Identifiable Information (SPII).; MALFORMED_FUNCTION_CALL: The function call generated by the model is invalid.; IMAGE_SAFETY: Token generation stopped because generated images contain safety violations.; IMAGE_PROHIBITED_CONTENT: Image generation stopped because generated images has other prohibited content.; IMAGE_OTHER: Image generation stopped because of other miscellaneous issue.; NO_IMAGE: The model was expected to generate an image, but none was generated.; IMAGE_RECITATION: Image generation stopped due to recitation.; UNEXPECTED_TOOL_CALL: Model generated a tool call but no tools were enabled in the request.; TOO_MANY_TOOL_CALLS: Model called too many tools consecutively, thus the system exited execution.; MISSING_THOUGHT_SIGNATURE: Request has at least one thought signature missing.; MALFORMED_RESPONSE: Finished due to malformed response.; ESCALATION: Request was filtered by an escalation rule.; PUP_LIMITED_DISABLED: Indicates that token generation stopped because the user account is limited or disabled due to Prohibited Use Policy (PUP) violations.; CONTINUATION: Token generation was stopped because the response reached the per-request token limit, but generation is not yet complete. The model response can be continued via a subsequent request using the returned `continuation_token`. Note, the `max_output_tokens` is cumulative across continuation hops and must be monotonically increased or omitted.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum CandidateFinishReason {
+  FINISHREASONUNSPECIFIED
+  STOP
+  MAXTOKENS
+  SAFETY
+  RECITATION
+  LANGUAGE
+  OTHER
+  BLOCKLIST
+  PROHIBITEDCONTENT
+  SPII
+  MALFORMEDFUNCTIONCALL
+  IMAGESAFETY
+  IMAGEPROHIBITEDCONTENT
+  IMAGEOTHER
+  NOIMAGE
+  IMAGERECITATION
+  UNEXPECTEDTOOLCALL
+  TOOMANYTOOLCALLS
+  MISSINGTHOUGHTSIGNATURE
+  MALFORMEDRESPONSE
+  ESCALATION
+  PUPLIMITEDDISABLED
+  CONTINUATION
+  Unknown(String)
+}
+
+///|
+pub extend CandidateFinishReason with Eq::{equal, not_equal}
+
+///|
+pub extend CandidateFinishReason with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend CandidateFinishReason with ToJson::{to_json}
+
+///|
+pub impl ToJson for CandidateFinishReason with fn to_json(self) {
+  let raw = match self {
+    CandidateFinishReason::FINISHREASONUNSPECIFIED =>
+      "FINISH_REASON_UNSPECIFIED"
+    CandidateFinishReason::STOP => "STOP"
+    CandidateFinishReason::MAXTOKENS => "MAX_TOKENS"
+    CandidateFinishReason::SAFETY => "SAFETY"
+    CandidateFinishReason::RECITATION => "RECITATION"
+    CandidateFinishReason::LANGUAGE => "LANGUAGE"
+    CandidateFinishReason::OTHER => "OTHER"
+    CandidateFinishReason::BLOCKLIST => "BLOCKLIST"
+    CandidateFinishReason::PROHIBITEDCONTENT => "PROHIBITED_CONTENT"
+    CandidateFinishReason::SPII => "SPII"
+    CandidateFinishReason::MALFORMEDFUNCTIONCALL => "MALFORMED_FUNCTION_CALL"
+    CandidateFinishReason::IMAGESAFETY => "IMAGE_SAFETY"
+    CandidateFinishReason::IMAGEPROHIBITEDCONTENT => "IMAGE_PROHIBITED_CONTENT"
+    CandidateFinishReason::IMAGEOTHER => "IMAGE_OTHER"
+    CandidateFinishReason::NOIMAGE => "NO_IMAGE"
+    CandidateFinishReason::IMAGERECITATION => "IMAGE_RECITATION"
+    CandidateFinishReason::UNEXPECTEDTOOLCALL => "UNEXPECTED_TOOL_CALL"
+    CandidateFinishReason::TOOMANYTOOLCALLS => "TOO_MANY_TOOL_CALLS"
+    CandidateFinishReason::MISSINGTHOUGHTSIGNATURE =>
+      "MISSING_THOUGHT_SIGNATURE"
+    CandidateFinishReason::MALFORMEDRESPONSE => "MALFORMED_RESPONSE"
+    CandidateFinishReason::ESCALATION => "ESCALATION"
+    CandidateFinishReason::PUPLIMITEDDISABLED => "PUP_LIMITED_DISABLED"
+    CandidateFinishReason::CONTINUATION => "CONTINUATION"
+    CandidateFinishReason::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend CandidateFinishReason with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CandidateFinishReason with fn from_json(value, path) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "FINISH_REASON_UNSPECIFIED" =>
+          Option::Some(CandidateFinishReason::FINISHREASONUNSPECIFIED)
+        "STOP" => Option::Some(CandidateFinishReason::STOP)
+        "MAX_TOKENS" => Option::Some(CandidateFinishReason::MAXTOKENS)
+        "SAFETY" => Option::Some(CandidateFinishReason::SAFETY)
+        "RECITATION" => Option::Some(CandidateFinishReason::RECITATION)
+        "LANGUAGE" => Option::Some(CandidateFinishReason::LANGUAGE)
+        "OTHER" => Option::Some(CandidateFinishReason::OTHER)
+        "BLOCKLIST" => Option::Some(CandidateFinishReason::BLOCKLIST)
+        "PROHIBITED_CONTENT" =>
+          Option::Some(CandidateFinishReason::PROHIBITEDCONTENT)
+        "SPII" => Option::Some(CandidateFinishReason::SPII)
+        "MALFORMED_FUNCTION_CALL" =>
+          Option::Some(CandidateFinishReason::MALFORMEDFUNCTIONCALL)
+        "IMAGE_SAFETY" => Option::Some(CandidateFinishReason::IMAGESAFETY)
+        "IMAGE_PROHIBITED_CONTENT" =>
+          Option::Some(CandidateFinishReason::IMAGEPROHIBITEDCONTENT)
+        "IMAGE_OTHER" => Option::Some(CandidateFinishReason::IMAGEOTHER)
+        "NO_IMAGE" => Option::Some(CandidateFinishReason::NOIMAGE)
+        "IMAGE_RECITATION" =>
+          Option::Some(CandidateFinishReason::IMAGERECITATION)
+        "UNEXPECTED_TOOL_CALL" =>
+          Option::Some(CandidateFinishReason::UNEXPECTEDTOOLCALL)
+        "TOO_MANY_TOOL_CALLS" =>
+          Option::Some(CandidateFinishReason::TOOMANYTOOLCALLS)
+        "MISSING_THOUGHT_SIGNATURE" =>
+          Option::Some(CandidateFinishReason::MISSINGTHOUGHTSIGNATURE)
+        "MALFORMED_RESPONSE" =>
+          Option::Some(CandidateFinishReason::MALFORMEDRESPONSE)
+        "ESCALATION" => Option::Some(CandidateFinishReason::ESCALATION)
+        "PUP_LIMITED_DISABLED" =>
+          Option::Some(CandidateFinishReason::PUPLIMITEDDISABLED)
+        "CONTINUATION" => Option::Some(CandidateFinishReason::CONTINUATION)
+        _ => Option::None
+      }
+    },
+    raw => CandidateFinishReason::Unknown(raw),
+  )
+}
+
+///|
+///
+/// A citation to a source for a portion of a specific response.
+#derive(Eq, @debug.Debug)
+pub(all) struct CitationSource {
+  uri : String?
+  license : String?
+  start_index : Int32?
+  end_index : Int32?
+}
+
+///|
+pub extend CitationSource with Eq::{equal, not_equal}
+
+///|
+pub extend CitationSource with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CitationSource with omitted optional fields absent.
+pub fn CitationSource::new(
+  uri? : String,
+  license? : String,
+  start_index? : Int32,
+  end_index? : Int32,
+) -> CitationSource {
+  { uri, license, start_index, end_index, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CitationSource with ToJson::{to_json}
+
+///|
+pub impl ToJson for CitationSource with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("uri", self.uri)
+  .opt("license", self.license)
+  .opt("startIndex", self.start_index)
+  .opt("endIndex", self.end_index)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CitationSource with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CitationSource with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    uri: @sdkjson.opt_field(obj, "uri", path),
+    license: @sdkjson.opt_field(obj, "license", path),
+    start_index: @sdkjson.opt_field(obj, "startIndex", path),
+    end_index: @sdkjson.opt_field(obj, "endIndex", path),
+  }
+}
+
+///|
+///
+/// A collection of source attributions for a piece of content.
+#derive(Eq, @debug.Debug)
+pub(all) struct CitationMetadata {
+  citation_sources : Array[CitationSource]?
+}
+
+///|
+pub extend CitationMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend CitationMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CitationMetadata with omitted optional fields absent.
+pub fn CitationMetadata::new(
+  citation_sources? : Array[CitationSource],
+) -> CitationMetadata {
+  { citation_sources, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CitationMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for CitationMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("citationSources", self.citation_sources)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CitationMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CitationMetadata with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  { citation_sources: @sdkjson.opt_field(obj, "citationSources", path), }
+}
+
+///|
+///
+/// Logprobs Result
+#derive(Eq, @debug.Debug)
+pub(all) struct LogprobsResult {
+  top_candidates : Array[TopCandidates]?
+  chosen_candidates : Array[LogprobsResultCandidate]?
+  log_probability_sum : Double?
+}
+
+///|
+pub extend LogprobsResult with Eq::{equal, not_equal}
+
+///|
+pub extend LogprobsResult with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a LogprobsResult with omitted optional fields absent.
+pub fn LogprobsResult::new(
+  top_candidates? : Array[TopCandidates],
+  chosen_candidates? : Array[LogprobsResultCandidate],
+  log_probability_sum? : Double,
+) -> LogprobsResult {
+  { top_candidates, chosen_candidates, log_probability_sum, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend LogprobsResult with ToJson::{to_json}
+
+///|
+pub impl ToJson for LogprobsResult with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("topCandidates", self.top_candidates)
+  .opt("chosenCandidates", self.chosen_candidates)
+  .opt("logProbabilitySum", self.log_probability_sum)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend LogprobsResult with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for LogprobsResult with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    top_candidates: @sdkjson.opt_field(obj, "topCandidates", path),
+    chosen_candidates: @sdkjson.opt_field(obj, "chosenCandidates", path),
+    log_probability_sum: @sdkjson.opt_field(obj, "logProbabilitySum", path),
+  }
+}
+
+///|
+///
+/// A response candidate generated from the model.
+#derive(Eq, @debug.Debug)
+pub(all) struct Candidate {
+  avg_logprobs : Double?
+  grounding_metadata : GroundingMetadata?
+  grounding_attributions : Array[GroundingAttribution]?
+  url_context_metadata : UrlContextMetadata?
+  safety_ratings : Array[SafetyRating]?
+  content : Content?
+  index : Int32?
+  token_count : Int32?
+  finish_reason : CandidateFinishReason?
+  finish_message : String?
+  citation_metadata : CitationMetadata?
+  logprobs_result : LogprobsResult?
+  continuation_token : String?
+}
+
+///|
+pub extend Candidate with Eq::{equal, not_equal}
+
+///|
+pub extend Candidate with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a Candidate with omitted optional fields absent.
+pub fn Candidate::new(
+  avg_logprobs? : Double,
+  grounding_metadata? : GroundingMetadata,
+  grounding_attributions? : Array[GroundingAttribution],
+  url_context_metadata? : UrlContextMetadata,
+  safety_ratings? : Array[SafetyRating],
+  content? : Content,
+  index? : Int32,
+  token_count? : Int32,
+  finish_reason? : CandidateFinishReason,
+  finish_message? : String,
+  citation_metadata? : CitationMetadata,
+  logprobs_result? : LogprobsResult,
+  continuation_token? : String,
+) -> Candidate {
+  {
+    avg_logprobs,
+    grounding_metadata,
+    grounding_attributions,
+    url_context_metadata,
+    safety_ratings,
+    content,
+    index,
+    token_count,
+    finish_reason,
+    finish_message,
+    citation_metadata,
+    logprobs_result,
+    continuation_token,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend Candidate with ToJson::{to_json}
+
+///|
+pub impl ToJson for Candidate with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("avgLogprobs", self.avg_logprobs)
+  .opt("groundingMetadata", self.grounding_metadata)
+  .opt("groundingAttributions", self.grounding_attributions)
+  .opt("urlContextMetadata", self.url_context_metadata)
+  .opt("safetyRatings", self.safety_ratings)
+  .opt("content", self.content)
+  .opt("index", self.index)
+  .opt("tokenCount", self.token_count)
+  .opt("finishReason", self.finish_reason)
+  .opt("finishMessage", self.finish_message)
+  .opt("citationMetadata", self.citation_metadata)
+  .opt("logprobsResult", self.logprobs_result)
+  .opt("continuationToken", self.continuation_token)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend Candidate with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for Candidate with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    avg_logprobs: @sdkjson.opt_field(obj, "avgLogprobs", path),
+    grounding_metadata: @sdkjson.opt_field(obj, "groundingMetadata", path),
+    grounding_attributions: @sdkjson.opt_field(
+      obj, "groundingAttributions", path,
+    ),
+    url_context_metadata: @sdkjson.opt_field(obj, "urlContextMetadata", path),
     safety_ratings: @sdkjson.opt_field(obj, "safetyRatings", path),
-    block_reason: @sdkjson.opt_field(obj, "blockReason", path),
+    content: @sdkjson.opt_field(obj, "content", path),
+    index: @sdkjson.opt_field(obj, "index", path),
+    token_count: @sdkjson.opt_field(obj, "tokenCount", path),
+    finish_reason: @sdkjson.opt_field(obj, "finishReason", path),
+    finish_message: @sdkjson.opt_field(obj, "finishMessage", path),
+    citation_metadata: @sdkjson.opt_field(obj, "citationMetadata", path),
+    logprobs_result: @sdkjson.opt_field(obj, "logprobsResult", path),
+    continuation_token: @sdkjson.opt_field(obj, "continuationToken", path),
+  }
+}
+
+///|
+///
+/// A list of floats representing an embedding.
+#derive(Eq, @debug.Debug)
+pub(all) struct ContentEmbedding {
+  shape : Array[Int32]?
+  values : Array[Double]?
+}
+
+///|
+pub extend ContentEmbedding with Eq::{equal, not_equal}
+
+///|
+pub extend ContentEmbedding with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ContentEmbedding with omitted optional fields absent.
+pub fn ContentEmbedding::new(
+  shape? : Array[Int32],
+  values? : Array[Double],
+) -> ContentEmbedding {
+  { shape, values, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ContentEmbedding with ToJson::{to_json}
+
+///|
+pub impl ToJson for ContentEmbedding with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("shape", self.shape)
+  .opt("values", self.values)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend ContentEmbedding with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ContentEmbedding with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    shape: @sdkjson.opt_field(obj, "shape", path),
+    values: @sdkjson.opt_field(obj, "values", path),
+  }
+}
+
+///|
+///
+/// The modality associated with this token count. Enum values: MODALITY_UNSPECIFIED: Unspecified modality.; TEXT: Plain text.; IMAGE: Image.; VIDEO: Video.; AUDIO: Audio.; DOCUMENT: Document, e.g. PDF.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ModalityTokenCountModality {
+  MODALITYUNSPECIFIED
+  TEXT
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+  Unknown(String)
+}
+
+///|
+pub extend ModalityTokenCountModality with Eq::{equal, not_equal}
+
+///|
+pub extend ModalityTokenCountModality with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ModalityTokenCountModality with ToJson::{to_json}
+
+///|
+pub impl ToJson for ModalityTokenCountModality with fn to_json(self) {
+  let raw = match self {
+    ModalityTokenCountModality::MODALITYUNSPECIFIED => "MODALITY_UNSPECIFIED"
+    ModalityTokenCountModality::TEXT => "TEXT"
+    ModalityTokenCountModality::IMAGE => "IMAGE"
+    ModalityTokenCountModality::VIDEO => "VIDEO"
+    ModalityTokenCountModality::AUDIO => "AUDIO"
+    ModalityTokenCountModality::DOCUMENT => "DOCUMENT"
+    ModalityTokenCountModality::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ModalityTokenCountModality with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ModalityTokenCountModality with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "MODALITY_UNSPECIFIED" =>
+          Option::Some(ModalityTokenCountModality::MODALITYUNSPECIFIED)
+        "TEXT" => Option::Some(ModalityTokenCountModality::TEXT)
+        "IMAGE" => Option::Some(ModalityTokenCountModality::IMAGE)
+        "VIDEO" => Option::Some(ModalityTokenCountModality::VIDEO)
+        "AUDIO" => Option::Some(ModalityTokenCountModality::AUDIO)
+        "DOCUMENT" => Option::Some(ModalityTokenCountModality::DOCUMENT)
+        _ => Option::None
+      }
+    },
+    raw => ModalityTokenCountModality::Unknown(raw),
+  )
+}
+
+///|
+///
+/// Represents token counting info for a single modality.
+#derive(Eq, @debug.Debug)
+pub(all) struct ModalityTokenCount {
+  token_count : Int32?
+  modality : ModalityTokenCountModality?
+}
+
+///|
+pub extend ModalityTokenCount with Eq::{equal, not_equal}
+
+///|
+pub extend ModalityTokenCount with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ModalityTokenCount with omitted optional fields absent.
+pub fn ModalityTokenCount::new(
+  token_count? : Int32,
+  modality? : ModalityTokenCountModality,
+) -> ModalityTokenCount {
+  { token_count, modality, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ModalityTokenCount with ToJson::{to_json}
+
+///|
+pub impl ToJson for ModalityTokenCount with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("tokenCount", self.token_count)
+  .opt("modality", self.modality)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend ModalityTokenCount with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ModalityTokenCount with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    token_count: @sdkjson.opt_field(obj, "tokenCount", path),
+    modality: @sdkjson.opt_field(obj, "modality", path),
+  }
+}
+
+///|
+///
+/// Metadata on the usage of the embedding request.
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbeddingUsageMetadata {
+  prompt_token_details : Array[ModalityTokenCount]?
+  prompt_token_count : Int32?
+}
+
+///|
+pub extend EmbeddingUsageMetadata with Eq::{equal, not_equal}
+
+///|
+pub extend EmbeddingUsageMetadata with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a EmbeddingUsageMetadata with omitted optional fields absent.
+pub fn EmbeddingUsageMetadata::new(
+  prompt_token_details? : Array[ModalityTokenCount],
+  prompt_token_count? : Int32,
+) -> EmbeddingUsageMetadata {
+  { prompt_token_details, prompt_token_count, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend EmbeddingUsageMetadata with ToJson::{to_json}
+
+///|
+pub impl ToJson for EmbeddingUsageMetadata with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("promptTokenDetails", self.prompt_token_details)
+  .opt("promptTokenCount", self.prompt_token_count)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend EmbeddingUsageMetadata with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for EmbeddingUsageMetadata with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    prompt_token_details: @sdkjson.opt_field(obj, "promptTokenDetails", path),
+    prompt_token_count: @sdkjson.opt_field(obj, "promptTokenCount", path),
+  }
+}
+
+///|
+///
+/// The response to a `BatchEmbedContentsRequest`.
+#derive(Eq, @debug.Debug)
+pub(all) struct BatchEmbedContentsResponse {
+  embeddings : Array[ContentEmbedding]?
+  usage_metadata : EmbeddingUsageMetadata?
+}
+
+///|
+pub extend BatchEmbedContentsResponse with Eq::{equal, not_equal}
+
+///|
+pub extend BatchEmbedContentsResponse with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a BatchEmbedContentsResponse with omitted optional fields absent.
+pub fn BatchEmbedContentsResponse::new(
+  embeddings? : Array[ContentEmbedding],
+  usage_metadata? : EmbeddingUsageMetadata,
+) -> BatchEmbedContentsResponse {
+  { embeddings, usage_metadata, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend BatchEmbedContentsResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for BatchEmbedContentsResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("embeddings", self.embeddings)
+  .opt("usageMetadata", self.usage_metadata)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend BatchEmbedContentsResponse with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for BatchEmbedContentsResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    embeddings: @sdkjson.opt_field(obj, "embeddings", path),
+    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
   }
 }
 
@@ -9092,1748 +10372,6 @@ pub impl @json.FromJson for ModelStatus with fn from_json(value, path) {
 
 ///|
 ///
-/// Request for `CreateFile`.
-#derive(Eq, @debug.Debug)
-pub(all) struct CreateFileRequest {
-  file : File?
-}
-
-///|
-pub extend CreateFileRequest with Eq::{equal, not_equal}
-
-///|
-pub extend CreateFileRequest with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a CreateFileRequest with omitted optional fields absent.
-pub fn CreateFileRequest::new(file? : File) -> CreateFileRequest {
-  { file, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend CreateFileRequest with ToJson::{to_json}
-
-///|
-pub impl ToJson for CreateFileRequest with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("file", self.file).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CreateFileRequest with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CreateFileRequest with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { file: @sdkjson.opt_field(obj, "file", path), }
-}
-
-///|
-///
-/// Chunk from the web.
-#derive(Eq, @debug.Debug)
-pub(all) struct Web {
-  uri : String?
-  title : String?
-}
-
-///|
-pub extend Web with Eq::{equal, not_equal}
-
-///|
-pub extend Web with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Web with omitted optional fields absent.
-pub fn Web::new(uri? : String, title? : String) -> Web {
-  { uri, title, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend Web with ToJson::{to_json}
-
-///|
-pub impl ToJson for Web with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("uri", self.uri)
-  .opt("title", self.title)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend Web with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for Web with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    uri: @sdkjson.opt_field(obj, "uri", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-  }
-}
-
-///|
-///
-/// Encapsulates a snippet of a user review that answers a question about the features of a specific place in Google Maps.
-#derive(Eq, @debug.Debug)
-pub(all) struct ReviewSnippet {
-  title : String?
-  review_id : String?
-  google_maps_uri : String?
-}
-
-///|
-pub extend ReviewSnippet with Eq::{equal, not_equal}
-
-///|
-pub extend ReviewSnippet with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ReviewSnippet with omitted optional fields absent.
-pub fn ReviewSnippet::new(
-  title? : String,
-  review_id? : String,
-  google_maps_uri? : String,
-) -> ReviewSnippet {
-  { title, review_id, google_maps_uri, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ReviewSnippet with ToJson::{to_json}
-
-///|
-pub impl ToJson for ReviewSnippet with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("title", self.title)
-  .opt("reviewId", self.review_id)
-  .opt("googleMapsUri", self.google_maps_uri)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend ReviewSnippet with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ReviewSnippet with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    title: @sdkjson.opt_field(obj, "title", path),
-    review_id: @sdkjson.opt_field(obj, "reviewId", path),
-    google_maps_uri: @sdkjson.opt_field(obj, "googleMapsUri", path),
-  }
-}
-
-///|
-///
-/// Collection of sources that provide answers about the features of a given place in Google Maps. Each PlaceAnswerSources message corresponds to a specific place in Google Maps. The Google Maps tool used these sources in order to answer questions about features of the place (e.g: "does Bar Foo have Wifi" or "is Foo Bar wheelchair accessible?"). Currently we only support review snippets as sources.
-#derive(Eq, @debug.Debug)
-pub(all) struct PlaceAnswerSources {
-  review_snippets : Array[ReviewSnippet]?
-}
-
-///|
-pub extend PlaceAnswerSources with Eq::{equal, not_equal}
-
-///|
-pub extend PlaceAnswerSources with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a PlaceAnswerSources with omitted optional fields absent.
-pub fn PlaceAnswerSources::new(
-  review_snippets? : Array[ReviewSnippet],
-) -> PlaceAnswerSources {
-  { review_snippets, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend PlaceAnswerSources with ToJson::{to_json}
-
-///|
-pub impl ToJson for PlaceAnswerSources with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("reviewSnippets", self.review_snippets).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend PlaceAnswerSources with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for PlaceAnswerSources with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { review_snippets: @sdkjson.opt_field(obj, "reviewSnippets", path), }
-}
-
-///|
-///
-/// A grounding chunk from Google Maps. A Maps chunk corresponds to a single place.
-#derive(Eq, @debug.Debug)
-pub(all) struct Maps {
-  text : String?
-  uri : String?
-  title : String?
-  place_answer_sources : PlaceAnswerSources?
-  place_id : String?
-}
-
-///|
-pub extend Maps with Eq::{equal, not_equal}
-
-///|
-pub extend Maps with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Maps with omitted optional fields absent.
-pub fn Maps::new(
-  text? : String,
-  uri? : String,
-  title? : String,
-  place_answer_sources? : PlaceAnswerSources,
-  place_id? : String,
-) -> Maps {
-  { text, uri, title, place_answer_sources, place_id, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend Maps with ToJson::{to_json}
-
-///|
-pub impl ToJson for Maps with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("text", self.text)
-  .opt("uri", self.uri)
-  .opt("title", self.title)
-  .opt("placeAnswerSources", self.place_answer_sources)
-  .opt("placeId", self.place_id)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend Maps with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for Maps with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    text: @sdkjson.opt_field(obj, "text", path),
-    uri: @sdkjson.opt_field(obj, "uri", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-    place_answer_sources: @sdkjson.opt_field(obj, "placeAnswerSources", path),
-    place_id: @sdkjson.opt_field(obj, "placeId", path),
-  }
-}
-
-///|
-///
-/// A list of string values.
-#derive(Eq, @debug.Debug)
-pub(all) struct GroundingChunkStringList {
-  values : Array[String]?
-}
-
-///|
-pub extend GroundingChunkStringList with Eq::{equal, not_equal}
-
-///|
-pub extend GroundingChunkStringList with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GroundingChunkStringList with omitted optional fields absent.
-pub fn GroundingChunkStringList::new(
-  values? : Array[String],
-) -> GroundingChunkStringList {
-  { values, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GroundingChunkStringList with ToJson::{to_json}
-
-///|
-pub impl ToJson for GroundingChunkStringList with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("values", self.values).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GroundingChunkStringList with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GroundingChunkStringList with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  { values: @sdkjson.opt_field(obj, "values", path), }
-}
-
-///|
-///
-/// User provided metadata about the GroundingFact.
-#derive(Eq, @debug.Debug)
-pub(all) struct GroundingChunkCustomMetadata {
-  string_list_value : GroundingChunkStringList?
-  string_value : String?
-  key : String?
-  numeric_value : Double?
-}
-
-///|
-pub extend GroundingChunkCustomMetadata with Eq::{equal, not_equal}
-
-///|
-pub extend GroundingChunkCustomMetadata with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GroundingChunkCustomMetadata with omitted optional fields absent.
-pub fn GroundingChunkCustomMetadata::new(
-  string_list_value? : GroundingChunkStringList,
-  string_value? : String,
-  key? : String,
-  numeric_value? : Double,
-) -> GroundingChunkCustomMetadata {
-  { string_list_value, string_value, key, numeric_value, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GroundingChunkCustomMetadata with ToJson::{to_json}
-
-///|
-pub impl ToJson for GroundingChunkCustomMetadata with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("stringListValue", self.string_list_value)
-  .opt("stringValue", self.string_value)
-  .opt("key", self.key)
-  .opt("numericValue", self.numeric_value)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GroundingChunkCustomMetadata with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GroundingChunkCustomMetadata with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    string_list_value: @sdkjson.opt_field(obj, "stringListValue", path),
-    string_value: @sdkjson.opt_field(obj, "stringValue", path),
-    key: @sdkjson.opt_field(obj, "key", path),
-    numeric_value: @sdkjson.opt_field(obj, "numericValue", path),
-  }
-}
-
-///|
-///
-/// Chunk from context retrieved by the file search tool.
-#derive(Eq, @debug.Debug)
-pub(all) struct RetrievedContext {
-  file_search_store : String?
-  page_number : Int32?
-  custom_metadata : Array[GroundingChunkCustomMetadata]?
-  uri : String?
-  media_id : String?
-  text : String?
-  title : String?
-}
-
-///|
-pub extend RetrievedContext with Eq::{equal, not_equal}
-
-///|
-pub extend RetrievedContext with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a RetrievedContext with omitted optional fields absent.
-pub fn RetrievedContext::new(
-  file_search_store? : String,
-  page_number? : Int32,
-  custom_metadata? : Array[GroundingChunkCustomMetadata],
-  uri? : String,
-  media_id? : String,
-  text? : String,
-  title? : String,
-) -> RetrievedContext {
-  {
-    file_search_store,
-    page_number,
-    custom_metadata,
-    uri,
-    media_id,
-    text,
-    title,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend RetrievedContext with ToJson::{to_json}
-
-///|
-pub impl ToJson for RetrievedContext with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("fileSearchStore", self.file_search_store)
-  .opt("pageNumber", self.page_number)
-  .opt("customMetadata", self.custom_metadata)
-  .opt("uri", self.uri)
-  .opt("mediaId", self.media_id)
-  .opt("text", self.text)
-  .opt("title", self.title)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend RetrievedContext with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for RetrievedContext with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    file_search_store: @sdkjson.opt_field(obj, "fileSearchStore", path),
-    page_number: @sdkjson.opt_field(obj, "pageNumber", path),
-    custom_metadata: @sdkjson.opt_field(obj, "customMetadata", path),
-    uri: @sdkjson.opt_field(obj, "uri", path),
-    media_id: @sdkjson.opt_field(obj, "mediaId", path),
-    text: @sdkjson.opt_field(obj, "text", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-  }
-}
-
-///|
-///
-/// Chunk from image search.
-#derive(Eq, @debug.Debug)
-pub(all) struct Image {
-  domain : String?
-  image_uri : String?
-  title : String?
-  source_uri : String?
-}
-
-///|
-pub extend Image with Eq::{equal, not_equal}
-
-///|
-pub extend Image with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Image with omitted optional fields absent.
-pub fn Image::new(
-  domain? : String,
-  image_uri? : String,
-  title? : String,
-  source_uri? : String,
-) -> Image {
-  { domain, image_uri, title, source_uri, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend Image with ToJson::{to_json}
-
-///|
-pub impl ToJson for Image with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("domain", self.domain)
-  .opt("imageUri", self.image_uri)
-  .opt("title", self.title)
-  .opt("sourceUri", self.source_uri)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend Image with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for Image with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    domain: @sdkjson.opt_field(obj, "domain", path),
-    image_uri: @sdkjson.opt_field(obj, "imageUri", path),
-    title: @sdkjson.opt_field(obj, "title", path),
-    source_uri: @sdkjson.opt_field(obj, "sourceUri", path),
-  }
-}
-
-///|
-///
-/// A `GroundingChunk` represents a segment of supporting evidence that grounds the model's response. It can be a chunk from the web, a retrieved context from a file, or information from Google Maps.
-#derive(Eq, @debug.Debug)
-pub(all) struct GroundingChunk {
-  web : Web?
-  maps : Maps?
-  retrieved_context : RetrievedContext?
-  image : Image?
-}
-
-///|
-pub extend GroundingChunk with Eq::{equal, not_equal}
-
-///|
-pub extend GroundingChunk with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GroundingChunk with omitted optional fields absent.
-pub fn GroundingChunk::new(
-  web? : Web,
-  maps? : Maps,
-  retrieved_context? : RetrievedContext,
-  image? : Image,
-) -> GroundingChunk {
-  { web, maps, retrieved_context, image, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GroundingChunk with ToJson::{to_json}
-
-///|
-pub impl ToJson for GroundingChunk with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("web", self.web)
-  .opt("maps", self.maps)
-  .opt("retrievedContext", self.retrieved_context)
-  .opt("image", self.image)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GroundingChunk with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GroundingChunk with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    web: @sdkjson.opt_field(obj, "web", path),
-    maps: @sdkjson.opt_field(obj, "maps", path),
-    retrieved_context: @sdkjson.opt_field(obj, "retrievedContext", path),
-    image: @sdkjson.opt_field(obj, "image", path),
-  }
-}
-
-///|
-///
-/// The modality associated with this token count. Enum values: MODALITY_UNSPECIFIED: Unspecified modality.; TEXT: Plain text.; IMAGE: Image.; VIDEO: Video.; AUDIO: Audio.; DOCUMENT: Document, e.g. PDF.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum ModalityTokenCountModality {
-  MODALITYUNSPECIFIED
-  TEXT
-  IMAGE
-  VIDEO
-  AUDIO
-  DOCUMENT
-  Unknown(String)
-}
-
-///|
-pub extend ModalityTokenCountModality with Eq::{equal, not_equal}
-
-///|
-pub extend ModalityTokenCountModality with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend ModalityTokenCountModality with ToJson::{to_json}
-
-///|
-pub impl ToJson for ModalityTokenCountModality with fn to_json(self) {
-  let raw = match self {
-    ModalityTokenCountModality::MODALITYUNSPECIFIED => "MODALITY_UNSPECIFIED"
-    ModalityTokenCountModality::TEXT => "TEXT"
-    ModalityTokenCountModality::IMAGE => "IMAGE"
-    ModalityTokenCountModality::VIDEO => "VIDEO"
-    ModalityTokenCountModality::AUDIO => "AUDIO"
-    ModalityTokenCountModality::DOCUMENT => "DOCUMENT"
-    ModalityTokenCountModality::Unknown(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend ModalityTokenCountModality with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ModalityTokenCountModality with fn from_json(
-  value,
-  path,
-) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "MODALITY_UNSPECIFIED" =>
-          Option::Some(ModalityTokenCountModality::MODALITYUNSPECIFIED)
-        "TEXT" => Option::Some(ModalityTokenCountModality::TEXT)
-        "IMAGE" => Option::Some(ModalityTokenCountModality::IMAGE)
-        "VIDEO" => Option::Some(ModalityTokenCountModality::VIDEO)
-        "AUDIO" => Option::Some(ModalityTokenCountModality::AUDIO)
-        "DOCUMENT" => Option::Some(ModalityTokenCountModality::DOCUMENT)
-        _ => Option::None
-      }
-    },
-    raw => ModalityTokenCountModality::Unknown(raw),
-  )
-}
-
-///|
-///
-/// Represents token counting info for a single modality.
-#derive(Eq, @debug.Debug)
-pub(all) struct ModalityTokenCount {
-  token_count : Int32?
-  modality : ModalityTokenCountModality?
-}
-
-///|
-pub extend ModalityTokenCount with Eq::{equal, not_equal}
-
-///|
-pub extend ModalityTokenCount with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ModalityTokenCount with omitted optional fields absent.
-pub fn ModalityTokenCount::new(
-  token_count? : Int32,
-  modality? : ModalityTokenCountModality,
-) -> ModalityTokenCount {
-  { token_count, modality, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ModalityTokenCount with ToJson::{to_json}
-
-///|
-pub impl ToJson for ModalityTokenCount with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("tokenCount", self.token_count)
-  .opt("modality", self.modality)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend ModalityTokenCount with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ModalityTokenCount with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    token_count: @sdkjson.opt_field(obj, "tokenCount", path),
-    modality: @sdkjson.opt_field(obj, "modality", path),
-  }
-}
-
-///|
-///
-/// A response from `CountTokens`. It returns the model's `token_count` for the `prompt`.
-#derive(Eq, @debug.Debug)
-pub(all) struct CountTokensResponse {
-  cache_tokens_details : Array[ModalityTokenCount]?
-  total_tokens : Int32?
-  cached_content_token_count : Int32?
-  prompt_tokens_details : Array[ModalityTokenCount]?
-}
-
-///|
-pub extend CountTokensResponse with Eq::{equal, not_equal}
-
-///|
-pub extend CountTokensResponse with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a CountTokensResponse with omitted optional fields absent.
-pub fn CountTokensResponse::new(
-  cache_tokens_details? : Array[ModalityTokenCount],
-  total_tokens? : Int32,
-  cached_content_token_count? : Int32,
-  prompt_tokens_details? : Array[ModalityTokenCount],
-) -> CountTokensResponse {
-  {
-    cache_tokens_details,
-    total_tokens,
-    cached_content_token_count,
-    prompt_tokens_details,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend CountTokensResponse with ToJson::{to_json}
-
-///|
-pub impl ToJson for CountTokensResponse with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("cacheTokensDetails", self.cache_tokens_details)
-  .opt("totalTokens", self.total_tokens)
-  .opt("cachedContentTokenCount", self.cached_content_token_count)
-  .opt("promptTokensDetails", self.prompt_tokens_details)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CountTokensResponse with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CountTokensResponse with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    cache_tokens_details: @sdkjson.opt_field(obj, "cacheTokensDetails", path),
-    total_tokens: @sdkjson.opt_field(obj, "totalTokens", path),
-    cached_content_token_count: @sdkjson.opt_field(
-      obj, "cachedContentTokenCount", path,
-    ),
-    prompt_tokens_details: @sdkjson.opt_field(obj, "promptTokensDetails", path),
-  }
-}
-
-///|
-///
-/// Metadata related to retrieval in the grounding flow.
-#derive(Eq, @debug.Debug)
-pub(all) struct RetrievalMetadata {
-  google_search_dynamic_retrieval_score : Double?
-}
-
-///|
-pub extend RetrievalMetadata with Eq::{equal, not_equal}
-
-///|
-pub extend RetrievalMetadata with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a RetrievalMetadata with omitted optional fields absent.
-pub fn RetrievalMetadata::new(
-  google_search_dynamic_retrieval_score? : Double,
-) -> RetrievalMetadata {
-  { google_search_dynamic_retrieval_score, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend RetrievalMetadata with ToJson::{to_json}
-
-///|
-pub impl ToJson for RetrievalMetadata with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt(
-    "googleSearchDynamicRetrievalScore",
-    self.google_search_dynamic_retrieval_score,
-  )
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend RetrievalMetadata with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for RetrievalMetadata with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    google_search_dynamic_retrieval_score: @sdkjson.opt_field(
-      obj, "googleSearchDynamicRetrievalScore", path,
-    ),
-  }
-}
-
-///|
-///
-/// Segment of the content.
-#derive(Eq, @debug.Debug)
-pub(all) struct GoogleAiGenerativelanguageV1betaSegment {
-  end_index : Int32?
-  part_index : Int32?
-  text : String?
-  start_index : Int32?
-}
-
-///|
-pub extend GoogleAiGenerativelanguageV1betaSegment with Eq::{equal, not_equal}
-
-///|
-pub extend GoogleAiGenerativelanguageV1betaSegment with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GoogleAiGenerativelanguageV1betaSegment with omitted optional fields absent.
-pub fn GoogleAiGenerativelanguageV1betaSegment::new(
-  end_index? : Int32,
-  part_index? : Int32,
-  text? : String,
-  start_index? : Int32,
-) -> GoogleAiGenerativelanguageV1betaSegment {
-  { end_index, part_index, text, start_index, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GoogleAiGenerativelanguageV1betaSegment with ToJson::{to_json}
-
-///|
-pub impl ToJson for GoogleAiGenerativelanguageV1betaSegment with fn to_json(
-  self,
-) {
-  @sdkjson.ObjBuilder::new()
-  .opt("endIndex", self.end_index)
-  .opt("partIndex", self.part_index)
-  .opt("text", self.text)
-  .opt("startIndex", self.start_index)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GoogleAiGenerativelanguageV1betaSegment with @json.FromJson::{
-  from_json,
-}
-
-///|
-pub impl @json.FromJson for GoogleAiGenerativelanguageV1betaSegment with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    end_index: @sdkjson.opt_field(obj, "endIndex", path),
-    part_index: @sdkjson.opt_field(obj, "partIndex", path),
-    text: @sdkjson.opt_field(obj, "text", path),
-    start_index: @sdkjson.opt_field(obj, "startIndex", path),
-  }
-}
-
-///|
-///
-/// Grounding support.
-#derive(Eq, @debug.Debug)
-pub(all) struct GoogleAiGenerativelanguageV1betaGroundingSupport {
-  rendered_parts : Array[Int32]?
-  confidence_scores : Array[Double]?
-  grounding_chunk_indices : Array[Int32]?
-  segment : GoogleAiGenerativelanguageV1betaSegment?
-}
-
-///|
-pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with Eq::{
-  equal,
-  not_equal,
-}
-
-///|
-pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with @debug.Debug::{
-  to_repr,
-}
-
-///|
-///
-/// Creates a GoogleAiGenerativelanguageV1betaGroundingSupport with omitted optional fields absent.
-pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::new(
-  rendered_parts? : Array[Int32],
-  confidence_scores? : Array[Double],
-  grounding_chunk_indices? : Array[Int32],
-  segment? : GoogleAiGenerativelanguageV1betaSegment,
-) -> GoogleAiGenerativelanguageV1betaGroundingSupport {
-  { rendered_parts, confidence_scores, grounding_chunk_indices, segment, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with ToJson::{
-  to_json,
-}
-
-///|
-pub impl ToJson for GoogleAiGenerativelanguageV1betaGroundingSupport with fn to_json(
-  self,
-) {
-  @sdkjson.ObjBuilder::new()
-  .opt("renderedParts", self.rendered_parts)
-  .opt("confidenceScores", self.confidence_scores)
-  .opt("groundingChunkIndices", self.grounding_chunk_indices)
-  .opt("segment", self.segment)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GoogleAiGenerativelanguageV1betaGroundingSupport with @json.FromJson::{
-  from_json,
-}
-
-///|
-pub impl @json.FromJson for GoogleAiGenerativelanguageV1betaGroundingSupport with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    rendered_parts: @sdkjson.opt_field(obj, "renderedParts", path),
-    confidence_scores: @sdkjson.opt_field(obj, "confidenceScores", path),
-    grounding_chunk_indices: @sdkjson.opt_field(
-      obj, "groundingChunkIndices", path,
-    ),
-    segment: @sdkjson.opt_field(obj, "segment", path),
-  }
-}
-
-///|
-///
-/// Information about a Generative Language Model.
-#derive(Eq, @debug.Debug)
-pub(all) struct Model {
-  output_token_limit : Int32?
-  thinking : Bool?
-  base_model_id : String?
-  name : String?
-  input_token_limit : Int32?
-  display_name : String?
-  version : String?
-  supported_generation_methods : Array[String]?
-  temperature : Double?
-  top_p : Double?
-  max_temperature : Double?
-  description : String?
-  top_k : Int32?
-}
-
-///|
-pub extend Model with Eq::{equal, not_equal}
-
-///|
-pub extend Model with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Model with omitted optional fields absent.
-pub fn Model::new(
-  output_token_limit? : Int32,
-  thinking? : Bool,
-  base_model_id? : String,
-  name? : String,
-  input_token_limit? : Int32,
-  display_name? : String,
-  version? : String,
-  supported_generation_methods? : Array[String],
-  temperature? : Double,
-  top_p? : Double,
-  max_temperature? : Double,
-  description? : String,
-  top_k? : Int32,
-) -> Model {
-  {
-    output_token_limit,
-    thinking,
-    base_model_id,
-    name,
-    input_token_limit,
-    display_name,
-    version,
-    supported_generation_methods,
-    temperature,
-    top_p,
-    max_temperature,
-    description,
-    top_k,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend Model with ToJson::{to_json}
-
-///|
-pub impl ToJson for Model with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("outputTokenLimit", self.output_token_limit)
-  .opt("thinking", self.thinking)
-  .opt("baseModelId", self.base_model_id)
-  .opt("name", self.name)
-  .opt("inputTokenLimit", self.input_token_limit)
-  .opt("displayName", self.display_name)
-  .opt("version", self.version)
-  .opt("supportedGenerationMethods", self.supported_generation_methods)
-  .opt("temperature", self.temperature)
-  .opt("topP", self.top_p)
-  .opt("maxTemperature", self.max_temperature)
-  .opt("description", self.description)
-  .opt("topK", self.top_k)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend Model with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for Model with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    output_token_limit: @sdkjson.opt_field(obj, "outputTokenLimit", path),
-    thinking: @sdkjson.opt_field(obj, "thinking", path),
-    base_model_id: @sdkjson.opt_field(obj, "baseModelId", path),
-    name: @sdkjson.opt_field(obj, "name", path),
-    input_token_limit: @sdkjson.opt_field(obj, "inputTokenLimit", path),
-    display_name: @sdkjson.opt_field(obj, "displayName", path),
-    version: @sdkjson.opt_field(obj, "version", path),
-    supported_generation_methods: @sdkjson.opt_field(
-      obj, "supportedGenerationMethods", path,
-    ),
-    temperature: @sdkjson.opt_field(obj, "temperature", path),
-    top_p: @sdkjson.opt_field(obj, "topP", path),
-    max_temperature: @sdkjson.opt_field(obj, "maxTemperature", path),
-    description: @sdkjson.opt_field(obj, "description", path),
-    top_k: @sdkjson.opt_field(obj, "topK", path),
-  }
-}
-
-///|
-///
-/// Response from `ListModel` containing a paginated list of Models.
-#derive(Eq, @debug.Debug)
-pub(all) struct ListModelsResponse {
-  next_page_token : String?
-  models : Array[Model]?
-}
-
-///|
-pub extend ListModelsResponse with Eq::{equal, not_equal}
-
-///|
-pub extend ListModelsResponse with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ListModelsResponse with omitted optional fields absent.
-pub fn ListModelsResponse::new(
-  next_page_token? : String,
-  models? : Array[Model],
-) -> ListModelsResponse {
-  { next_page_token, models, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ListModelsResponse with ToJson::{to_json}
-
-///|
-pub impl ToJson for ListModelsResponse with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("nextPageToken", self.next_page_token)
-  .opt("models", self.models)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend ListModelsResponse with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ListModelsResponse with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    next_page_token: @sdkjson.opt_field(obj, "nextPageToken", path),
-    models: @sdkjson.opt_field(obj, "models", path),
-  }
-}
-
-///|
-///
-/// Candidate for the logprobs token and score.
-#derive(Eq, @debug.Debug)
-pub(all) struct LogprobsResultCandidate {
-  log_probability : Double?
-  token : String?
-  token_id : Int32?
-}
-
-///|
-pub extend LogprobsResultCandidate with Eq::{equal, not_equal}
-
-///|
-pub extend LogprobsResultCandidate with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a LogprobsResultCandidate with omitted optional fields absent.
-pub fn LogprobsResultCandidate::new(
-  log_probability? : Double,
-  token? : String,
-  token_id? : Int32,
-) -> LogprobsResultCandidate {
-  { log_probability, token, token_id, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend LogprobsResultCandidate with ToJson::{to_json}
-
-///|
-pub impl ToJson for LogprobsResultCandidate with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("logProbability", self.log_probability)
-  .opt("token", self.token)
-  .opt("tokenId", self.token_id)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend LogprobsResultCandidate with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for LogprobsResultCandidate with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    log_probability: @sdkjson.opt_field(obj, "logProbability", path),
-    token: @sdkjson.opt_field(obj, "token", path),
-    token_id: @sdkjson.opt_field(obj, "tokenId", path),
-  }
-}
-
-///|
-///
-/// Candidates with top log probabilities at each decoding step.
-#derive(Eq, @debug.Debug)
-pub(all) struct TopCandidates {
-  candidates : Array[LogprobsResultCandidate]?
-}
-
-///|
-pub extend TopCandidates with Eq::{equal, not_equal}
-
-///|
-pub extend TopCandidates with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a TopCandidates with omitted optional fields absent.
-pub fn TopCandidates::new(
-  candidates? : Array[LogprobsResultCandidate],
-) -> TopCandidates {
-  { candidates, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend TopCandidates with ToJson::{to_json}
-
-///|
-pub impl ToJson for TopCandidates with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("candidates", self.candidates).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend TopCandidates with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for TopCandidates with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { candidates: @sdkjson.opt_field(obj, "candidates", path), }
-}
-
-///|
-///
-/// Logprobs Result
-#derive(Eq, @debug.Debug)
-pub(all) struct LogprobsResult {
-  top_candidates : Array[TopCandidates]?
-  log_probability_sum : Double?
-  chosen_candidates : Array[LogprobsResultCandidate]?
-}
-
-///|
-pub extend LogprobsResult with Eq::{equal, not_equal}
-
-///|
-pub extend LogprobsResult with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a LogprobsResult with omitted optional fields absent.
-pub fn LogprobsResult::new(
-  top_candidates? : Array[TopCandidates],
-  log_probability_sum? : Double,
-  chosen_candidates? : Array[LogprobsResultCandidate],
-) -> LogprobsResult {
-  { top_candidates, log_probability_sum, chosen_candidates, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend LogprobsResult with ToJson::{to_json}
-
-///|
-pub impl ToJson for LogprobsResult with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("topCandidates", self.top_candidates)
-  .opt("logProbabilitySum", self.log_probability_sum)
-  .opt("chosenCandidates", self.chosen_candidates)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend LogprobsResult with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for LogprobsResult with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    top_candidates: @sdkjson.opt_field(obj, "topCandidates", path),
-    log_probability_sum: @sdkjson.opt_field(obj, "logProbabilitySum", path),
-    chosen_candidates: @sdkjson.opt_field(obj, "chosenCandidates", path),
-  }
-}
-
-///|
-///
-/// Attribution for a source that contributed to an answer.
-#derive(Eq, @debug.Debug)
-pub(all) struct GroundingAttribution {
-  source_id : AttributionSourceId?
-  content : Content?
-}
-
-///|
-pub extend GroundingAttribution with Eq::{equal, not_equal}
-
-///|
-pub extend GroundingAttribution with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GroundingAttribution with omitted optional fields absent.
-pub fn GroundingAttribution::new(
-  source_id? : AttributionSourceId,
-  content? : Content,
-) -> GroundingAttribution {
-  { source_id, content, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GroundingAttribution with ToJson::{to_json}
-
-///|
-pub impl ToJson for GroundingAttribution with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("sourceId", self.source_id)
-  .opt("content", self.content)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GroundingAttribution with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GroundingAttribution with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    source_id: @sdkjson.opt_field(obj, "sourceId", path),
-    content: @sdkjson.opt_field(obj, "content", path),
-  }
-}
-
-///|
-///
-/// Metadata related to url context retrieval tool.
-#derive(Eq, @debug.Debug)
-pub(all) struct UrlContextMetadata {
-  url_metadata : Array[UrlMetadata]?
-}
-
-///|
-pub extend UrlContextMetadata with Eq::{equal, not_equal}
-
-///|
-pub extend UrlContextMetadata with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a UrlContextMetadata with omitted optional fields absent.
-pub fn UrlContextMetadata::new(
-  url_metadata? : Array[UrlMetadata],
-) -> UrlContextMetadata {
-  { url_metadata, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend UrlContextMetadata with ToJson::{to_json}
-
-///|
-pub impl ToJson for UrlContextMetadata with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("urlMetadata", self.url_metadata).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend UrlContextMetadata with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for UrlContextMetadata with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { url_metadata: @sdkjson.opt_field(obj, "urlMetadata", path), }
-}
-
-///|
-///
-/// Google search entry point.
-#derive(Eq, @debug.Debug)
-pub(all) struct SearchEntryPoint {
-  sdk_blob : String?
-  rendered_content : String?
-}
-
-///|
-pub extend SearchEntryPoint with Eq::{equal, not_equal}
-
-///|
-pub extend SearchEntryPoint with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a SearchEntryPoint with omitted optional fields absent.
-pub fn SearchEntryPoint::new(
-  sdk_blob? : String,
-  rendered_content? : String,
-) -> SearchEntryPoint {
-  { sdk_blob, rendered_content, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend SearchEntryPoint with ToJson::{to_json}
-
-///|
-pub impl ToJson for SearchEntryPoint with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("sdkBlob", self.sdk_blob)
-  .opt("renderedContent", self.rendered_content)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend SearchEntryPoint with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for SearchEntryPoint with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    sdk_blob: @sdkjson.opt_field(obj, "sdkBlob", path),
-    rendered_content: @sdkjson.opt_field(obj, "renderedContent", path),
-  }
-}
-
-///|
-///
-/// Metadata returned to client when grounding is enabled.
-#derive(Eq, @debug.Debug)
-pub(all) struct GroundingMetadata {
-  retrieval_metadata : RetrievalMetadata?
-  web_search_queries : Array[String]?
-  image_search_queries : Array[String]?
-  search_entry_point : SearchEntryPoint?
-  google_maps_widget_context_token : String?
-  grounding_supports : Array[GoogleAiGenerativelanguageV1betaGroundingSupport]?
-  grounding_chunks : Array[GroundingChunk]?
-}
-
-///|
-pub extend GroundingMetadata with Eq::{equal, not_equal}
-
-///|
-pub extend GroundingMetadata with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GroundingMetadata with omitted optional fields absent.
-pub fn GroundingMetadata::new(
-  retrieval_metadata? : RetrievalMetadata,
-  web_search_queries? : Array[String],
-  image_search_queries? : Array[String],
-  search_entry_point? : SearchEntryPoint,
-  google_maps_widget_context_token? : String,
-  grounding_supports? : Array[GoogleAiGenerativelanguageV1betaGroundingSupport],
-  grounding_chunks? : Array[GroundingChunk],
-) -> GroundingMetadata {
-  {
-    retrieval_metadata,
-    web_search_queries,
-    image_search_queries,
-    search_entry_point,
-    google_maps_widget_context_token,
-    grounding_supports,
-    grounding_chunks,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GroundingMetadata with ToJson::{to_json}
-
-///|
-pub impl ToJson for GroundingMetadata with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("retrievalMetadata", self.retrieval_metadata)
-  .opt("webSearchQueries", self.web_search_queries)
-  .opt("imageSearchQueries", self.image_search_queries)
-  .opt("searchEntryPoint", self.search_entry_point)
-  .opt("googleMapsWidgetContextToken", self.google_maps_widget_context_token)
-  .opt("groundingSupports", self.grounding_supports)
-  .opt("groundingChunks", self.grounding_chunks)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GroundingMetadata with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GroundingMetadata with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    retrieval_metadata: @sdkjson.opt_field(obj, "retrievalMetadata", path),
-    web_search_queries: @sdkjson.opt_field(obj, "webSearchQueries", path),
-    image_search_queries: @sdkjson.opt_field(obj, "imageSearchQueries", path),
-    search_entry_point: @sdkjson.opt_field(obj, "searchEntryPoint", path),
-    google_maps_widget_context_token: @sdkjson.opt_field(
-      obj, "googleMapsWidgetContextToken", path,
-    ),
-    grounding_supports: @sdkjson.opt_field(obj, "groundingSupports", path),
-    grounding_chunks: @sdkjson.opt_field(obj, "groundingChunks", path),
-  }
-}
-
-///|
-///
-/// Optional. Output only. The reason why the model stopped generating tokens. If empty, the model has not stopped generating tokens. Enum values: FINISH_REASON_UNSPECIFIED: Default value. This value is unused.; STOP: Natural stop point of the model or provided stop sequence.; MAX_TOKENS: The maximum number of tokens as specified in the request was reached.; SAFETY: The response candidate content was flagged for safety reasons.; RECITATION: The response candidate content was flagged for recitation reasons.; LANGUAGE: The response candidate content was flagged for using an unsupported language.; OTHER: Unknown reason.; BLOCKLIST: Token generation stopped because the content contains forbidden terms.; PROHIBITED_CONTENT: Token generation stopped for potentially containing prohibited content.; SPII: Token generation stopped because the content potentially contains Sensitive Personally Identifiable Information (SPII).; MALFORMED_FUNCTION_CALL: The function call generated by the model is invalid.; IMAGE_SAFETY: Token generation stopped because generated images contain safety violations.; IMAGE_PROHIBITED_CONTENT: Image generation stopped because generated images has other prohibited content.; IMAGE_OTHER: Image generation stopped because of other miscellaneous issue.; NO_IMAGE: The model was expected to generate an image, but none was generated.; IMAGE_RECITATION: Image generation stopped due to recitation.; UNEXPECTED_TOOL_CALL: Model generated a tool call but no tools were enabled in the request.; TOO_MANY_TOOL_CALLS: Model called too many tools consecutively, thus the system exited execution.; MISSING_THOUGHT_SIGNATURE: Request has at least one thought signature missing.; MALFORMED_RESPONSE: Finished due to malformed response.; ESCALATION: Request was filtered by an escalation rule.; PUP_LIMITED_DISABLED: Indicates that token generation stopped because the user account is limited or disabled due to Prohibited Use Policy (PUP) violations.; CONTINUATION: Token generation was stopped because the response reached the per-request token limit, but generation is not yet complete. The model response can be continued via a subsequent request using the returned `continuation_token`. Note, the `max_output_tokens` is cumulative across continuation hops and must be monotonically increased or omitted.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum CandidateFinishReason {
-  FINISHREASONUNSPECIFIED
-  STOP
-  MAXTOKENS
-  SAFETY
-  RECITATION
-  LANGUAGE
-  OTHER
-  BLOCKLIST
-  PROHIBITEDCONTENT
-  SPII
-  MALFORMEDFUNCTIONCALL
-  IMAGESAFETY
-  IMAGEPROHIBITEDCONTENT
-  IMAGEOTHER
-  NOIMAGE
-  IMAGERECITATION
-  UNEXPECTEDTOOLCALL
-  TOOMANYTOOLCALLS
-  MISSINGTHOUGHTSIGNATURE
-  MALFORMEDRESPONSE
-  ESCALATION
-  PUPLIMITEDDISABLED
-  CONTINUATION
-  Unknown(String)
-}
-
-///|
-pub extend CandidateFinishReason with Eq::{equal, not_equal}
-
-///|
-pub extend CandidateFinishReason with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this string enum as JSON.
-pub extend CandidateFinishReason with ToJson::{to_json}
-
-///|
-pub impl ToJson for CandidateFinishReason with fn to_json(self) {
-  let raw = match self {
-    CandidateFinishReason::FINISHREASONUNSPECIFIED =>
-      "FINISH_REASON_UNSPECIFIED"
-    CandidateFinishReason::STOP => "STOP"
-    CandidateFinishReason::MAXTOKENS => "MAX_TOKENS"
-    CandidateFinishReason::SAFETY => "SAFETY"
-    CandidateFinishReason::RECITATION => "RECITATION"
-    CandidateFinishReason::LANGUAGE => "LANGUAGE"
-    CandidateFinishReason::OTHER => "OTHER"
-    CandidateFinishReason::BLOCKLIST => "BLOCKLIST"
-    CandidateFinishReason::PROHIBITEDCONTENT => "PROHIBITED_CONTENT"
-    CandidateFinishReason::SPII => "SPII"
-    CandidateFinishReason::MALFORMEDFUNCTIONCALL => "MALFORMED_FUNCTION_CALL"
-    CandidateFinishReason::IMAGESAFETY => "IMAGE_SAFETY"
-    CandidateFinishReason::IMAGEPROHIBITEDCONTENT => "IMAGE_PROHIBITED_CONTENT"
-    CandidateFinishReason::IMAGEOTHER => "IMAGE_OTHER"
-    CandidateFinishReason::NOIMAGE => "NO_IMAGE"
-    CandidateFinishReason::IMAGERECITATION => "IMAGE_RECITATION"
-    CandidateFinishReason::UNEXPECTEDTOOLCALL => "UNEXPECTED_TOOL_CALL"
-    CandidateFinishReason::TOOMANYTOOLCALLS => "TOO_MANY_TOOL_CALLS"
-    CandidateFinishReason::MISSINGTHOUGHTSIGNATURE =>
-      "MISSING_THOUGHT_SIGNATURE"
-    CandidateFinishReason::MALFORMEDRESPONSE => "MALFORMED_RESPONSE"
-    CandidateFinishReason::ESCALATION => "ESCALATION"
-    CandidateFinishReason::PUPLIMITEDDISABLED => "PUP_LIMITED_DISABLED"
-    CandidateFinishReason::CONTINUATION => "CONTINUATION"
-    CandidateFinishReason::Unknown(raw) => raw
-  }
-  @json.Json::Json(raw)
-}
-
-///|
-///
-/// Decodes this string enum from JSON.
-pub extend CandidateFinishReason with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CandidateFinishReason with fn from_json(value, path) {
-  @sdkjson.open_string(
-    value,
-    path,
-    raw => {
-      match raw {
-        "FINISH_REASON_UNSPECIFIED" =>
-          Option::Some(CandidateFinishReason::FINISHREASONUNSPECIFIED)
-        "STOP" => Option::Some(CandidateFinishReason::STOP)
-        "MAX_TOKENS" => Option::Some(CandidateFinishReason::MAXTOKENS)
-        "SAFETY" => Option::Some(CandidateFinishReason::SAFETY)
-        "RECITATION" => Option::Some(CandidateFinishReason::RECITATION)
-        "LANGUAGE" => Option::Some(CandidateFinishReason::LANGUAGE)
-        "OTHER" => Option::Some(CandidateFinishReason::OTHER)
-        "BLOCKLIST" => Option::Some(CandidateFinishReason::BLOCKLIST)
-        "PROHIBITED_CONTENT" =>
-          Option::Some(CandidateFinishReason::PROHIBITEDCONTENT)
-        "SPII" => Option::Some(CandidateFinishReason::SPII)
-        "MALFORMED_FUNCTION_CALL" =>
-          Option::Some(CandidateFinishReason::MALFORMEDFUNCTIONCALL)
-        "IMAGE_SAFETY" => Option::Some(CandidateFinishReason::IMAGESAFETY)
-        "IMAGE_PROHIBITED_CONTENT" =>
-          Option::Some(CandidateFinishReason::IMAGEPROHIBITEDCONTENT)
-        "IMAGE_OTHER" => Option::Some(CandidateFinishReason::IMAGEOTHER)
-        "NO_IMAGE" => Option::Some(CandidateFinishReason::NOIMAGE)
-        "IMAGE_RECITATION" =>
-          Option::Some(CandidateFinishReason::IMAGERECITATION)
-        "UNEXPECTED_TOOL_CALL" =>
-          Option::Some(CandidateFinishReason::UNEXPECTEDTOOLCALL)
-        "TOO_MANY_TOOL_CALLS" =>
-          Option::Some(CandidateFinishReason::TOOMANYTOOLCALLS)
-        "MISSING_THOUGHT_SIGNATURE" =>
-          Option::Some(CandidateFinishReason::MISSINGTHOUGHTSIGNATURE)
-        "MALFORMED_RESPONSE" =>
-          Option::Some(CandidateFinishReason::MALFORMEDRESPONSE)
-        "ESCALATION" => Option::Some(CandidateFinishReason::ESCALATION)
-        "PUP_LIMITED_DISABLED" =>
-          Option::Some(CandidateFinishReason::PUPLIMITEDDISABLED)
-        "CONTINUATION" => Option::Some(CandidateFinishReason::CONTINUATION)
-        _ => Option::None
-      }
-    },
-    raw => CandidateFinishReason::Unknown(raw),
-  )
-}
-
-///|
-///
-/// A response candidate generated from the model.
-#derive(Eq, @debug.Debug)
-pub(all) struct Candidate {
-  index : Int32?
-  grounding_attributions : Array[GroundingAttribution]?
-  citation_metadata : CitationMetadata?
-  safety_ratings : Array[SafetyRating]?
-  content : Content?
-  avg_logprobs : Double?
-  url_context_metadata : UrlContextMetadata?
-  grounding_metadata : GroundingMetadata?
-  finish_reason : CandidateFinishReason?
-  logprobs_result : LogprobsResult?
-  finish_message : String?
-  token_count : Int32?
-  continuation_token : String?
-}
-
-///|
-pub extend Candidate with Eq::{equal, not_equal}
-
-///|
-pub extend Candidate with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a Candidate with omitted optional fields absent.
-pub fn Candidate::new(
-  index? : Int32,
-  grounding_attributions? : Array[GroundingAttribution],
-  citation_metadata? : CitationMetadata,
-  safety_ratings? : Array[SafetyRating],
-  content? : Content,
-  avg_logprobs? : Double,
-  url_context_metadata? : UrlContextMetadata,
-  grounding_metadata? : GroundingMetadata,
-  finish_reason? : CandidateFinishReason,
-  logprobs_result? : LogprobsResult,
-  finish_message? : String,
-  token_count? : Int32,
-  continuation_token? : String,
-) -> Candidate {
-  {
-    index,
-    grounding_attributions,
-    citation_metadata,
-    safety_ratings,
-    content,
-    avg_logprobs,
-    url_context_metadata,
-    grounding_metadata,
-    finish_reason,
-    logprobs_result,
-    finish_message,
-    token_count,
-    continuation_token,
-  }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend Candidate with ToJson::{to_json}
-
-///|
-pub impl ToJson for Candidate with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("index", self.index)
-  .opt("groundingAttributions", self.grounding_attributions)
-  .opt("citationMetadata", self.citation_metadata)
-  .opt("safetyRatings", self.safety_ratings)
-  .opt("content", self.content)
-  .opt("avgLogprobs", self.avg_logprobs)
-  .opt("urlContextMetadata", self.url_context_metadata)
-  .opt("groundingMetadata", self.grounding_metadata)
-  .opt("finishReason", self.finish_reason)
-  .opt("logprobsResult", self.logprobs_result)
-  .opt("finishMessage", self.finish_message)
-  .opt("tokenCount", self.token_count)
-  .opt("continuationToken", self.continuation_token)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend Candidate with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for Candidate with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    index: @sdkjson.opt_field(obj, "index", path),
-    grounding_attributions: @sdkjson.opt_field(
-      obj, "groundingAttributions", path,
-    ),
-    citation_metadata: @sdkjson.opt_field(obj, "citationMetadata", path),
-    safety_ratings: @sdkjson.opt_field(obj, "safetyRatings", path),
-    content: @sdkjson.opt_field(obj, "content", path),
-    avg_logprobs: @sdkjson.opt_field(obj, "avgLogprobs", path),
-    url_context_metadata: @sdkjson.opt_field(obj, "urlContextMetadata", path),
-    grounding_metadata: @sdkjson.opt_field(obj, "groundingMetadata", path),
-    finish_reason: @sdkjson.opt_field(obj, "finishReason", path),
-    logprobs_result: @sdkjson.opt_field(obj, "logprobsResult", path),
-    finish_message: @sdkjson.opt_field(obj, "finishMessage", path),
-    token_count: @sdkjson.opt_field(obj, "tokenCount", path),
-    continuation_token: @sdkjson.opt_field(obj, "continuationToken", path),
-  }
-}
-
-///|
-///
 /// Output only. Service tier of the request. Enum values: unspecified: Default service tier, which is standard.; standard: Standard service tier.; flex: Flex service tier.; priority: Priority service tier.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -10899,17 +10437,17 @@ pub impl @json.FromJson for UsageMetadataServiceTier with fn from_json(
 /// Metadata on the generation request's token usage.
 #derive(Eq, @debug.Debug)
 pub(all) struct UsageMetadata {
-  total_token_count : Int32?
-  tool_use_prompt_token_count : Int32?
-  cached_content_token_count : Int32?
-  candidates_tokens_details : Array[ModalityTokenCount]?
-  prompt_tokens_details : Array[ModalityTokenCount]?
-  cache_tokens_details : Array[ModalityTokenCount]?
-  prompt_token_count : Int32?
-  tool_use_prompt_tokens_details : Array[ModalityTokenCount]?
   thoughts_token_count : Int32?
+  tool_use_prompt_tokens_details : Array[ModalityTokenCount]?
   candidates_token_count : Int32?
+  cache_tokens_details : Array[ModalityTokenCount]?
+  cached_content_token_count : Int32?
+  tool_use_prompt_token_count : Int32?
+  total_token_count : Int32?
+  prompt_token_count : Int32?
   service_tier : UsageMetadataServiceTier?
+  prompt_tokens_details : Array[ModalityTokenCount]?
+  candidates_tokens_details : Array[ModalityTokenCount]?
 }
 
 ///|
@@ -10922,30 +10460,30 @@ pub extend UsageMetadata with @debug.Debug::{to_repr}
 ///
 /// Creates a UsageMetadata with omitted optional fields absent.
 pub fn UsageMetadata::new(
-  total_token_count? : Int32,
-  tool_use_prompt_token_count? : Int32,
-  cached_content_token_count? : Int32,
-  candidates_tokens_details? : Array[ModalityTokenCount],
-  prompt_tokens_details? : Array[ModalityTokenCount],
-  cache_tokens_details? : Array[ModalityTokenCount],
-  prompt_token_count? : Int32,
-  tool_use_prompt_tokens_details? : Array[ModalityTokenCount],
   thoughts_token_count? : Int32,
+  tool_use_prompt_tokens_details? : Array[ModalityTokenCount],
   candidates_token_count? : Int32,
+  cache_tokens_details? : Array[ModalityTokenCount],
+  cached_content_token_count? : Int32,
+  tool_use_prompt_token_count? : Int32,
+  total_token_count? : Int32,
+  prompt_token_count? : Int32,
   service_tier? : UsageMetadataServiceTier,
+  prompt_tokens_details? : Array[ModalityTokenCount],
+  candidates_tokens_details? : Array[ModalityTokenCount],
 ) -> UsageMetadata {
   {
-    total_token_count,
-    tool_use_prompt_token_count,
-    cached_content_token_count,
-    candidates_tokens_details,
-    prompt_tokens_details,
-    cache_tokens_details,
-    prompt_token_count,
-    tool_use_prompt_tokens_details,
     thoughts_token_count,
+    tool_use_prompt_tokens_details,
     candidates_token_count,
+    cache_tokens_details,
+    cached_content_token_count,
+    tool_use_prompt_token_count,
+    total_token_count,
+    prompt_token_count,
     service_tier,
+    prompt_tokens_details,
+    candidates_tokens_details,
   }
 }
 
@@ -10957,17 +10495,17 @@ pub extend UsageMetadata with ToJson::{to_json}
 ///|
 pub impl ToJson for UsageMetadata with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("totalTokenCount", self.total_token_count)
-  .opt("toolUsePromptTokenCount", self.tool_use_prompt_token_count)
-  .opt("cachedContentTokenCount", self.cached_content_token_count)
-  .opt("candidatesTokensDetails", self.candidates_tokens_details)
-  .opt("promptTokensDetails", self.prompt_tokens_details)
-  .opt("cacheTokensDetails", self.cache_tokens_details)
-  .opt("promptTokenCount", self.prompt_token_count)
-  .opt("toolUsePromptTokensDetails", self.tool_use_prompt_tokens_details)
   .opt("thoughtsTokenCount", self.thoughts_token_count)
+  .opt("toolUsePromptTokensDetails", self.tool_use_prompt_tokens_details)
   .opt("candidatesTokenCount", self.candidates_token_count)
+  .opt("cacheTokensDetails", self.cache_tokens_details)
+  .opt("cachedContentTokenCount", self.cached_content_token_count)
+  .opt("toolUsePromptTokenCount", self.tool_use_prompt_token_count)
+  .opt("totalTokenCount", self.total_token_count)
+  .opt("promptTokenCount", self.prompt_token_count)
   .opt("serviceTier", self.service_tier)
+  .opt("promptTokensDetails", self.prompt_tokens_details)
+  .opt("candidatesTokensDetails", self.candidates_tokens_details)
   .build()
 }
 
@@ -10980,27 +10518,269 @@ pub extend UsageMetadata with @json.FromJson::{from_json}
 pub impl @json.FromJson for UsageMetadata with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    total_token_count: @sdkjson.opt_field(obj, "totalTokenCount", path),
-    tool_use_prompt_token_count: @sdkjson.opt_field(
-      obj, "toolUsePromptTokenCount", path,
-    ),
-    cached_content_token_count: @sdkjson.opt_field(
-      obj, "cachedContentTokenCount", path,
-    ),
-    candidates_tokens_details: @sdkjson.opt_field(
-      obj, "candidatesTokensDetails", path,
-    ),
-    prompt_tokens_details: @sdkjson.opt_field(obj, "promptTokensDetails", path),
-    cache_tokens_details: @sdkjson.opt_field(obj, "cacheTokensDetails", path),
-    prompt_token_count: @sdkjson.opt_field(obj, "promptTokenCount", path),
+    thoughts_token_count: @sdkjson.opt_field(obj, "thoughtsTokenCount", path),
     tool_use_prompt_tokens_details: @sdkjson.opt_field(
       obj, "toolUsePromptTokensDetails", path,
     ),
-    thoughts_token_count: @sdkjson.opt_field(obj, "thoughtsTokenCount", path),
     candidates_token_count: @sdkjson.opt_field(
       obj, "candidatesTokenCount", path,
     ),
+    cache_tokens_details: @sdkjson.opt_field(obj, "cacheTokensDetails", path),
+    cached_content_token_count: @sdkjson.opt_field(
+      obj, "cachedContentTokenCount", path,
+    ),
+    tool_use_prompt_token_count: @sdkjson.opt_field(
+      obj, "toolUsePromptTokenCount", path,
+    ),
+    total_token_count: @sdkjson.opt_field(obj, "totalTokenCount", path),
+    prompt_token_count: @sdkjson.opt_field(obj, "promptTokenCount", path),
     service_tier: @sdkjson.opt_field(obj, "serviceTier", path),
+    prompt_tokens_details: @sdkjson.opt_field(obj, "promptTokensDetails", path),
+    candidates_tokens_details: @sdkjson.opt_field(
+      obj, "candidatesTokensDetails", path,
+    ),
+  }
+}
+
+///|
+///
+/// A response from `CountTokens`. It returns the model's `token_count` for the `prompt`.
+#derive(Eq, @debug.Debug)
+pub(all) struct CountTokensResponse {
+  cached_content_token_count : Int32?
+  prompt_tokens_details : Array[ModalityTokenCount]?
+  total_tokens : Int32?
+  cache_tokens_details : Array[ModalityTokenCount]?
+}
+
+///|
+pub extend CountTokensResponse with Eq::{equal, not_equal}
+
+///|
+pub extend CountTokensResponse with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CountTokensResponse with omitted optional fields absent.
+pub fn CountTokensResponse::new(
+  cached_content_token_count? : Int32,
+  prompt_tokens_details? : Array[ModalityTokenCount],
+  total_tokens? : Int32,
+  cache_tokens_details? : Array[ModalityTokenCount],
+) -> CountTokensResponse {
+  {
+    cached_content_token_count,
+    prompt_tokens_details,
+    total_tokens,
+    cache_tokens_details,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CountTokensResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for CountTokensResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("cachedContentTokenCount", self.cached_content_token_count)
+  .opt("promptTokensDetails", self.prompt_tokens_details)
+  .opt("totalTokens", self.total_tokens)
+  .opt("cacheTokensDetails", self.cache_tokens_details)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CountTokensResponse with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CountTokensResponse with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    cached_content_token_count: @sdkjson.opt_field(
+      obj, "cachedContentTokenCount", path,
+    ),
+    prompt_tokens_details: @sdkjson.opt_field(obj, "promptTokensDetails", path),
+    total_tokens: @sdkjson.opt_field(obj, "totalTokens", path),
+    cache_tokens_details: @sdkjson.opt_field(obj, "cacheTokensDetails", path),
+  }
+}
+
+///|
+///
+/// The response to an `EmbedContentRequest`.
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbedContentResponse {
+  usage_metadata : EmbeddingUsageMetadata?
+  embedding : ContentEmbedding?
+}
+
+///|
+pub extend EmbedContentResponse with Eq::{equal, not_equal}
+
+///|
+pub extend EmbedContentResponse with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a EmbedContentResponse with omitted optional fields absent.
+pub fn EmbedContentResponse::new(
+  usage_metadata? : EmbeddingUsageMetadata,
+  embedding? : ContentEmbedding,
+) -> EmbedContentResponse {
+  { usage_metadata, embedding, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend EmbedContentResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for EmbedContentResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("usageMetadata", self.usage_metadata)
+  .opt("embedding", self.embedding)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend EmbedContentResponse with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for EmbedContentResponse with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
+    embedding: @sdkjson.opt_field(obj, "embedding", path),
+  }
+}
+
+///|
+///
+/// Optional. If set, the prompt was blocked and no candidates are returned. Rephrase the prompt. Enum values: BLOCK_REASON_UNSPECIFIED: Default value. This value is unused.; SAFETY: Prompt was blocked due to safety reasons. Inspect `safety_ratings` to understand which safety category blocked it.; OTHER: Prompt was blocked due to unknown reasons.; BLOCKLIST: Prompt was blocked due to the terms which are included from the terminology blocklist.; PROHIBITED_CONTENT: Prompt was blocked due to prohibited content.; IMAGE_SAFETY: Candidates blocked due to unsafe image generation content.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum PromptFeedbackBlockReason {
+  BLOCKREASONUNSPECIFIED
+  SAFETY
+  OTHER
+  BLOCKLIST
+  PROHIBITEDCONTENT
+  IMAGESAFETY
+  Unknown(String)
+}
+
+///|
+pub extend PromptFeedbackBlockReason with Eq::{equal, not_equal}
+
+///|
+pub extend PromptFeedbackBlockReason with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend PromptFeedbackBlockReason with ToJson::{to_json}
+
+///|
+pub impl ToJson for PromptFeedbackBlockReason with fn to_json(self) {
+  let raw = match self {
+    PromptFeedbackBlockReason::BLOCKREASONUNSPECIFIED =>
+      "BLOCK_REASON_UNSPECIFIED"
+    PromptFeedbackBlockReason::SAFETY => "SAFETY"
+    PromptFeedbackBlockReason::OTHER => "OTHER"
+    PromptFeedbackBlockReason::BLOCKLIST => "BLOCKLIST"
+    PromptFeedbackBlockReason::PROHIBITEDCONTENT => "PROHIBITED_CONTENT"
+    PromptFeedbackBlockReason::IMAGESAFETY => "IMAGE_SAFETY"
+    PromptFeedbackBlockReason::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend PromptFeedbackBlockReason with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PromptFeedbackBlockReason with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "BLOCK_REASON_UNSPECIFIED" =>
+          Option::Some(PromptFeedbackBlockReason::BLOCKREASONUNSPECIFIED)
+        "SAFETY" => Option::Some(PromptFeedbackBlockReason::SAFETY)
+        "OTHER" => Option::Some(PromptFeedbackBlockReason::OTHER)
+        "BLOCKLIST" => Option::Some(PromptFeedbackBlockReason::BLOCKLIST)
+        "PROHIBITED_CONTENT" =>
+          Option::Some(PromptFeedbackBlockReason::PROHIBITEDCONTENT)
+        "IMAGE_SAFETY" => Option::Some(PromptFeedbackBlockReason::IMAGESAFETY)
+        _ => Option::None
+      }
+    },
+    raw => PromptFeedbackBlockReason::Unknown(raw),
+  )
+}
+
+///|
+///
+/// A set of the feedback metadata the prompt specified in `GenerateContentRequest.content`.
+#derive(Eq, @debug.Debug)
+pub(all) struct PromptFeedback {
+  block_reason : PromptFeedbackBlockReason?
+  safety_ratings : Array[SafetyRating]?
+}
+
+///|
+pub extend PromptFeedback with Eq::{equal, not_equal}
+
+///|
+pub extend PromptFeedback with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PromptFeedback with omitted optional fields absent.
+pub fn PromptFeedback::new(
+  block_reason? : PromptFeedbackBlockReason,
+  safety_ratings? : Array[SafetyRating],
+) -> PromptFeedback {
+  { block_reason, safety_ratings, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PromptFeedback with ToJson::{to_json}
+
+///|
+pub impl ToJson for PromptFeedback with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("blockReason", self.block_reason)
+  .opt("safetyRatings", self.safety_ratings)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PromptFeedback with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PromptFeedback with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    block_reason: @sdkjson.opt_field(obj, "blockReason", path),
+    safety_ratings: @sdkjson.opt_field(obj, "safetyRatings", path),
   }
 }
 
@@ -11009,12 +10789,12 @@ pub impl @json.FromJson for UsageMetadata with fn from_json(value, path) {
 /// Response from the model supporting multiple candidate responses. Safety ratings and content filtering are reported for both prompt in `GenerateContentResponse.prompt_feedback` and for each candidate in `finish_reason` and in `safety_ratings`. The API: - Returns either all requested candidates or none of them - Returns no candidates at all only if there was something wrong with the prompt (check `prompt_feedback`) - Reports feedback on each candidate in `finish_reason` and `safety_ratings`.
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateContentResponse {
-  candidates : Array[Candidate]?
   prompt_feedback : PromptFeedback?
-  model_status : ModelStatus?
-  model_version : String?
+  candidates : Array[Candidate]?
   usage_metadata : UsageMetadata?
+  model_version : String?
   response_id : String?
+  model_status : ModelStatus?
 }
 
 ///|
@@ -11027,20 +10807,20 @@ pub extend GenerateContentResponse with @debug.Debug::{to_repr}
 ///
 /// Creates a GenerateContentResponse with omitted optional fields absent.
 pub fn GenerateContentResponse::new(
-  candidates? : Array[Candidate],
   prompt_feedback? : PromptFeedback,
-  model_status? : ModelStatus,
-  model_version? : String,
+  candidates? : Array[Candidate],
   usage_metadata? : UsageMetadata,
+  model_version? : String,
   response_id? : String,
+  model_status? : ModelStatus,
 ) -> GenerateContentResponse {
   {
-    candidates,
     prompt_feedback,
-    model_status,
-    model_version,
+    candidates,
     usage_metadata,
+    model_version,
     response_id,
+    model_status,
   }
 }
 
@@ -11052,12 +10832,12 @@ pub extend GenerateContentResponse with ToJson::{to_json}
 ///|
 pub impl ToJson for GenerateContentResponse with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("candidates", self.candidates)
   .opt("promptFeedback", self.prompt_feedback)
-  .opt("modelStatus", self.model_status)
-  .opt("modelVersion", self.model_version)
+  .opt("candidates", self.candidates)
   .opt("usageMetadata", self.usage_metadata)
+  .opt("modelVersion", self.model_version)
   .opt("responseId", self.response_id)
+  .opt("modelStatus", self.model_status)
   .build()
 }
 
@@ -11073,268 +10853,488 @@ pub impl @json.FromJson for GenerateContentResponse with fn from_json(
 ) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    candidates: @sdkjson.opt_field(obj, "candidates", path),
     prompt_feedback: @sdkjson.opt_field(obj, "promptFeedback", path),
-    model_status: @sdkjson.opt_field(obj, "modelStatus", path),
+    candidates: @sdkjson.opt_field(obj, "candidates", path),
+    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
     model_version: @sdkjson.opt_field(obj, "modelVersion", path),
-    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
     response_id: @sdkjson.opt_field(obj, "responseId", path),
+    model_status: @sdkjson.opt_field(obj, "modelStatus", path),
   }
 }
 
 ///|
 ///
-/// Metadata on the usage of the embedding request.
+/// Optional. The task type of the embedding. Enum values: TASK_TYPE_UNSPECIFIED: Unset value, which will default to one of the other enum values.; RETRIEVAL_QUERY: Specifies the given text is a query in a search/retrieval setting.; RETRIEVAL_DOCUMENT: Specifies the given text is a document from the corpus being searched.; SEMANTIC_SIMILARITY: Specifies the given text will be used for STS.; CLASSIFICATION: Specifies that the given text will be classified.; CLUSTERING: Specifies that the embeddings will be used for clustering.; QUESTION_ANSWERING: Specifies that the given text will be used for question answering.; FACT_VERIFICATION: Specifies that the given text will be used for fact verification.; CODE_RETRIEVAL_QUERY: Specifies that the given text will be used for code retrieval.
 #derive(Eq, @debug.Debug)
-pub(all) struct EmbeddingUsageMetadata {
-  prompt_token_details : Array[ModalityTokenCount]?
-  prompt_token_count : Int32?
+#non_exhaustive
+pub(all) enum EmbedContentConfigTaskType {
+  TASKTYPEUNSPECIFIED
+  RETRIEVALQUERY
+  RETRIEVALDOCUMENT
+  SEMANTICSIMILARITY
+  CLASSIFICATION
+  CLUSTERING
+  QUESTIONANSWERING
+  FACTVERIFICATION
+  CODERETRIEVALQUERY
+  Custom(String)
 }
 
 ///|
-pub extend EmbeddingUsageMetadata with Eq::{equal, not_equal}
+pub extend EmbedContentConfigTaskType with Eq::{equal, not_equal}
 
 ///|
-pub extend EmbeddingUsageMetadata with @debug.Debug::{to_repr}
+pub extend EmbedContentConfigTaskType with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a EmbeddingUsageMetadata with omitted optional fields absent.
-pub fn EmbeddingUsageMetadata::new(
-  prompt_token_details? : Array[ModalityTokenCount],
-  prompt_token_count? : Int32,
-) -> EmbeddingUsageMetadata {
-  { prompt_token_details, prompt_token_count, }
+/// Encodes this string enum as JSON.
+pub extend EmbedContentConfigTaskType with ToJson::{to_json}
+
+///|
+pub impl ToJson for EmbedContentConfigTaskType with fn to_json(self) {
+  let raw = match self {
+    EmbedContentConfigTaskType::TASKTYPEUNSPECIFIED => "TASK_TYPE_UNSPECIFIED"
+    EmbedContentConfigTaskType::RETRIEVALQUERY => "RETRIEVAL_QUERY"
+    EmbedContentConfigTaskType::RETRIEVALDOCUMENT => "RETRIEVAL_DOCUMENT"
+    EmbedContentConfigTaskType::SEMANTICSIMILARITY => "SEMANTIC_SIMILARITY"
+    EmbedContentConfigTaskType::CLASSIFICATION => "CLASSIFICATION"
+    EmbedContentConfigTaskType::CLUSTERING => "CLUSTERING"
+    EmbedContentConfigTaskType::QUESTIONANSWERING => "QUESTION_ANSWERING"
+    EmbedContentConfigTaskType::FACTVERIFICATION => "FACT_VERIFICATION"
+    EmbedContentConfigTaskType::CODERETRIEVALQUERY => "CODE_RETRIEVAL_QUERY"
+    EmbedContentConfigTaskType::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend EmbedContentConfigTaskType with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for EmbedContentConfigTaskType with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "TASK_TYPE_UNSPECIFIED" =>
+          Option::Some(EmbedContentConfigTaskType::TASKTYPEUNSPECIFIED)
+        "RETRIEVAL_QUERY" =>
+          Option::Some(EmbedContentConfigTaskType::RETRIEVALQUERY)
+        "RETRIEVAL_DOCUMENT" =>
+          Option::Some(EmbedContentConfigTaskType::RETRIEVALDOCUMENT)
+        "SEMANTIC_SIMILARITY" =>
+          Option::Some(EmbedContentConfigTaskType::SEMANTICSIMILARITY)
+        "CLASSIFICATION" =>
+          Option::Some(EmbedContentConfigTaskType::CLASSIFICATION)
+        "CLUSTERING" => Option::Some(EmbedContentConfigTaskType::CLUSTERING)
+        "QUESTION_ANSWERING" =>
+          Option::Some(EmbedContentConfigTaskType::QUESTIONANSWERING)
+        "FACT_VERIFICATION" =>
+          Option::Some(EmbedContentConfigTaskType::FACTVERIFICATION)
+        "CODE_RETRIEVAL_QUERY" =>
+          Option::Some(EmbedContentConfigTaskType::CODERETRIEVALQUERY)
+        _ => Option::None
+      }
+    },
+    raw => EmbedContentConfigTaskType::Custom(raw),
+  )
+}
+
+///|
+///
+/// Configurations for the EmbedContent request.
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbedContentConfig {
+  document_ocr : Bool?
+  title : String?
+  output_dimensionality : Int32?
+  auto_truncate : Bool?
+  task_type : EmbedContentConfigTaskType?
+  audio_track_extraction : Bool?
+}
+
+///|
+pub extend EmbedContentConfig with Eq::{equal, not_equal}
+
+///|
+pub extend EmbedContentConfig with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a EmbedContentConfig with omitted optional fields absent.
+pub fn EmbedContentConfig::new(
+  document_ocr? : Bool,
+  title? : String,
+  output_dimensionality? : Int32,
+  auto_truncate? : Bool,
+  task_type? : EmbedContentConfigTaskType,
+  audio_track_extraction? : Bool,
+) -> EmbedContentConfig {
+  {
+    document_ocr,
+    title,
+    output_dimensionality,
+    auto_truncate,
+    task_type,
+    audio_track_extraction,
+  }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend EmbeddingUsageMetadata with ToJson::{to_json}
+pub extend EmbedContentConfig with ToJson::{to_json}
 
 ///|
-pub impl ToJson for EmbeddingUsageMetadata with fn to_json(self) {
+pub impl ToJson for EmbedContentConfig with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("promptTokenDetails", self.prompt_token_details)
-  .opt("promptTokenCount", self.prompt_token_count)
+  .opt("documentOcr", self.document_ocr)
+  .opt("title", self.title)
+  .opt("outputDimensionality", self.output_dimensionality)
+  .opt("autoTruncate", self.auto_truncate)
+  .opt("taskType", self.task_type)
+  .opt("audioTrackExtraction", self.audio_track_extraction)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend EmbeddingUsageMetadata with @json.FromJson::{from_json}
+pub extend EmbedContentConfig with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for EmbeddingUsageMetadata with fn from_json(
+pub impl @json.FromJson for EmbedContentConfig with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    document_ocr: @sdkjson.opt_field(obj, "documentOcr", path),
+    title: @sdkjson.opt_field(obj, "title", path),
+    output_dimensionality: @sdkjson.opt_field(obj, "outputDimensionality", path),
+    auto_truncate: @sdkjson.opt_field(obj, "autoTruncate", path),
+    task_type: @sdkjson.opt_field(obj, "taskType", path),
+    audio_track_extraction: @sdkjson.opt_field(
+      obj, "audioTrackExtraction", path,
+    ),
+  }
+}
+
+///|
+///
+/// Optional. Deprecated: Please use EmbedContentConfig.task_type instead. Optional task type for which the embeddings will be used. Not supported on earlier models (`models/embedding-001`). Enum values: TASK_TYPE_UNSPECIFIED: Unset value, which will default to one of the other enum values.; RETRIEVAL_QUERY: Specifies the given text is a query in a search/retrieval setting.; RETRIEVAL_DOCUMENT: Specifies the given text is a document from the corpus being searched.; SEMANTIC_SIMILARITY: Specifies the given text will be used for STS.; CLASSIFICATION: Specifies that the given text will be classified.; CLUSTERING: Specifies that the embeddings will be used for clustering.; QUESTION_ANSWERING: Specifies that the given text will be used for question answering.; FACT_VERIFICATION: Specifies that the given text will be used for fact verification.; CODE_RETRIEVAL_QUERY: Specifies that the given text will be used for code retrieval.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum EmbedContentRequestTaskType {
+  TASKTYPEUNSPECIFIED
+  RETRIEVALQUERY
+  RETRIEVALDOCUMENT
+  SEMANTICSIMILARITY
+  CLASSIFICATION
+  CLUSTERING
+  QUESTIONANSWERING
+  FACTVERIFICATION
+  CODERETRIEVALQUERY
+  Custom(String)
+}
+
+///|
+pub extend EmbedContentRequestTaskType with Eq::{equal, not_equal}
+
+///|
+pub extend EmbedContentRequestTaskType with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend EmbedContentRequestTaskType with ToJson::{to_json}
+
+///|
+pub impl ToJson for EmbedContentRequestTaskType with fn to_json(self) {
+  let raw = match self {
+    EmbedContentRequestTaskType::TASKTYPEUNSPECIFIED => "TASK_TYPE_UNSPECIFIED"
+    EmbedContentRequestTaskType::RETRIEVALQUERY => "RETRIEVAL_QUERY"
+    EmbedContentRequestTaskType::RETRIEVALDOCUMENT => "RETRIEVAL_DOCUMENT"
+    EmbedContentRequestTaskType::SEMANTICSIMILARITY => "SEMANTIC_SIMILARITY"
+    EmbedContentRequestTaskType::CLASSIFICATION => "CLASSIFICATION"
+    EmbedContentRequestTaskType::CLUSTERING => "CLUSTERING"
+    EmbedContentRequestTaskType::QUESTIONANSWERING => "QUESTION_ANSWERING"
+    EmbedContentRequestTaskType::FACTVERIFICATION => "FACT_VERIFICATION"
+    EmbedContentRequestTaskType::CODERETRIEVALQUERY => "CODE_RETRIEVAL_QUERY"
+    EmbedContentRequestTaskType::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend EmbedContentRequestTaskType with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for EmbedContentRequestTaskType with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "TASK_TYPE_UNSPECIFIED" =>
+          Option::Some(EmbedContentRequestTaskType::TASKTYPEUNSPECIFIED)
+        "RETRIEVAL_QUERY" =>
+          Option::Some(EmbedContentRequestTaskType::RETRIEVALQUERY)
+        "RETRIEVAL_DOCUMENT" =>
+          Option::Some(EmbedContentRequestTaskType::RETRIEVALDOCUMENT)
+        "SEMANTIC_SIMILARITY" =>
+          Option::Some(EmbedContentRequestTaskType::SEMANTICSIMILARITY)
+        "CLASSIFICATION" =>
+          Option::Some(EmbedContentRequestTaskType::CLASSIFICATION)
+        "CLUSTERING" => Option::Some(EmbedContentRequestTaskType::CLUSTERING)
+        "QUESTION_ANSWERING" =>
+          Option::Some(EmbedContentRequestTaskType::QUESTIONANSWERING)
+        "FACT_VERIFICATION" =>
+          Option::Some(EmbedContentRequestTaskType::FACTVERIFICATION)
+        "CODE_RETRIEVAL_QUERY" =>
+          Option::Some(EmbedContentRequestTaskType::CODERETRIEVALQUERY)
+        _ => Option::None
+      }
+    },
+    raw => EmbedContentRequestTaskType::Custom(raw),
+  )
+}
+
+///|
+///
+/// Request containing the `Content` for the model to embed.
+#derive(Eq, @debug.Debug)
+pub(all) struct EmbedContentRequest {
+  task_type : EmbedContentRequestTaskType?
+  title : String?
+  model : String?
+  content : Content?
+  output_dimensionality : Int32?
+  embed_content_config : EmbedContentConfig?
+}
+
+///|
+pub extend EmbedContentRequest with Eq::{equal, not_equal}
+
+///|
+pub extend EmbedContentRequest with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a EmbedContentRequest with omitted optional fields absent.
+pub fn EmbedContentRequest::new(
+  task_type? : EmbedContentRequestTaskType,
+  title? : String,
+  model? : String,
+  content? : Content,
+  output_dimensionality? : Int32,
+  embed_content_config? : EmbedContentConfig,
+) -> EmbedContentRequest {
+  {
+    task_type,
+    title,
+    model,
+    content,
+    output_dimensionality,
+    embed_content_config,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend EmbedContentRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for EmbedContentRequest with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("taskType", self.task_type)
+  .opt("title", self.title)
+  .opt("model", self.model)
+  .opt("content", self.content)
+  .opt("outputDimensionality", self.output_dimensionality)
+  .opt("embedContentConfig", self.embed_content_config)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend EmbedContentRequest with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for EmbedContentRequest with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    task_type: @sdkjson.opt_field(obj, "taskType", path),
+    title: @sdkjson.opt_field(obj, "title", path),
+    model: @sdkjson.opt_field(obj, "model", path),
+    content: @sdkjson.opt_field(obj, "content", path),
+    output_dimensionality: @sdkjson.opt_field(obj, "outputDimensionality", path),
+    embed_content_config: @sdkjson.opt_field(obj, "embedContentConfig", path),
+  }
+}
+
+///|
+///
+/// Batch request to get embeddings from the model for a list of prompts.
+#derive(Eq, @debug.Debug)
+pub(all) struct BatchEmbedContentsRequest {
+  requests : Array[EmbedContentRequest]?
+}
+
+///|
+pub extend BatchEmbedContentsRequest with Eq::{equal, not_equal}
+
+///|
+pub extend BatchEmbedContentsRequest with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a BatchEmbedContentsRequest with omitted optional fields absent.
+pub fn BatchEmbedContentsRequest::new(
+  requests? : Array[EmbedContentRequest],
+) -> BatchEmbedContentsRequest {
+  { requests, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend BatchEmbedContentsRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for BatchEmbedContentsRequest with fn to_json(self) {
+  @sdkjson.ObjBuilder::new().opt("requests", self.requests).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend BatchEmbedContentsRequest with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for BatchEmbedContentsRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { requests: @sdkjson.opt_field(obj, "requests", path), }
+}
+
+///|
+///
+/// Response with CachedContents list.
+#derive(Eq, @debug.Debug)
+pub(all) struct ListCachedContentsResponse {
+  next_page_token : String?
+  cached_contents : Array[CachedContent]?
+}
+
+///|
+pub extend ListCachedContentsResponse with Eq::{equal, not_equal}
+
+///|
+pub extend ListCachedContentsResponse with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a ListCachedContentsResponse with omitted optional fields absent.
+pub fn ListCachedContentsResponse::new(
+  next_page_token? : String,
+  cached_contents? : Array[CachedContent],
+) -> ListCachedContentsResponse {
+  { next_page_token, cached_contents, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend ListCachedContentsResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for ListCachedContentsResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("nextPageToken", self.next_page_token)
+  .opt("cachedContents", self.cached_contents)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend ListCachedContentsResponse with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for ListCachedContentsResponse with fn from_json(
   value,
   path,
 ) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    prompt_token_details: @sdkjson.opt_field(obj, "promptTokenDetails", path),
-    prompt_token_count: @sdkjson.opt_field(obj, "promptTokenCount", path),
+    next_page_token: @sdkjson.opt_field(obj, "nextPageToken", path),
+    cached_contents: @sdkjson.opt_field(obj, "cachedContents", path),
   }
 }
 
 ///|
 ///
-/// Response for `CreateFile`.
+/// Response for `ListFiles`.
 #derive(Eq, @debug.Debug)
-pub(all) struct CreateFileResponse {
-  file : File?
+pub(all) struct ListFilesResponse {
+  files : Array[File]?
+  next_page_token : String?
 }
 
 ///|
-pub extend CreateFileResponse with Eq::{equal, not_equal}
+pub extend ListFilesResponse with Eq::{equal, not_equal}
 
 ///|
-pub extend CreateFileResponse with @debug.Debug::{to_repr}
+pub extend ListFilesResponse with @debug.Debug::{to_repr}
 
 ///|
 ///
-/// Creates a CreateFileResponse with omitted optional fields absent.
-pub fn CreateFileResponse::new(file? : File) -> CreateFileResponse {
-  { file, }
+/// Creates a ListFilesResponse with omitted optional fields absent.
+pub fn ListFilesResponse::new(
+  files? : Array[File],
+  next_page_token? : String,
+) -> ListFilesResponse {
+  { files, next_page_token, }
 }
 
 ///|
 ///
 /// Encodes this value as JSON.
-pub extend CreateFileResponse with ToJson::{to_json}
+pub extend ListFilesResponse with ToJson::{to_json}
 
 ///|
-pub impl ToJson for CreateFileResponse with fn to_json(self) {
-  @sdkjson.ObjBuilder::new().opt("file", self.file).build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend CreateFileResponse with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for CreateFileResponse with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  { file: @sdkjson.opt_field(obj, "file", path), }
-}
-
-///|
-///
-/// A list of floats representing an embedding.
-#derive(Eq, @debug.Debug)
-pub(all) struct ContentEmbedding {
-  shape : Array[Int32]?
-  values : Array[Double]?
-}
-
-///|
-pub extend ContentEmbedding with Eq::{equal, not_equal}
-
-///|
-pub extend ContentEmbedding with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ContentEmbedding with omitted optional fields absent.
-pub fn ContentEmbedding::new(
-  shape? : Array[Int32],
-  values? : Array[Double],
-) -> ContentEmbedding {
-  { shape, values, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ContentEmbedding with ToJson::{to_json}
-
-///|
-pub impl ToJson for ContentEmbedding with fn to_json(self) {
+pub impl ToJson for ListFilesResponse with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
-  .opt("shape", self.shape)
-  .opt("values", self.values)
+  .opt("files", self.files)
+  .opt("nextPageToken", self.next_page_token)
   .build()
 }
 
 ///|
 ///
 /// Decodes this value from JSON.
-pub extend ContentEmbedding with @json.FromJson::{from_json}
+pub extend ListFilesResponse with @json.FromJson::{from_json}
 
 ///|
-pub impl @json.FromJson for ContentEmbedding with fn from_json(value, path) {
+pub impl @json.FromJson for ListFilesResponse with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
-    shape: @sdkjson.opt_field(obj, "shape", path),
-    values: @sdkjson.opt_field(obj, "values", path),
-  }
-}
-
-///|
-///
-/// The response to a `BatchEmbedContentsRequest`.
-#derive(Eq, @debug.Debug)
-pub(all) struct BatchEmbedContentsResponse {
-  embeddings : Array[ContentEmbedding]?
-  usage_metadata : EmbeddingUsageMetadata?
-}
-
-///|
-pub extend BatchEmbedContentsResponse with Eq::{equal, not_equal}
-
-///|
-pub extend BatchEmbedContentsResponse with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a BatchEmbedContentsResponse with omitted optional fields absent.
-pub fn BatchEmbedContentsResponse::new(
-  embeddings? : Array[ContentEmbedding],
-  usage_metadata? : EmbeddingUsageMetadata,
-) -> BatchEmbedContentsResponse {
-  { embeddings, usage_metadata, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend BatchEmbedContentsResponse with ToJson::{to_json}
-
-///|
-pub impl ToJson for BatchEmbedContentsResponse with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("embeddings", self.embeddings)
-  .opt("usageMetadata", self.usage_metadata)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend BatchEmbedContentsResponse with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for BatchEmbedContentsResponse with fn from_json(
-  value,
-  path,
-) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    embeddings: @sdkjson.opt_field(obj, "embeddings", path),
-    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
-  }
-}
-
-///|
-///
-/// The response to an `EmbedContentRequest`.
-#derive(Eq, @debug.Debug)
-pub(all) struct EmbedContentResponse {
-  embedding : ContentEmbedding?
-  usage_metadata : EmbeddingUsageMetadata?
-}
-
-///|
-pub extend EmbedContentResponse with Eq::{equal, not_equal}
-
-///|
-pub extend EmbedContentResponse with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a EmbedContentResponse with omitted optional fields absent.
-pub fn EmbedContentResponse::new(
-  embedding? : ContentEmbedding,
-  usage_metadata? : EmbeddingUsageMetadata,
-) -> EmbedContentResponse {
-  { embedding, usage_metadata, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend EmbedContentResponse with ToJson::{to_json}
-
-///|
-pub impl ToJson for EmbedContentResponse with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .opt("embedding", self.embedding)
-  .opt("usageMetadata", self.usage_metadata)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend EmbedContentResponse with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for EmbedContentResponse with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    embedding: @sdkjson.opt_field(obj, "embedding", path),
-    usage_metadata: @sdkjson.opt_field(obj, "usageMetadata", path),
+    files: @sdkjson.opt_field(obj, "files", path),
+    next_page_token: @sdkjson.opt_field(obj, "nextPageToken", path),
   }
 }
 
