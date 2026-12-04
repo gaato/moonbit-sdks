@@ -26543,7 +26543,7 @@ pub impl @json.FromJson for ActionsRuleRestrictActionEvents with fn from_json(
 
 ///|
 ///
-/// > [!NOTE] > `require_lockfile` is in beta and subject to change. Require workflows to use a lockfile.
+/// Require workflows to use a lockfile.
 #derive(Eq, @debug.Debug)
 pub(all) struct ActionsRuleRequireLockfile {
   type_ : String
@@ -52342,7 +52342,7 @@ pub impl @json.FromJson for SecretScanningCustomPatternValidationErrorCode with 
 
 ///|
 ///
-/// A validation error for a custom pattern in a batch operation.
+/// A validation error for a custom pattern in a bulk operation.
 #derive(Eq, @debug.Debug)
 pub(all) struct SecretScanningCustomPatternValidationError {
   code : SecretScanningCustomPatternValidationErrorCode?
