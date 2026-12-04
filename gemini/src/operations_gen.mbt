@@ -14,11 +14,110 @@ pub async fn Gemini::create_file_metadata(
 /// Calls files_list.
 pub async fn Gemini::list_files(
   self : Gemini,
-  page_size? : Int32,
   page_token? : String,
+  page_size? : Int32,
 ) -> Result[@gen.ListFilesResponse, Failure] {
-  let request = @gen.files_list_request(page_size?, page_token?)
+  let request = @gen.files_list_request(page_token?, page_size?)
   self.call(request, @gen.files_list_decode, operation="files_list")
+}
+
+///|
+/// Calls cached_contents_delete.
+pub async fn Gemini::delete_cached_content(
+  self : Gemini,
+  name~ : String,
+) -> Result[Unit, Failure] {
+  let request = @gen.cached_contents_delete_request(name) catch {
+    @gen.ValidationError::ValidationError(parameter~, message~) =>
+      return Result::Err(
+        Failure::Validation(
+          operation="cached_contents_delete",
+          parameter~,
+          message~,
+        ),
+      )
+  }
+  match self.send(request, operation="cached_contents_delete") {
+    Result::Ok(_) => Result::Ok(())
+    Result::Err(error) => Result::Err(error)
+  }
+}
+
+///|
+/// Calls cached_contents_create.
+pub async fn Gemini::create_cached_content(
+  self : Gemini,
+  body : @gen.CachedContent,
+) -> Result[@gen.CachedContent, Failure] {
+  let request = @gen.cached_contents_create_request(body)
+  self.call(
+    request,
+    @gen.cached_contents_create_decode,
+    operation="cached_contents_create",
+  )
+}
+
+///|
+/// Calls cached_contents_list.
+pub async fn Gemini::list_cached_contents(
+  self : Gemini,
+  page_token? : String,
+  page_size? : Int32,
+) -> Result[@gen.ListCachedContentsResponse, Failure] {
+  let request = @gen.cached_contents_list_request(page_token?, page_size?)
+  self.call(
+    request,
+    @gen.cached_contents_list_decode,
+    operation="cached_contents_list",
+  )
+}
+
+///|
+/// Calls cached_contents_get.
+pub async fn Gemini::get_cached_content(
+  self : Gemini,
+  name~ : String,
+) -> Result[@gen.CachedContent, Failure] {
+  let request = @gen.cached_contents_get_request(name) catch {
+    @gen.ValidationError::ValidationError(parameter~, message~) =>
+      return Result::Err(
+        Failure::Validation(
+          operation="cached_contents_get",
+          parameter~,
+          message~,
+        ),
+      )
+  }
+  self.call(
+    request,
+    @gen.cached_contents_get_decode,
+    operation="cached_contents_get",
+  )
+}
+
+///|
+/// Calls cached_contents_patch.
+pub async fn Gemini::update_cached_content(
+  self : Gemini,
+  name~ : String,
+  body : @gen.CachedContent,
+  update_mask? : String,
+) -> Result[@gen.CachedContent, Failure] {
+  let request = @gen.cached_contents_patch_request(name, body, update_mask?) catch {
+    @gen.ValidationError::ValidationError(parameter~, message~) =>
+      return Result::Err(
+        Failure::Validation(
+          operation="cached_contents_patch",
+          parameter~,
+          message~,
+        ),
+      )
+  }
+  self.call(
+    request,
+    @gen.cached_contents_patch_decode,
+    operation="cached_contents_patch",
+  )
 }
 
 ///|
@@ -55,31 +154,6 @@ pub async fn Gemini::get_file(
 }
 
 ///|
-/// Calls cached_contents_patch.
-pub async fn Gemini::update_cached_content(
-  self : Gemini,
-  name~ : String,
-  body : @gen.CachedContent,
-  update_mask? : String,
-) -> Result[@gen.CachedContent, Failure] {
-  let request = @gen.cached_contents_patch_request(name, body, update_mask?) catch {
-    @gen.ValidationError::ValidationError(parameter~, message~) =>
-      return Result::Err(
-        Failure::Validation(
-          operation="cached_contents_patch",
-          parameter~,
-          message~,
-        ),
-      )
-  }
-  self.call(
-    request,
-    @gen.cached_contents_patch_decode,
-    operation="cached_contents_patch",
-  )
-}
-
-///|
 /// Calls models_embed_content.
 pub async fn Gemini::embed_content(
   self : Gemini,
@@ -104,42 +178,14 @@ pub async fn Gemini::embed_content(
 }
 
 ///|
-/// Calls models_get.
-pub async fn Gemini::get_model(
+/// Calls models_list.
+pub async fn Gemini::list_models(
   self : Gemini,
-  name~ : String,
-) -> Result[@gen.Model, Failure] {
-  let request = @gen.models_get_request(name) catch {
-    @gen.ValidationError::ValidationError(parameter~, message~) =>
-      return Result::Err(
-        Failure::Validation(operation="models_get", parameter~, message~),
-      )
-  }
-  self.call(request, @gen.models_get_decode, operation="models_get")
-}
-
-///|
-/// Calls models_count_tokens.
-pub async fn Gemini::count_tokens(
-  self : Gemini,
-  model~ : String,
-  body : @gen.CountTokensRequest,
-) -> Result[@gen.CountTokensResponse, Failure] {
-  let request = @gen.models_count_tokens_request(model, body) catch {
-    @gen.ValidationError::ValidationError(parameter~, message~) =>
-      return Result::Err(
-        Failure::Validation(
-          operation="models_count_tokens",
-          parameter~,
-          message~,
-        ),
-      )
-  }
-  self.call(
-    request,
-    @gen.models_count_tokens_decode,
-    operation="models_count_tokens",
-  )
+  page_token? : String,
+  page_size? : Int32,
+) -> Result[@gen.ListModelsResponse, Failure] {
+  let request = @gen.models_list_request(page_token?, page_size?)
+  self.call(request, @gen.models_list_decode, operation="models_list")
 }
 
 ///|
@@ -203,14 +249,42 @@ pub async fn Gemini::stream_generate_content(
 }
 
 ///|
-/// Calls models_list.
-pub async fn Gemini::list_models(
+/// Calls models_count_tokens.
+pub async fn Gemini::count_tokens(
   self : Gemini,
-  page_size? : Int32,
-  page_token? : String,
-) -> Result[@gen.ListModelsResponse, Failure] {
-  let request = @gen.models_list_request(page_size?, page_token?)
-  self.call(request, @gen.models_list_decode, operation="models_list")
+  model~ : String,
+  body : @gen.CountTokensRequest,
+) -> Result[@gen.CountTokensResponse, Failure] {
+  let request = @gen.models_count_tokens_request(model, body) catch {
+    @gen.ValidationError::ValidationError(parameter~, message~) =>
+      return Result::Err(
+        Failure::Validation(
+          operation="models_count_tokens",
+          parameter~,
+          message~,
+        ),
+      )
+  }
+  self.call(
+    request,
+    @gen.models_count_tokens_decode,
+    operation="models_count_tokens",
+  )
+}
+
+///|
+/// Calls models_get.
+pub async fn Gemini::get_model(
+  self : Gemini,
+  name~ : String,
+) -> Result[@gen.Model, Failure] {
+  let request = @gen.models_get_request(name) catch {
+    @gen.ValidationError::ValidationError(parameter~, message~) =>
+      return Result::Err(
+        Failure::Validation(operation="models_get", parameter~, message~),
+      )
+  }
+  self.call(request, @gen.models_get_decode, operation="models_get")
 }
 
 ///|
@@ -258,79 +332,5 @@ pub async fn Gemini::batch_embed_contents(
     request,
     @gen.models_batch_embed_contents_decode,
     operation="models_batch_embed_contents",
-  )
-}
-
-///|
-/// Calls cached_contents_create.
-pub async fn Gemini::create_cached_content(
-  self : Gemini,
-  body : @gen.CachedContent,
-) -> Result[@gen.CachedContent, Failure] {
-  let request = @gen.cached_contents_create_request(body)
-  self.call(
-    request,
-    @gen.cached_contents_create_decode,
-    operation="cached_contents_create",
-  )
-}
-
-///|
-/// Calls cached_contents_list.
-pub async fn Gemini::list_cached_contents(
-  self : Gemini,
-  page_size? : Int32,
-  page_token? : String,
-) -> Result[@gen.ListCachedContentsResponse, Failure] {
-  let request = @gen.cached_contents_list_request(page_size?, page_token?)
-  self.call(
-    request,
-    @gen.cached_contents_list_decode,
-    operation="cached_contents_list",
-  )
-}
-
-///|
-/// Calls cached_contents_delete.
-pub async fn Gemini::delete_cached_content(
-  self : Gemini,
-  name~ : String,
-) -> Result[Unit, Failure] {
-  let request = @gen.cached_contents_delete_request(name) catch {
-    @gen.ValidationError::ValidationError(parameter~, message~) =>
-      return Result::Err(
-        Failure::Validation(
-          operation="cached_contents_delete",
-          parameter~,
-          message~,
-        ),
-      )
-  }
-  match self.send(request, operation="cached_contents_delete") {
-    Result::Ok(_) => Result::Ok(())
-    Result::Err(error) => Result::Err(error)
-  }
-}
-
-///|
-/// Calls cached_contents_get.
-pub async fn Gemini::get_cached_content(
-  self : Gemini,
-  name~ : String,
-) -> Result[@gen.CachedContent, Failure] {
-  let request = @gen.cached_contents_get_request(name) catch {
-    @gen.ValidationError::ValidationError(parameter~, message~) =>
-      return Result::Err(
-        Failure::Validation(
-          operation="cached_contents_get",
-          parameter~,
-          message~,
-        ),
-      )
-  }
-  self.call(
-    request,
-    @gen.cached_contents_get_decode,
-    operation="cached_contents_get",
   )
 }
