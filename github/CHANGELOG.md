@@ -19,6 +19,7 @@ are optional unless the field is required, and keep a wildcard arm.
 - **Regenerated from the upstream spec fetched 2026-12-01** (sha256 `e174a359805d`). Changes are batched for the next weekly release; see the generated interface diff.
 - **Regenerated from the upstream spec fetched 2026-12-03** (sha256 `5d55104090e2`). Changes are batched for the next weekly release; see the generated interface diff.
 - **Regenerated from the upstream spec fetched 2026-12-04** (sha256 `e192d4bf3bb0`). Changes are batched for the next weekly release; see the generated interface diff.
+- **Regenerated from the upstream spec fetched 2026-12-05** (sha256 `4e5591df197f`). Changes are batched for the next weekly release; see the generated interface diff.
 
 ## [0.27.0] - 2026-11-30
 
