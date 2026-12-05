@@ -82383,6 +82383,7 @@ pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 
@@ -82413,6 +82414,8 @@ pub impl ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemKind wit
     PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::MCP => "MCP"
     PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS =>
       "CUSTOM_INSTRUCTIONS"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT =>
+      "CUSTOM_AGENT"
     PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw) =>
       raw
   }
@@ -82448,11 +82451,107 @@ pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItem
           Option::Some(
             PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS,
           )
+        "CUSTOM_AGENT" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT,
+          )
         _ => Option::None
       }
     },
     raw => {
       PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw)
+    },
+  )
+}
+
+///|
+///
+/// Where the custom agent comes from, if known.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+
+///|
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with fn to_json(
+  self,
+) {
+  let raw = match self {
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY =>
+      "REPOSITORY"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION =>
+      "ORGANIZATION"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE =>
+      "ENTERPRISE"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN =>
+      "PLUGIN"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw) =>
+      raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "REPOSITORY" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY,
+          )
+        "ORGANIZATION" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION,
+          )
+        "ENTERPRISE" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE,
+          )
+        "PLUGIN" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN,
+          )
+        _ => Option::None
+      }
+    },
+    raw => {
+      PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw)
     },
   )
 }
@@ -82465,6 +82564,9 @@ pub(all) struct PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   kind : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 
 ///|
@@ -82485,8 +82587,11 @@ pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::new(
   kind~ : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind,
   name~ : String,
   path? : String,
+  contributor_id? : String,
+  scope? : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope,
+  plugin_name? : String,
 ) -> PullRequestReviewCommentCopilotCodeReviewSourcesItem {
-  { kind, name, path, }
+  { kind, name, path, contributor_id, scope, plugin_name, }
 }
 
 ///|
@@ -82504,6 +82609,9 @@ pub impl ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItem with fn
   .field("kind", self.kind)
   .field("name", self.name)
   .opt("path", self.path)
+  .opt("contributor_id", self.contributor_id)
+  .opt("scope", self.scope)
+  .opt("plugin_name", self.plugin_name)
   .build()
 }
 
@@ -82524,6 +82632,9 @@ pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItem
     kind: required_field(obj, "kind", path),
     name: required_field(obj, "name", path),
     path: @sdkjson.opt_field(obj, "path", path),
+    contributor_id: @sdkjson.opt_field(obj, "contributor_id", path),
+    scope: @sdkjson.opt_field(obj, "scope", path),
+    plugin_name: @sdkjson.opt_field(obj, "plugin_name", path),
   }
 }
 
@@ -86608,6 +86719,7 @@ pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 
@@ -86636,6 +86748,7 @@ pub impl ToJson for ReviewCommentCopilotCodeReviewSourcesItemKind with fn to_jso
     ReviewCommentCopilotCodeReviewSourcesItemKind::MCP => "MCP"
     ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS =>
       "CUSTOM_INSTRUCTIONS"
+    ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT => "CUSTOM_AGENT"
     ReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
@@ -86666,10 +86779,96 @@ pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemKind with f
           Option::Some(
             ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS,
           )
+        "CUSTOM_AGENT" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT,
+          )
         _ => Option::None
       }
     },
     raw => ReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw),
+  )
+}
+
+///|
+///
+/// Where the custom agent comes from, if known.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+
+///|
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with ToJson::{to_json}
+
+///|
+pub impl ToJson for ReviewCommentCopilotCodeReviewSourcesItemScope with fn to_json(
+  self,
+) {
+  let raw = match self {
+    ReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY => "REPOSITORY"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION =>
+      "ORGANIZATION"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE => "ENTERPRISE"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN => "PLUGIN"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemScope with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "REPOSITORY" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY,
+          )
+        "ORGANIZATION" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION,
+          )
+        "ENTERPRISE" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE,
+          )
+        "PLUGIN" =>
+          Option::Some(ReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN)
+        _ => Option::None
+      }
+    },
+    raw => ReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw),
   )
 }
 
@@ -86681,6 +86880,9 @@ pub(all) struct ReviewCommentCopilotCodeReviewSourcesItem {
   kind : ReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : ReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 
 ///|
@@ -86698,8 +86900,11 @@ pub fn ReviewCommentCopilotCodeReviewSourcesItem::new(
   kind~ : ReviewCommentCopilotCodeReviewSourcesItemKind,
   name~ : String,
   path? : String,
+  contributor_id? : String,
+  scope? : ReviewCommentCopilotCodeReviewSourcesItemScope,
+  plugin_name? : String,
 ) -> ReviewCommentCopilotCodeReviewSourcesItem {
-  { kind, name, path, }
+  { kind, name, path, contributor_id, scope, plugin_name, }
 }
 
 ///|
@@ -86715,6 +86920,9 @@ pub impl ToJson for ReviewCommentCopilotCodeReviewSourcesItem with fn to_json(
   .field("kind", self.kind)
   .field("name", self.name)
   .opt("path", self.path)
+  .opt("contributor_id", self.contributor_id)
+  .opt("scope", self.scope)
+  .opt("plugin_name", self.plugin_name)
   .build()
 }
 
@@ -86735,6 +86943,9 @@ pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItem with fn fr
     kind: required_field(obj, "kind", path),
     name: required_field(obj, "name", path),
     path: @sdkjson.opt_field(obj, "path", path),
+    contributor_id: @sdkjson.opt_field(obj, "contributor_id", path),
+    scope: @sdkjson.opt_field(obj, "scope", path),
+    plugin_name: @sdkjson.opt_field(obj, "plugin_name", path),
   }
 }
 

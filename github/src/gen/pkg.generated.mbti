@@ -47409,10 +47409,13 @@ pub(all) struct PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   kind : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::equal(Self, Self) -> Bool
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String) -> Self
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String, contributor_id? : String, scope? : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope, plugin_name? : String) -> Self
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::not_equal(Self, Self) -> Bool
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::to_json(Self) -> @json.Json
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::to_repr(Self) -> @debug.Repr
@@ -47425,6 +47428,7 @@ pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::equal(Self, Self) -> Bool
@@ -47434,6 +47438,23 @@ pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::to_json(Self) -
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
 pub impl @json.ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::equal(Self, Self) -> Bool
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::not_equal(Self, Self) -> Bool
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::to_json(Self) -> @json.Json
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope
+pub impl @json.ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope
 
 #derive(Eq, @debug.Debug)
 pub(all) struct PullRequestReviewCommentLinks {
@@ -55448,10 +55469,13 @@ pub(all) struct ReviewCommentCopilotCodeReviewSourcesItem {
   kind : ReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : ReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::equal(Self, Self) -> Bool
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : ReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String) -> Self
+pub fn ReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : ReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String, contributor_id? : String, scope? : ReviewCommentCopilotCodeReviewSourcesItemScope, plugin_name? : String) -> Self
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::not_equal(Self, Self) -> Bool
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::to_json(Self) -> @json.Json
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::to_repr(Self) -> @debug.Repr
@@ -55464,6 +55488,7 @@ pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 pub fn ReviewCommentCopilotCodeReviewSourcesItemKind::equal(Self, Self) -> Bool
@@ -55473,6 +55498,23 @@ pub fn ReviewCommentCopilotCodeReviewSourcesItemKind::to_json(Self) -> @json.Jso
 pub fn ReviewCommentCopilotCodeReviewSourcesItemKind::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemKind
 pub impl @json.ToJson for ReviewCommentCopilotCodeReviewSourcesItemKind
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::equal(Self, Self) -> Bool
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::not_equal(Self, Self) -> Bool
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::to_json(Self) -> @json.Json
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemScope
+pub impl @json.ToJson for ReviewCommentCopilotCodeReviewSourcesItemScope
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ReviewCommentLinks {
