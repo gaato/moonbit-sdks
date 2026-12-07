@@ -1,10 +1,10 @@
 {
   "api": {
-    "src/gen/pkg.generated.mbti": "5e22cca854d63e6c96040eb95da193ca3ad001bea65cfb1049488b88cd8230ac",
-    "src/pkg.generated.mbti": "0949e8c7c3732933e90472d033cf632dca79affc2d03fc730093b2aaebb60e52"
+    "src/gen/pkg.generated.mbti": "c134233391c3a10e359130bab631eabb67d0b8ca349a8a48d7db2dc8b7f41854",
+    "src/pkg.generated.mbti": "2862999f240e370ec581e2179a5b37e290e546809d1b8de2a23bce1256f38719"
   },
-  "artifact_checksum": "b93f3d3a3d7e0169d1969bfd175018805eabef836975aa0dde97cdba28c0ded8",
+  "artifact_checksum": "c7b245f8cf9e5b962763a326307d7cc0be9c8884c374dbe66f517366129ffc18",
   "module": "gaato/gemini",
-  "published_at": "2026-11-30T00:51:23.782752+00:00",
-  "version": "0.3.0"
+  "published_at": "2026-12-07T00:48:44.926559+00:00",
+  "version": "0.4.0"
 }

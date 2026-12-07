@@ -1,10 +1,10 @@
 {
   "api": {
-    "src/gen/pkg.generated.mbti": "f1cd69e28ca9c06035d0140a0a30f2be78b927bbdf4ed9ecf0131fc6aa8405e0",
+    "src/gen/pkg.generated.mbti": "0bda110d93edf2bee4e1e0ba020203ac5f60598136cec7c09c5c3065aec8d2bb",
     "src/pkg.generated.mbti": "cb6edff05dd6904be2d1ef28d299c9b4658bb4f9afe021feeeee20280f923d75"
   },
-  "artifact_checksum": "cb4de84118aa8024f82611ca82f03d02abb4b43b5aeba07556eec17dfc0a3796",
+  "artifact_checksum": "730d08cce29f51853372e57953dc3b0e7fd1f246c9a61dcd9a42edca72775f95",
   "module": "gaato/anthropic",
-  "published_at": "2026-11-23T00:51:10.714689+00:00",
-  "version": "0.18.0"
+  "published_at": "2026-12-07T00:48:36.024054+00:00",
+  "version": "0.19.0"
 }
