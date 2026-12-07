@@ -1,8 +1,8 @@
 # Cloudflare v4 OpenAPI
 
 - Source: https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json
-- Fetched: 2026-11-16
-- sha256: fa1d388da9216aa55a3b8512c0e1896cf7e1d0615b21cf41ea11d0567141c01c
+- Fetched: 2026-12-07
+- sha256: 2c49be972ecb36cb1c1972eb5dd3a55f511796c8b3de1de7e85fcaf15ed8b024
 
 The initial snapshot matches [api-schemas commit 3680a9d2d4f0](https://github.com/cloudflare/api-schemas/blob/3680a9d2d4f075407dbcd5723d00325930c3eedd/openapi.json).
 The shared source is stored as the original JSON so Git can compress and delta
