@@ -3,7 +3,7 @@
 
 name = "gaato/anthropic"
 
-version = "0.18.0"
+version = "0.19.0"
 
 license = "Apache-2.0"
 
