@@ -151,6 +151,13 @@ jobs:
           fi
           url="$(gh pr create --base main --head "$branch" --title "Update shared $PROVIDER spec" --body-file "$RUNNER_TEMP/consumers/body.md")"
           echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+          # The new PR carries the whole newer spec, so an older one for this
+          # provider can only be merged by mistake. Close it with its branch.
+          gh pr list --state open --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"spec-watch/$PROVIDER/\")) | select(.headRefName != \"$branch\") | .number" |
+            while read -r old; do
+              gh pr close "$old" --delete-branch --comment "Superseded by #${url##*/}, which carries a newer $PROVIDER spec."
+            done
       - name: Merge only after all consumers and exact-head CI pass
         if: steps.pr.outputs.number != '' && steps.pr.outputs.reused != 'true' && steps.consumers.outputs.status == '0'
         env:
