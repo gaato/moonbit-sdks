@@ -131,10 +131,10 @@ pub fn[T : @json.FromJson] Gemini::paginate(
 /// Pages files_list, building the first request from the operation parameters.
 pub fn Gemini::list_files_pages(
   self : Gemini,
-  page_token? : String,
   page_size? : Int32,
+  page_token? : String,
 ) -> @client.Paginator[@gen.File, Failure] {
-  let first = @gen.files_list_request(page_token?, page_size?)
+  let first = @gen.files_list_request(page_size?, page_token?)
   self.paginate(
     first,
     kind=PageKind::Cursor("pageToken"),
@@ -148,10 +148,10 @@ pub fn Gemini::list_files_pages(
 /// Pages cached_contents_list, building the first request from the operation parameters.
 pub fn Gemini::list_cached_contents_pages(
   self : Gemini,
-  page_token? : String,
   page_size? : Int32,
+  page_token? : String,
 ) -> @client.Paginator[@gen.CachedContent, Failure] {
-  let first = @gen.cached_contents_list_request(page_token?, page_size?)
+  let first = @gen.cached_contents_list_request(page_size?, page_token?)
   self.paginate(
     first,
     kind=PageKind::Cursor("pageToken"),
@@ -165,10 +165,10 @@ pub fn Gemini::list_cached_contents_pages(
 /// Pages models_list, building the first request from the operation parameters.
 pub fn Gemini::list_models_pages(
   self : Gemini,
-  page_token? : String,
   page_size? : Int32,
+  page_token? : String,
 ) -> @client.Paginator[@gen.Model, Failure] {
-  let first = @gen.models_list_request(page_token?, page_size?)
+  let first = @gen.models_list_request(page_size?, page_token?)
   self.paginate(
     first,
     kind=PageKind::Cursor("pageToken"),
