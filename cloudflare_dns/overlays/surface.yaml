@@ -108,3 +108,45 @@ actions:
   - target: "$.paths['/zones/{zone_id}/dns_records/import'].post.requestBody.content['multipart/form-data'].schema.properties.file"
     description: Expose the BIND zone file label while retaining the multipart wire part name file.
     update: {x-moonbit-parameter-name: zone_file}
+  - target: "$.paths"
+    description: >-
+      Pin every published method name. They came from the feed's x-fern-sdk-method-name, which
+      Cloudflare renames or drops between feeds (batch became bulk-apply and the zone DNS settings lost
+      theirs in December 2026), and a feed update must not rename the public API. The activation-check
+      trigger has no fern name and is named after the intent of the documented call.
+    update:
+      '/zones':
+        get: {x-moonbit-name: list_zones}
+        post: {x-moonbit-name: create_zone}
+      '/zones/{zone_id}':
+        delete: {x-moonbit-name: delete_zone}
+        get: {x-moonbit-name: get_zone}
+        patch: {x-moonbit-name: edit_zone}
+      '/zones/{zone_id}/activation_check':
+        put: {x-moonbit-name: trigger_zone_activation_check}
+      '/zones/{zone_id}/dns_records':
+        get: {x-moonbit-name: list_dns_records}
+        post: {x-moonbit-name: create_dns_record}
+      '/zones/{zone_id}/dns_records/batch':
+        post: {x-moonbit-name: batch_dns_records}
+      '/zones/{zone_id}/dns_records/export':
+        get: {x-moonbit-name: export_dns_records}
+      '/zones/{zone_id}/dns_records/import':
+        post: {x-moonbit-name: import_dns_records}
+      '/zones/{zone_id}/dns_records/scan/review':
+        get: {x-moonbit-name: list_dns_record_scan}
+        post: {x-moonbit-name: review_dns_record_scan}
+      '/zones/{zone_id}/dns_records/scan/trigger':
+        post: {x-moonbit-name: trigger_dns_record_scan}
+      '/zones/{zone_id}/dns_records/{dns_record_id}':
+        delete: {x-moonbit-name: delete_dns_record}
+        get: {x-moonbit-name: get_dns_record}
+        patch: {x-moonbit-name: edit_dns_record}
+        put: {x-moonbit-name: update_dns_record}
+      '/zones/{zone_id}/dns_settings':
+        get: {x-moonbit-name: get_dns_settings}
+        patch: {x-moonbit-name: edit_dns_settings}
+      '/zones/{zone_id}/dnssec':
+        delete: {x-moonbit-name: delete_dnssec}
+        get: {x-moonbit-name: get_dnssec}
+        patch: {x-moonbit-name: edit_dnssec}

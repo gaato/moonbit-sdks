@@ -34,10 +34,6 @@ actions:
     description: The two collections use page and per_page with result_info.total_pages when returned.
     update:
       x-moonbit-paginate: {kind: page, param: page, items: result, next: result_info.total_pages}
-  - target: "$.paths['/zones/{zone_id}/activation_check'].put"
-    description: Use the intent of the documented activation-check trigger.
-    update:
-      x-moonbit-name: trigger_zone_activation_check
   - target: "$.paths['/zones/{zone_id}/dns_records/import'].post.requestBody.content['multipart/form-data'].schema.properties.proxied"
     description: The multipart wire values true and false represent one boolean.
     update:
