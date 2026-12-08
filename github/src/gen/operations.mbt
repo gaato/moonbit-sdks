@@ -16432,6 +16432,7 @@ pub fn secret_scanning_list_org_custom_patterns_request(
   org : String,
   state? : SecretScanningListOrgCustomPatternsState,
   push_protection? : SecretScanningListOrgCustomPatternsPushProtection,
+  dry_run_status? : SecretScanningListOrgCustomPatternsDryRunStatus,
   sort? : SecretScanningListOrgCustomPatternsSort,
   direction? : SecretScanningListOrgCustomPatternsDirection,
   before? : String,
@@ -16448,6 +16449,11 @@ pub fn secret_scanning_list_org_custom_patterns_request(
   match push_protection {
     Option::Some(value) =>
       url = @http.append_query(url, "push_protection", parameter_value(value))
+    Option::None => ()
+  }
+  match dry_run_status {
+    Option::Some(value) =>
+      url = @http.append_query(url, "dry_run_status", parameter_value(value))
     Option::None => ()
   }
   match sort {
@@ -16543,6 +16549,116 @@ pub fn secret_scanning_bulk_delete_org_custom_patterns_request(
     @http.percent_encode(parameter_value(org)) +
     "/secret-scanning/custom-patterns",
   ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Bulk dry run organization custom patterns
+pub fn secret_scanning_bulk_dry_run_org_custom_patterns_request(
+  org : String,
+  body : SecretScanningBulkDryRunOrgCustomPatternsRequest,
+) -> @http.Request {
+  @http.Request::post(
+    "/orgs/" +
+    @http.percent_encode(parameter_value(org)) +
+    "/secret-scanning/custom-patterns/dry-runs",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful secret-scanning/bulk-dry-run-org-custom-patterns response.
+pub fn secret_scanning_bulk_dry_run_org_custom_patterns_decode_json(
+  value : Json,
+) -> SecretScanningBulkDryRunOrgCustomPatternsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful secret-scanning/bulk-dry-run-org-custom-patterns response.
+pub fn secret_scanning_bulk_dry_run_org_custom_patterns_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  SecretScanningBulkDryRunOrgCustomPatternsResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Get bulk dry run status for organization custom patterns
+pub fn secret_scanning_get_bulk_dry_run_org_custom_patterns_request(
+  org : String,
+  dry_run_id : Int32,
+) -> @http.Request {
+  @http.Request::get(
+    "/orgs/" +
+    @http.percent_encode(parameter_value(org)) +
+    "/secret-scanning/custom-patterns/dry-runs/" +
+    @http.percent_encode(parameter_value(dry_run_id)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful secret-scanning/get-bulk-dry-run-org-custom-patterns response.
+pub fn secret_scanning_get_bulk_dry_run_org_custom_patterns_decode_json(
+  value : Json,
+) -> SecretScanningCustomPatternBulkDryRunStatus raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful secret-scanning/get-bulk-dry-run-org-custom-patterns response.
+pub fn secret_scanning_get_bulk_dry_run_org_custom_patterns_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  SecretScanningCustomPatternBulkDryRunStatus,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Cancel bulk dry run for organization custom patterns
+pub fn secret_scanning_cancel_bulk_dry_run_org_custom_patterns_request(
+  org : String,
+  dry_run_id : Int32,
+) -> @http.Request {
+  @http.Request::delete(
+    "/orgs/" +
+    @http.percent_encode(parameter_value(org)) +
+    "/secret-scanning/custom-patterns/dry-runs/" +
+    @http.percent_encode(parameter_value(dry_run_id)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful secret-scanning/cancel-bulk-dry-run-org-custom-patterns response.
+pub fn secret_scanning_cancel_bulk_dry_run_org_custom_patterns_decode_json(
+  value : Json,
+) -> SecretScanningCancelBulkDryRunOrgCustomPatternsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful secret-scanning/cancel-bulk-dry-run-org-custom-patterns response.
+pub fn secret_scanning_cancel_bulk_dry_run_org_custom_patterns_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  SecretScanningCancelBulkDryRunOrgCustomPatternsResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
 }
 
 ///|
@@ -36654,6 +36770,7 @@ pub fn secret_scanning_list_repo_custom_patterns_request(
   repo : String,
   state? : SecretScanningListRepoCustomPatternsState,
   push_protection? : SecretScanningListRepoCustomPatternsPushProtection,
+  dry_run_status? : SecretScanningListRepoCustomPatternsDryRunStatus,
   sort? : SecretScanningListRepoCustomPatternsSort,
   direction? : SecretScanningListRepoCustomPatternsDirection,
   before? : String,
@@ -36672,6 +36789,11 @@ pub fn secret_scanning_list_repo_custom_patterns_request(
   match push_protection {
     Option::Some(value) =>
       url = @http.append_query(url, "push_protection", parameter_value(value))
+    Option::None => ()
+  }
+  match dry_run_status {
+    Option::Some(value) =>
+      url = @http.append_query(url, "dry_run_status", parameter_value(value))
     Option::None => ()
   }
   match sort {
@@ -36773,6 +36895,125 @@ pub fn secret_scanning_bulk_delete_repo_custom_patterns_request(
     @http.percent_encode(parameter_value(repo)) +
     "/secret-scanning/custom-patterns",
   ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Bulk dry run repository custom patterns
+pub fn secret_scanning_bulk_dry_run_repo_custom_patterns_request(
+  owner : String,
+  repo : String,
+  body : SecretScanningBulkDryRunRepoCustomPatternsRequest,
+) -> @http.Request {
+  @http.Request::post(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/secret-scanning/custom-patterns/dry-runs",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful secret-scanning/bulk-dry-run-repo-custom-patterns response.
+pub fn secret_scanning_bulk_dry_run_repo_custom_patterns_decode_json(
+  value : Json,
+) -> SecretScanningBulkDryRunRepoCustomPatternsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful secret-scanning/bulk-dry-run-repo-custom-patterns response.
+pub fn secret_scanning_bulk_dry_run_repo_custom_patterns_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  SecretScanningBulkDryRunRepoCustomPatternsResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Get bulk dry run status for repository custom patterns
+pub fn secret_scanning_get_bulk_dry_run_repo_custom_patterns_request(
+  owner : String,
+  repo : String,
+  dry_run_id : Int32,
+) -> @http.Request {
+  @http.Request::get(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/secret-scanning/custom-patterns/dry-runs/" +
+    @http.percent_encode(parameter_value(dry_run_id)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful secret-scanning/get-bulk-dry-run-repo-custom-patterns response.
+pub fn secret_scanning_get_bulk_dry_run_repo_custom_patterns_decode_json(
+  value : Json,
+) -> SecretScanningCustomPatternBulkDryRunStatus raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful secret-scanning/get-bulk-dry-run-repo-custom-patterns response.
+pub fn secret_scanning_get_bulk_dry_run_repo_custom_patterns_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  SecretScanningCustomPatternBulkDryRunStatus,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Cancel bulk dry run for repository custom patterns
+pub fn secret_scanning_cancel_bulk_dry_run_repo_custom_patterns_request(
+  owner : String,
+  repo : String,
+  dry_run_id : Int32,
+) -> @http.Request {
+  @http.Request::delete(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/secret-scanning/custom-patterns/dry-runs/" +
+    @http.percent_encode(parameter_value(dry_run_id)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful secret-scanning/cancel-bulk-dry-run-repo-custom-patterns response.
+pub fn secret_scanning_cancel_bulk_dry_run_repo_custom_patterns_decode_json(
+  value : Json,
+) -> SecretScanningCancelBulkDryRunRepoCustomPatternsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful secret-scanning/cancel-bulk-dry-run-repo-custom-patterns response.
+pub fn secret_scanning_cancel_bulk_dry_run_repo_custom_patterns_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  SecretScanningCancelBulkDryRunRepoCustomPatternsResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
 }
 
 ///|

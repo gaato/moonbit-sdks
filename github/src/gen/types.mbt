@@ -51852,6 +51852,183 @@ pub impl @json.FromJson for SecretScanningCustomPatternWithDryRunState with fn f
 
 ///|
 ///
+/// The status of the dry run.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SecretScanningCustomPatternWithDryRunDryRunStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Unknown(String)
+}
+
+///|
+pub extend SecretScanningCustomPatternWithDryRunDryRunStatus with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCustomPatternWithDryRunDryRunStatus with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SecretScanningCustomPatternWithDryRunDryRunStatus with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternWithDryRunDryRunStatus with fn to_json(
+  self,
+) {
+  let raw = match self {
+    SecretScanningCustomPatternWithDryRunDryRunStatus::Pending => "pending"
+    SecretScanningCustomPatternWithDryRunDryRunStatus::InProgress =>
+      "in_progress"
+    SecretScanningCustomPatternWithDryRunDryRunStatus::Completed => "completed"
+    SecretScanningCustomPatternWithDryRunDryRunStatus::Failed => "failed"
+    SecretScanningCustomPatternWithDryRunDryRunStatus::Cancelled => "cancelled"
+    SecretScanningCustomPatternWithDryRunDryRunStatus::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SecretScanningCustomPatternWithDryRunDryRunStatus with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternWithDryRunDryRunStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "pending" =>
+          Option::Some(
+            SecretScanningCustomPatternWithDryRunDryRunStatus::Pending,
+          )
+        "in_progress" =>
+          Option::Some(
+            SecretScanningCustomPatternWithDryRunDryRunStatus::InProgress,
+          )
+        "completed" =>
+          Option::Some(
+            SecretScanningCustomPatternWithDryRunDryRunStatus::Completed,
+          )
+        "failed" =>
+          Option::Some(
+            SecretScanningCustomPatternWithDryRunDryRunStatus::Failed,
+          )
+        "cancelled" =>
+          Option::Some(
+            SecretScanningCustomPatternWithDryRunDryRunStatus::Cancelled,
+          )
+        _ => Option::None
+      }
+    },
+    raw => SecretScanningCustomPatternWithDryRunDryRunStatus::Unknown(raw),
+  )
+}
+
+///|
+///
+/// The most recent dry run of the custom pattern. `null` if the custom pattern has no dry run.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternWithDryRunDryRun {
+  dry_run_id : Int32?
+  status : SecretScanningCustomPatternWithDryRunDryRunStatus
+  match_count : Int32
+  started_at : String?
+  finished_at : String?
+}
+
+///|
+pub extend SecretScanningCustomPatternWithDryRunDryRun with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCustomPatternWithDryRunDryRun with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningCustomPatternWithDryRunDryRun with omitted optional fields absent.
+pub fn SecretScanningCustomPatternWithDryRunDryRun::new(
+  status~ : SecretScanningCustomPatternWithDryRunDryRunStatus,
+  match_count~ : Int32,
+  dry_run_id? : Int32,
+  started_at? : String,
+  finished_at? : String,
+) -> SecretScanningCustomPatternWithDryRunDryRun {
+  { dry_run_id, status, match_count, started_at, finished_at, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningCustomPatternWithDryRunDryRun with ToJson::{to_json}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternWithDryRunDryRun with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .presence(
+    "dry_run_id",
+    nullable_presence(self.dry_run_id.map(value => value)),
+  )
+  .field("status", self.status)
+  .field("match_count", self.match_count)
+  .presence(
+    "started_at",
+    nullable_presence(self.started_at.map(value => value)),
+  )
+  .presence(
+    "finished_at",
+    nullable_presence(self.finished_at.map(value => value)),
+  )
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningCustomPatternWithDryRunDryRun with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternWithDryRunDryRun with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    dry_run_id: decode_nullable_field(obj, "dry_run_id", path),
+    status: required_field(obj, "status", path),
+    match_count: required_field(obj, "match_count", path),
+    started_at: decode_nullable_field(obj, "started_at", path),
+    finished_at: decode_nullable_field(obj, "finished_at", path),
+  }
+}
+
+///|
+///
 /// A custom pattern for secret scanning.
 #derive(Eq, @debug.Debug)
 pub(all) struct SecretScanningCustomPatternWithDryRun {
@@ -51868,6 +52045,7 @@ pub(all) struct SecretScanningCustomPatternWithDryRun {
   custom_pattern_version : @sdkjson.Presence[String]
   created_at : String?
   updated_at : String?
+  dry_run : @sdkjson.Presence[SecretScanningCustomPatternWithDryRunDryRun]
 }
 
 ///|
@@ -51893,6 +52071,7 @@ pub fn SecretScanningCustomPatternWithDryRun::new(
   custom_pattern_version? : String,
   created_at? : String,
   updated_at? : String,
+  dry_run? : SecretScanningCustomPatternWithDryRunDryRun,
 ) -> SecretScanningCustomPatternWithDryRun {
   {
     id,
@@ -51910,6 +52089,7 @@ pub fn SecretScanningCustomPatternWithDryRun::new(
     ),
     created_at,
     updated_at,
+    dry_run: @sdkjson.Presence::from_option(dry_run),
   }
 }
 
@@ -51934,6 +52114,7 @@ pub impl ToJson for SecretScanningCustomPatternWithDryRun with fn to_json(self) 
   .presence("custom_pattern_version", self.custom_pattern_version)
   .opt("created_at", self.created_at)
   .opt("updated_at", self.updated_at)
+  .presence("dry_run", self.dry_run)
   .build()
 }
 
@@ -51968,6 +52149,7 @@ pub impl @json.FromJson for SecretScanningCustomPatternWithDryRun with fn from_j
     ),
     created_at: @sdkjson.opt_field(obj, "created_at", path),
     updated_at: @sdkjson.opt_field(obj, "updated_at", path),
+    dry_run: @sdkjson.presence_field(obj, "dry_run", path),
   }
 }
 
@@ -52463,6 +52645,405 @@ pub impl @json.FromJson for SecretScanningCustomPatternToDelete with fn from_jso
     custom_pattern_version: @sdkjson.presence_field(
       obj, "custom_pattern_version", path,
     ),
+  }
+}
+
+///|
+///
+/// A custom pattern to dry run in a bulk operation.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternToDryRun {
+  pattern_id : Int32
+  custom_pattern_version : String?
+}
+
+///|
+pub extend SecretScanningCustomPatternToDryRun with Eq::{equal, not_equal}
+
+///|
+pub extend SecretScanningCustomPatternToDryRun with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SecretScanningCustomPatternToDryRun with omitted optional fields absent.
+pub fn SecretScanningCustomPatternToDryRun::new(
+  pattern_id~ : Int32,
+  custom_pattern_version? : String,
+) -> SecretScanningCustomPatternToDryRun {
+  { pattern_id, custom_pattern_version, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningCustomPatternToDryRun with ToJson::{to_json}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternToDryRun with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("pattern_id", self.pattern_id)
+  .presence(
+    "custom_pattern_version",
+    nullable_presence(self.custom_pattern_version.map(value => value)),
+  )
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningCustomPatternToDryRun with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternToDryRun with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    pattern_id: required_field(obj, "pattern_id", path),
+    custom_pattern_version: decode_nullable_field(
+      obj, "custom_pattern_version", path,
+    ),
+  }
+}
+
+///|
+///
+/// The status of the dry run for this pattern.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SecretScanningCustomPatternDryRunResultStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Unknown(String)
+}
+
+///|
+pub extend SecretScanningCustomPatternDryRunResultStatus with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCustomPatternDryRunResultStatus with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SecretScanningCustomPatternDryRunResultStatus with ToJson::{to_json}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternDryRunResultStatus with fn to_json(
+  self,
+) {
+  let raw = match self {
+    SecretScanningCustomPatternDryRunResultStatus::Pending => "pending"
+    SecretScanningCustomPatternDryRunResultStatus::InProgress => "in_progress"
+    SecretScanningCustomPatternDryRunResultStatus::Completed => "completed"
+    SecretScanningCustomPatternDryRunResultStatus::Failed => "failed"
+    SecretScanningCustomPatternDryRunResultStatus::Cancelled => "cancelled"
+    SecretScanningCustomPatternDryRunResultStatus::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SecretScanningCustomPatternDryRunResultStatus with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternDryRunResultStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "pending" =>
+          Option::Some(SecretScanningCustomPatternDryRunResultStatus::Pending)
+        "in_progress" =>
+          Option::Some(
+            SecretScanningCustomPatternDryRunResultStatus::InProgress,
+          )
+        "completed" =>
+          Option::Some(SecretScanningCustomPatternDryRunResultStatus::Completed)
+        "failed" =>
+          Option::Some(SecretScanningCustomPatternDryRunResultStatus::Failed)
+        "cancelled" =>
+          Option::Some(SecretScanningCustomPatternDryRunResultStatus::Cancelled)
+        _ => Option::None
+      }
+    },
+    raw => SecretScanningCustomPatternDryRunResultStatus::Unknown(raw),
+  )
+}
+
+///|
+///
+/// The result of a dry run for a single secret scanning custom pattern.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternDryRunResult {
+  id : Int32
+  name : String
+  custom_pattern_version : String?
+  status : SecretScanningCustomPatternDryRunResultStatus
+  match_count : Int32
+  reason : String?
+}
+
+///|
+pub extend SecretScanningCustomPatternDryRunResult with Eq::{equal, not_equal}
+
+///|
+pub extend SecretScanningCustomPatternDryRunResult with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a SecretScanningCustomPatternDryRunResult with omitted optional fields absent.
+pub fn SecretScanningCustomPatternDryRunResult::new(
+  id~ : Int32,
+  name~ : String,
+  status~ : SecretScanningCustomPatternDryRunResultStatus,
+  match_count~ : Int32,
+  custom_pattern_version? : String,
+  reason? : String,
+) -> SecretScanningCustomPatternDryRunResult {
+  { id, name, custom_pattern_version, status, match_count, reason, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningCustomPatternDryRunResult with ToJson::{to_json}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternDryRunResult with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("id", self.id)
+  .field("name", self.name)
+  .presence(
+    "custom_pattern_version",
+    nullable_presence(self.custom_pattern_version.map(value => value)),
+  )
+  .field("status", self.status)
+  .field("match_count", self.match_count)
+  .presence("reason", nullable_presence(self.reason.map(value => value)))
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningCustomPatternDryRunResult with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternDryRunResult with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    id: required_field(obj, "id", path),
+    name: required_field(obj, "name", path),
+    custom_pattern_version: decode_nullable_field(
+      obj, "custom_pattern_version", path,
+    ),
+    status: required_field(obj, "status", path),
+    match_count: required_field(obj, "match_count", path),
+    reason: decode_nullable_field(obj, "reason", path),
+  }
+}
+
+///|
+///
+/// The overall status of the dry run.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SecretScanningCustomPatternBulkDryRunStatusStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Unknown(String)
+}
+
+///|
+pub extend SecretScanningCustomPatternBulkDryRunStatusStatus with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCustomPatternBulkDryRunStatusStatus with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SecretScanningCustomPatternBulkDryRunStatusStatus with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternBulkDryRunStatusStatus with fn to_json(
+  self,
+) {
+  let raw = match self {
+    SecretScanningCustomPatternBulkDryRunStatusStatus::Pending => "pending"
+    SecretScanningCustomPatternBulkDryRunStatusStatus::InProgress =>
+      "in_progress"
+    SecretScanningCustomPatternBulkDryRunStatusStatus::Completed => "completed"
+    SecretScanningCustomPatternBulkDryRunStatusStatus::Failed => "failed"
+    SecretScanningCustomPatternBulkDryRunStatusStatus::Cancelled => "cancelled"
+    SecretScanningCustomPatternBulkDryRunStatusStatus::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SecretScanningCustomPatternBulkDryRunStatusStatus with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternBulkDryRunStatusStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "pending" =>
+          Option::Some(
+            SecretScanningCustomPatternBulkDryRunStatusStatus::Pending,
+          )
+        "in_progress" =>
+          Option::Some(
+            SecretScanningCustomPatternBulkDryRunStatusStatus::InProgress,
+          )
+        "completed" =>
+          Option::Some(
+            SecretScanningCustomPatternBulkDryRunStatusStatus::Completed,
+          )
+        "failed" =>
+          Option::Some(
+            SecretScanningCustomPatternBulkDryRunStatusStatus::Failed,
+          )
+        "cancelled" =>
+          Option::Some(
+            SecretScanningCustomPatternBulkDryRunStatusStatus::Cancelled,
+          )
+        _ => Option::None
+      }
+    },
+    raw => SecretScanningCustomPatternBulkDryRunStatusStatus::Unknown(raw),
+  )
+}
+
+///|
+///
+/// The status of a bulk dry run, including the dry run result for each custom pattern in the run.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternBulkDryRunStatus {
+  dry_run_id : Int32
+  status : SecretScanningCustomPatternBulkDryRunStatusStatus
+  total_repos : Int32
+  started_at : String?
+  finished_at : String?
+  patterns : Array[SecretScanningCustomPatternDryRunResult]
+}
+
+///|
+pub extend SecretScanningCustomPatternBulkDryRunStatus with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCustomPatternBulkDryRunStatus with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningCustomPatternBulkDryRunStatus with omitted optional fields absent.
+pub fn SecretScanningCustomPatternBulkDryRunStatus::new(
+  dry_run_id~ : Int32,
+  status~ : SecretScanningCustomPatternBulkDryRunStatusStatus,
+  total_repos~ : Int32,
+  patterns~ : Array[SecretScanningCustomPatternDryRunResult],
+  started_at? : String,
+  finished_at? : String,
+) -> SecretScanningCustomPatternBulkDryRunStatus {
+  { dry_run_id, status, total_repos, started_at, finished_at, patterns, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningCustomPatternBulkDryRunStatus with ToJson::{to_json}
+
+///|
+pub impl ToJson for SecretScanningCustomPatternBulkDryRunStatus with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("dry_run_id", self.dry_run_id)
+  .field("status", self.status)
+  .field("total_repos", self.total_repos)
+  .presence(
+    "started_at",
+    nullable_presence(self.started_at.map(value => value)),
+  )
+  .presence(
+    "finished_at",
+    nullable_presence(self.finished_at.map(value => value)),
+  )
+  .field("patterns", self.patterns)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningCustomPatternBulkDryRunStatus with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCustomPatternBulkDryRunStatus with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    dry_run_id: required_field(obj, "dry_run_id", path),
+    status: required_field(obj, "status", path),
+    total_repos: required_field(obj, "total_repos", path),
+    started_at: decode_nullable_field(obj, "started_at", path),
+    finished_at: decode_nullable_field(obj, "finished_at", path),
+    patterns: required_field(obj, "patterns", path),
   }
 }
 
@@ -82383,6 +82964,7 @@ pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 
@@ -82413,6 +82995,8 @@ pub impl ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemKind wit
     PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::MCP => "MCP"
     PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS =>
       "CUSTOM_INSTRUCTIONS"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT =>
+      "CUSTOM_AGENT"
     PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw) =>
       raw
   }
@@ -82448,11 +83032,107 @@ pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItem
           Option::Some(
             PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS,
           )
+        "CUSTOM_AGENT" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT,
+          )
         _ => Option::None
       }
     },
     raw => {
       PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw)
+    },
+  )
+}
+
+///|
+///
+/// Where the custom agent comes from, if known.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+
+///|
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with fn to_json(
+  self,
+) {
+  let raw = match self {
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY =>
+      "REPOSITORY"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION =>
+      "ORGANIZATION"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE =>
+      "ENTERPRISE"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN =>
+      "PLUGIN"
+    PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw) =>
+      raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "REPOSITORY" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY,
+          )
+        "ORGANIZATION" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION,
+          )
+        "ENTERPRISE" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE,
+          )
+        "PLUGIN" =>
+          Option::Some(
+            PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN,
+          )
+        _ => Option::None
+      }
+    },
+    raw => {
+      PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw)
     },
   )
 }
@@ -82465,6 +83145,9 @@ pub(all) struct PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   kind : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 
 ///|
@@ -82485,8 +83168,11 @@ pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::new(
   kind~ : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind,
   name~ : String,
   path? : String,
+  contributor_id? : String,
+  scope? : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope,
+  plugin_name? : String,
 ) -> PullRequestReviewCommentCopilotCodeReviewSourcesItem {
-  { kind, name, path, }
+  { kind, name, path, contributor_id, scope, plugin_name, }
 }
 
 ///|
@@ -82504,6 +83190,9 @@ pub impl ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItem with fn
   .field("kind", self.kind)
   .field("name", self.name)
   .opt("path", self.path)
+  .opt("contributor_id", self.contributor_id)
+  .opt("scope", self.scope)
+  .opt("plugin_name", self.plugin_name)
   .build()
 }
 
@@ -82524,6 +83213,9 @@ pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItem
     kind: required_field(obj, "kind", path),
     name: required_field(obj, "name", path),
     path: @sdkjson.opt_field(obj, "path", path),
+    contributor_id: @sdkjson.opt_field(obj, "contributor_id", path),
+    scope: @sdkjson.opt_field(obj, "scope", path),
+    plugin_name: @sdkjson.opt_field(obj, "plugin_name", path),
   }
 }
 
@@ -86608,6 +87300,7 @@ pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 
@@ -86636,6 +87329,7 @@ pub impl ToJson for ReviewCommentCopilotCodeReviewSourcesItemKind with fn to_jso
     ReviewCommentCopilotCodeReviewSourcesItemKind::MCP => "MCP"
     ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS =>
       "CUSTOM_INSTRUCTIONS"
+    ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT => "CUSTOM_AGENT"
     ReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
@@ -86666,10 +87360,96 @@ pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemKind with f
           Option::Some(
             ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMINSTRUCTIONS,
           )
+        "CUSTOM_AGENT" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemKind::CUSTOMAGENT,
+          )
         _ => Option::None
       }
     },
     raw => ReviewCommentCopilotCodeReviewSourcesItemKind::Unknown(raw),
+  )
+}
+
+///|
+///
+/// Where the custom agent comes from, if known.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+
+///|
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with ToJson::{to_json}
+
+///|
+pub impl ToJson for ReviewCommentCopilotCodeReviewSourcesItemScope with fn to_json(
+  self,
+) {
+  let raw = match self {
+    ReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY => "REPOSITORY"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION =>
+      "ORGANIZATION"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE => "ENTERPRISE"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN => "PLUGIN"
+    ReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend ReviewCommentCopilotCodeReviewSourcesItemScope with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemScope with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "REPOSITORY" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemScope::REPOSITORY,
+          )
+        "ORGANIZATION" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemScope::ORGANIZATION,
+          )
+        "ENTERPRISE" =>
+          Option::Some(
+            ReviewCommentCopilotCodeReviewSourcesItemScope::ENTERPRISE,
+          )
+        "PLUGIN" =>
+          Option::Some(ReviewCommentCopilotCodeReviewSourcesItemScope::PLUGIN)
+        _ => Option::None
+      }
+    },
+    raw => ReviewCommentCopilotCodeReviewSourcesItemScope::Unknown(raw),
   )
 }
 
@@ -86681,6 +87461,9 @@ pub(all) struct ReviewCommentCopilotCodeReviewSourcesItem {
   kind : ReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : ReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 
 ///|
@@ -86698,8 +87481,11 @@ pub fn ReviewCommentCopilotCodeReviewSourcesItem::new(
   kind~ : ReviewCommentCopilotCodeReviewSourcesItemKind,
   name~ : String,
   path? : String,
+  contributor_id? : String,
+  scope? : ReviewCommentCopilotCodeReviewSourcesItemScope,
+  plugin_name? : String,
 ) -> ReviewCommentCopilotCodeReviewSourcesItem {
-  { kind, name, path, }
+  { kind, name, path, contributor_id, scope, plugin_name, }
 }
 
 ///|
@@ -86715,6 +87501,9 @@ pub impl ToJson for ReviewCommentCopilotCodeReviewSourcesItem with fn to_json(
   .field("kind", self.kind)
   .field("name", self.name)
   .opt("path", self.path)
+  .opt("contributor_id", self.contributor_id)
+  .opt("scope", self.scope)
+  .opt("plugin_name", self.plugin_name)
   .build()
 }
 
@@ -86735,6 +87524,9 @@ pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItem with fn fr
     kind: required_field(obj, "kind", path),
     name: required_field(obj, "name", path),
     path: @sdkjson.opt_field(obj, "path", path),
+    contributor_id: @sdkjson.opt_field(obj, "contributor_id", path),
+    scope: @sdkjson.opt_field(obj, "scope", path),
+    plugin_name: @sdkjson.opt_field(obj, "plugin_name", path),
   }
 }
 
@@ -202437,6 +203229,93 @@ pub impl @json.FromJson for SecretScanningListOrgCustomPatternsPushProtection wi
 
 ///|
 ///
+/// Generated string enum SecretScanningListOrgCustomPatternsDryRunStatus.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SecretScanningListOrgCustomPatternsDryRunStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Custom(String)
+}
+
+///|
+pub extend SecretScanningListOrgCustomPatternsDryRunStatus with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningListOrgCustomPatternsDryRunStatus with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SecretScanningListOrgCustomPatternsDryRunStatus with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningListOrgCustomPatternsDryRunStatus with fn to_json(
+  self,
+) {
+  let raw = match self {
+    SecretScanningListOrgCustomPatternsDryRunStatus::Pending => "pending"
+    SecretScanningListOrgCustomPatternsDryRunStatus::InProgress => "in_progress"
+    SecretScanningListOrgCustomPatternsDryRunStatus::Completed => "completed"
+    SecretScanningListOrgCustomPatternsDryRunStatus::Failed => "failed"
+    SecretScanningListOrgCustomPatternsDryRunStatus::Cancelled => "cancelled"
+    SecretScanningListOrgCustomPatternsDryRunStatus::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SecretScanningListOrgCustomPatternsDryRunStatus with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningListOrgCustomPatternsDryRunStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "pending" =>
+          Option::Some(SecretScanningListOrgCustomPatternsDryRunStatus::Pending)
+        "in_progress" =>
+          Option::Some(
+            SecretScanningListOrgCustomPatternsDryRunStatus::InProgress,
+          )
+        "completed" =>
+          Option::Some(
+            SecretScanningListOrgCustomPatternsDryRunStatus::Completed,
+          )
+        "failed" =>
+          Option::Some(SecretScanningListOrgCustomPatternsDryRunStatus::Failed)
+        "cancelled" =>
+          Option::Some(
+            SecretScanningListOrgCustomPatternsDryRunStatus::Cancelled,
+          )
+        _ => Option::None
+      }
+    },
+    raw => SecretScanningListOrgCustomPatternsDryRunStatus::Custom(raw),
+  )
+}
+
+///|
+///
 /// Generated string enum SecretScanningListOrgCustomPatternsSort.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -202829,6 +203708,193 @@ pub impl @json.FromJson for SecretScanningBulkDeleteOrgCustomPatternsRequest wit
     patterns: required_field(obj, "patterns", path),
     post_delete_action: @sdkjson.opt_field(obj, "post_delete_action", path),
   }
+}
+
+///|
+///
+/// Generated representation of SecretScanningBulkDryRunOrgCustomPatternsRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunOrgCustomPatternsRequest {
+  patterns : Array[SecretScanningCustomPatternToDryRun]
+  selected_repository_ids : Array[Int32]?
+}
+
+///|
+pub extend SecretScanningBulkDryRunOrgCustomPatternsRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningBulkDryRunOrgCustomPatternsRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningBulkDryRunOrgCustomPatternsRequest with omitted optional fields absent.
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::new(
+  patterns~ : Array[SecretScanningCustomPatternToDryRun],
+  selected_repository_ids? : Array[Int32],
+) -> SecretScanningBulkDryRunOrgCustomPatternsRequest {
+  { patterns, selected_repository_ids, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningBulkDryRunOrgCustomPatternsRequest with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningBulkDryRunOrgCustomPatternsRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("patterns", self.patterns)
+  .opt("selected_repository_ids", self.selected_repository_ids)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningBulkDryRunOrgCustomPatternsRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningBulkDryRunOrgCustomPatternsRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    patterns: required_field(obj, "patterns", path),
+    selected_repository_ids: @sdkjson.opt_field(
+      obj, "selected_repository_ids", path,
+    ),
+  }
+}
+
+///|
+///
+/// Generated representation of SecretScanningBulkDryRunOrgCustomPatternsResponse.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunOrgCustomPatternsResponse {
+  dry_run_id : Int32
+}
+
+///|
+pub extend SecretScanningBulkDryRunOrgCustomPatternsResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningBulkDryRunOrgCustomPatternsResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningBulkDryRunOrgCustomPatternsResponse with omitted optional fields absent.
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::new(
+  dry_run_id~ : Int32,
+) -> SecretScanningBulkDryRunOrgCustomPatternsResponse {
+  { dry_run_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningBulkDryRunOrgCustomPatternsResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningBulkDryRunOrgCustomPatternsResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new().field("dry_run_id", self.dry_run_id).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningBulkDryRunOrgCustomPatternsResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningBulkDryRunOrgCustomPatternsResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { dry_run_id: required_field(obj, "dry_run_id", path), }
+}
+
+///|
+///
+/// Generated representation of SecretScanningCancelBulkDryRunOrgCustomPatternsResponse.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCancelBulkDryRunOrgCustomPatternsResponse {
+  dry_run_id : Int32
+}
+
+///|
+pub extend SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with omitted optional fields absent.
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::new(
+  dry_run_id~ : Int32,
+) -> SecretScanningCancelBulkDryRunOrgCustomPatternsResponse {
+  { dry_run_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("dry_run_id", self.dry_run_id)
+  .field("status", "cancelling")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCancelBulkDryRunOrgCustomPatternsResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { dry_run_id: required_field(obj, "dry_run_id", path), }
 }
 
 ///|
@@ -232739,6 +233805,96 @@ pub impl @json.FromJson for SecretScanningListRepoCustomPatternsPushProtection w
 
 ///|
 ///
+/// Generated string enum SecretScanningListRepoCustomPatternsDryRunStatus.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SecretScanningListRepoCustomPatternsDryRunStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Custom(String)
+}
+
+///|
+pub extend SecretScanningListRepoCustomPatternsDryRunStatus with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningListRepoCustomPatternsDryRunStatus with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SecretScanningListRepoCustomPatternsDryRunStatus with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningListRepoCustomPatternsDryRunStatus with fn to_json(
+  self,
+) {
+  let raw = match self {
+    SecretScanningListRepoCustomPatternsDryRunStatus::Pending => "pending"
+    SecretScanningListRepoCustomPatternsDryRunStatus::InProgress =>
+      "in_progress"
+    SecretScanningListRepoCustomPatternsDryRunStatus::Completed => "completed"
+    SecretScanningListRepoCustomPatternsDryRunStatus::Failed => "failed"
+    SecretScanningListRepoCustomPatternsDryRunStatus::Cancelled => "cancelled"
+    SecretScanningListRepoCustomPatternsDryRunStatus::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SecretScanningListRepoCustomPatternsDryRunStatus with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningListRepoCustomPatternsDryRunStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "pending" =>
+          Option::Some(
+            SecretScanningListRepoCustomPatternsDryRunStatus::Pending,
+          )
+        "in_progress" =>
+          Option::Some(
+            SecretScanningListRepoCustomPatternsDryRunStatus::InProgress,
+          )
+        "completed" =>
+          Option::Some(
+            SecretScanningListRepoCustomPatternsDryRunStatus::Completed,
+          )
+        "failed" =>
+          Option::Some(SecretScanningListRepoCustomPatternsDryRunStatus::Failed)
+        "cancelled" =>
+          Option::Some(
+            SecretScanningListRepoCustomPatternsDryRunStatus::Cancelled,
+          )
+        _ => Option::None
+      }
+    },
+    raw => SecretScanningListRepoCustomPatternsDryRunStatus::Custom(raw),
+  )
+}
+
+///|
+///
 /// Generated string enum SecretScanningListRepoCustomPatternsSort.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -233132,6 +234288,183 @@ pub impl @json.FromJson for SecretScanningBulkDeleteRepoCustomPatternsRequest wi
     patterns: required_field(obj, "patterns", path),
     post_delete_action: @sdkjson.opt_field(obj, "post_delete_action", path),
   }
+}
+
+///|
+///
+/// Generated representation of SecretScanningBulkDryRunRepoCustomPatternsRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunRepoCustomPatternsRequest {
+  patterns : Array[SecretScanningCustomPatternToDryRun]
+}
+
+///|
+pub extend SecretScanningBulkDryRunRepoCustomPatternsRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningBulkDryRunRepoCustomPatternsRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningBulkDryRunRepoCustomPatternsRequest with omitted optional fields absent.
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::new(
+  patterns~ : Array[SecretScanningCustomPatternToDryRun],
+) -> SecretScanningBulkDryRunRepoCustomPatternsRequest {
+  { patterns, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningBulkDryRunRepoCustomPatternsRequest with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningBulkDryRunRepoCustomPatternsRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new().field("patterns", self.patterns).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningBulkDryRunRepoCustomPatternsRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningBulkDryRunRepoCustomPatternsRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { patterns: required_field(obj, "patterns", path), }
+}
+
+///|
+///
+/// Generated representation of SecretScanningBulkDryRunRepoCustomPatternsResponse.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunRepoCustomPatternsResponse {
+  dry_run_id : Int32
+}
+
+///|
+pub extend SecretScanningBulkDryRunRepoCustomPatternsResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningBulkDryRunRepoCustomPatternsResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningBulkDryRunRepoCustomPatternsResponse with omitted optional fields absent.
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::new(
+  dry_run_id~ : Int32,
+) -> SecretScanningBulkDryRunRepoCustomPatternsResponse {
+  { dry_run_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningBulkDryRunRepoCustomPatternsResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningBulkDryRunRepoCustomPatternsResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new().field("dry_run_id", self.dry_run_id).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningBulkDryRunRepoCustomPatternsResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningBulkDryRunRepoCustomPatternsResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { dry_run_id: required_field(obj, "dry_run_id", path), }
+}
+
+///|
+///
+/// Generated representation of SecretScanningCancelBulkDryRunRepoCustomPatternsResponse.
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCancelBulkDryRunRepoCustomPatternsResponse {
+  dry_run_id : Int32
+}
+
+///|
+pub extend SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with omitted optional fields absent.
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::new(
+  dry_run_id~ : Int32,
+) -> SecretScanningCancelBulkDryRunRepoCustomPatternsResponse {
+  { dry_run_id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("dry_run_id", self.dry_run_id)
+  .field("status", "cancelling")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SecretScanningCancelBulkDryRunRepoCustomPatternsResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { dry_run_id: required_field(obj, "dry_run_id", path), }
 }
 
 ///|
