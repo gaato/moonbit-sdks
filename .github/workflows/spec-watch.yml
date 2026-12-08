@@ -131,12 +131,13 @@ jobs:
           branch="spec-watch/$PROVIDER/${NEW_SHA:0:20}"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
-            pr="$(gh pr list --head "$branch" --state open --json number --jq '.[].number')"
-            [ -n "$pr" ] || { echo "::error::$branch exists without an open PR"; exit 1; }
-            echo "number=$pr" >> "$GITHUB_OUTPUT"
-            # Fresh local results cannot establish that an older PR has the same patch.
-            echo "reused=true" >> "$GITHUB_OUTPUT"
-            exit 0
+            # An earlier run left this spec's PR open, for example when its
+            # merge step hit a transient API error. Fresh local results cannot
+            # vouch for that older patch, so rebuild the PR from this run
+            # instead of leaving it open forever.
+            gh pr list --head "$branch" --state open --json number --jq '.[].number' |
+              while read -r old; do gh pr close "$old" --comment "Rebuilt from a later spec-watch run."; done
+            git push origin --delete "$branch"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -159,7 +160,7 @@ jobs:
               gh pr close "$old" --delete-branch --comment "Superseded by #${url##*/}, which carries a newer $PROVIDER spec."
             done
       - name: Merge only after all consumers and exact-head CI pass
-        if: steps.pr.outputs.number != '' && steps.pr.outputs.reused != 'true' && steps.consumers.outputs.status == '0'
+        if: steps.pr.outputs.number != '' && steps.consumers.outputs.status == '0'
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.pr.outputs.branch }}
@@ -175,7 +176,11 @@ jobs:
             for _ in $(seq 30); do sleep 5; run="$(find_run)"; [ -n "$run" ] && break; done
           fi
           [ -n "$run" ] || { echo '::error::CI run did not appear; leaving PR open'; exit 1; }
-          gh run watch "$run" --exit-status > /dev/null
+          # A transient API error ends `gh run watch` early (an HTTP 502 left a
+          # passing PR unmerged on 2026-12-05), so ask for the outcome again.
+          until gh run watch "$run" --interval 30 > /dev/null; do sleep 30; done
+          until outcome="$(gh run view "$run" --json status,conclusion --jq '.status + " " + .conclusion')"; do sleep 30; done
+          [ "$outcome" = "completed success" ] || { echo "::error::CI on the PR head ended $outcome; leaving PR open"; exit 1; }
           gh pr merge "$PR" --squash --match-head-commit "$sha"
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"
       - name: Flag failed consumers
