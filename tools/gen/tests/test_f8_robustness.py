@@ -29,7 +29,7 @@ class F8RobustnessTests(unittest.TestCase):
             _write(root / 'src/gen', _format(files))
             if executable:
                 (root / 'src/main').mkdir()
-                (root / 'src/main/moon.pkg').write_text('import { "gaato/sample/gen", "moonbitlang/core/json" }\noptions("is-main": true)\n')
+                (root / 'src/main/moon.pkg').write_text('import { "gaato/sample/gen", "moonbitlang/core/json" }\npkgtype(kind: "executable")\n')
                 (root / 'src/main/main.mbt').write_text(source)
             for args in [['update'], ['check', '--target', 'wasm-gc', '--deny-warn'],
                          ['run', 'src/main', '--target', 'wasm-gc'] if executable else ['test', '--target', 'wasm-gc', '--deny-warn']]:

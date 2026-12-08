@@ -64,7 +64,7 @@ async test "a 32 MiB streamed file part uploads intact through AsyncBackend" {
       defer server.close()
       @async.with_task_group(group => {
         group.spawn_bg(no_wait=true, () => {
-          let (conn, _) = server.accept()
+          let conn = server.accept()
           defer conn.close()
           let request = conn.read_request()
           let mut length = 0L
@@ -81,7 +81,7 @@ async test "a 32 MiB streamed file part uploads intact through AsyncBackend" {
         let file = { total, produced: 0L, closed: false, }
         let length = if known { Some(total) } else { None }
         let request = @multipart.body(
-          @http.Request::post("http://\{server.addr}/upload"),
+          @http.Request::post("http://\{server.local_addr()}/upload"),
           [
             @multipart.Part::text("note", "hi"),
             @multipart.Part::file_stream(
@@ -134,7 +134,7 @@ async test "a multipart part that cannot be sent fails before a large head goes 
     let (content_type, body) = @multipart.encode_body([part], "B")
     // Far more than any send buffer, so the client would flush part of the
     // head on its own if it serialized it before taking the parts.
-    let request = @http.Request::post("http://\{server.addr}/")
+    let request = @http.Request::post("http://\{server.local_addr()}/")
       .set_header("content-type", content_type)
       .set_header("x-large", String::make(2 * 1024 * 1024, 'a'))
     let backend = @backend.AsyncBackend::new()
@@ -150,7 +150,7 @@ async test "a multipart part that cannot be sent fails before a large head goes 
     assert_eq(outcome, "Unreplayable")
     // Preflight takes the part before dialing, so the listener sees no connection.
     let accepted = @async.with_timeout_opt(20, () => server.accept())
-    if accepted is Some((conn, _)) {
+    if accepted is Some(conn) {
       conn.close()
       fail("an unsendable body must fail before connecting")
     }
