@@ -5774,6 +5774,30 @@ pub fn secret_scanning_bulk_delete_org_custom_patterns_request(String, SecretSca
 
 pub fn secret_scanning_bulk_delete_repo_custom_patterns_request(String, String, SecretScanningBulkDeleteRepoCustomPatternsRequest) -> @mttp_core.Request
 
+pub fn secret_scanning_bulk_dry_run_org_custom_patterns_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningBulkDryRunOrgCustomPatternsResponse, @client.ResponseFailure]
+
+pub fn secret_scanning_bulk_dry_run_org_custom_patterns_decode_json(@json.Json) -> SecretScanningBulkDryRunOrgCustomPatternsResponse raise @json.JsonDecodeError
+
+pub fn secret_scanning_bulk_dry_run_org_custom_patterns_request(String, SecretScanningBulkDryRunOrgCustomPatternsRequest) -> @mttp_core.Request
+
+pub fn secret_scanning_bulk_dry_run_repo_custom_patterns_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningBulkDryRunRepoCustomPatternsResponse, @client.ResponseFailure]
+
+pub fn secret_scanning_bulk_dry_run_repo_custom_patterns_decode_json(@json.Json) -> SecretScanningBulkDryRunRepoCustomPatternsResponse raise @json.JsonDecodeError
+
+pub fn secret_scanning_bulk_dry_run_repo_custom_patterns_request(String, String, SecretScanningBulkDryRunRepoCustomPatternsRequest) -> @mttp_core.Request
+
+pub fn secret_scanning_cancel_bulk_dry_run_org_custom_patterns_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningCancelBulkDryRunOrgCustomPatternsResponse, @client.ResponseFailure]
+
+pub fn secret_scanning_cancel_bulk_dry_run_org_custom_patterns_decode_json(@json.Json) -> SecretScanningCancelBulkDryRunOrgCustomPatternsResponse raise @json.JsonDecodeError
+
+pub fn secret_scanning_cancel_bulk_dry_run_org_custom_patterns_request(String, Int32) -> @mttp_core.Request
+
+pub fn secret_scanning_cancel_bulk_dry_run_repo_custom_patterns_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningCancelBulkDryRunRepoCustomPatternsResponse, @client.ResponseFailure]
+
+pub fn secret_scanning_cancel_bulk_dry_run_repo_custom_patterns_decode_json(@json.Json) -> SecretScanningCancelBulkDryRunRepoCustomPatternsResponse raise @json.JsonDecodeError
+
+pub fn secret_scanning_cancel_bulk_dry_run_repo_custom_patterns_request(String, String, Int32) -> @mttp_core.Request
+
 pub fn secret_scanning_create_push_protection_bypass_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningPushProtectionBypass, @client.ResponseFailure]
 
 pub fn secret_scanning_create_push_protection_bypass_decode_json(@json.Json) -> SecretScanningPushProtectionBypass raise @json.JsonDecodeError
@@ -5785,6 +5809,18 @@ pub fn secret_scanning_get_alert_decode(@mttp_core.ResponseHead, Bytes) -> Resul
 pub fn secret_scanning_get_alert_decode_json(@json.Json) -> SecretScanningAlertWithMetadata raise @json.JsonDecodeError
 
 pub fn secret_scanning_get_alert_request(String, String, Int32, hide_secret? : Bool) -> @mttp_core.Request
+
+pub fn secret_scanning_get_bulk_dry_run_org_custom_patterns_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningCustomPatternBulkDryRunStatus, @client.ResponseFailure]
+
+pub fn secret_scanning_get_bulk_dry_run_org_custom_patterns_decode_json(@json.Json) -> SecretScanningCustomPatternBulkDryRunStatus raise @json.JsonDecodeError
+
+pub fn secret_scanning_get_bulk_dry_run_org_custom_patterns_request(String, Int32) -> @mttp_core.Request
+
+pub fn secret_scanning_get_bulk_dry_run_repo_custom_patterns_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningCustomPatternBulkDryRunStatus, @client.ResponseFailure]
+
+pub fn secret_scanning_get_bulk_dry_run_repo_custom_patterns_decode_json(@json.Json) -> SecretScanningCustomPatternBulkDryRunStatus raise @json.JsonDecodeError
+
+pub fn secret_scanning_get_bulk_dry_run_repo_custom_patterns_request(String, String, Int32) -> @mttp_core.Request
 
 pub fn secret_scanning_get_scan_history_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningScanHistory, @client.ResponseFailure]
 
@@ -5814,7 +5850,7 @@ pub fn secret_scanning_list_org_custom_patterns_decode(@mttp_core.ResponseHead, 
 
 pub fn secret_scanning_list_org_custom_patterns_decode_json(@json.Json) -> Array[SecretScanningCustomPatternWithDryRun] raise @json.JsonDecodeError
 
-pub fn secret_scanning_list_org_custom_patterns_request(String, state? : SecretScanningListOrgCustomPatternsState, push_protection? : SecretScanningListOrgCustomPatternsPushProtection, sort? : SecretScanningListOrgCustomPatternsSort, direction? : SecretScanningListOrgCustomPatternsDirection, before? : String, after? : String) -> @mttp_core.Request
+pub fn secret_scanning_list_org_custom_patterns_request(String, state? : SecretScanningListOrgCustomPatternsState, push_protection? : SecretScanningListOrgCustomPatternsPushProtection, dry_run_status? : SecretScanningListOrgCustomPatternsDryRunStatus, sort? : SecretScanningListOrgCustomPatternsSort, direction? : SecretScanningListOrgCustomPatternsDirection, before? : String, after? : String) -> @mttp_core.Request
 
 pub fn secret_scanning_list_org_pattern_configs_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningPatternConfiguration, @client.ResponseFailure]
 
@@ -5826,7 +5862,7 @@ pub fn secret_scanning_list_repo_custom_patterns_decode(@mttp_core.ResponseHead,
 
 pub fn secret_scanning_list_repo_custom_patterns_decode_json(@json.Json) -> Array[SecretScanningCustomPatternWithDryRun] raise @json.JsonDecodeError
 
-pub fn secret_scanning_list_repo_custom_patterns_request(String, String, state? : SecretScanningListRepoCustomPatternsState, push_protection? : SecretScanningListRepoCustomPatternsPushProtection, sort? : SecretScanningListRepoCustomPatternsSort, direction? : SecretScanningListRepoCustomPatternsDirection, before? : String, after? : String) -> @mttp_core.Request
+pub fn secret_scanning_list_repo_custom_patterns_request(String, String, state? : SecretScanningListRepoCustomPatternsState, push_protection? : SecretScanningListRepoCustomPatternsPushProtection, dry_run_status? : SecretScanningListRepoCustomPatternsDryRunStatus, sort? : SecretScanningListRepoCustomPatternsSort, direction? : SecretScanningListRepoCustomPatternsDirection, before? : String, after? : String) -> @mttp_core.Request
 
 pub fn secret_scanning_update_alert_decode(@mttp_core.ResponseHead, Bytes) -> Result[SecretScanningAlertWithMetadata, @client.ResponseFailure]
 
@@ -47409,10 +47445,13 @@ pub(all) struct PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   kind : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::equal(Self, Self) -> Bool
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String) -> Self
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : PullRequestReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String, contributor_id? : String, scope? : PullRequestReviewCommentCopilotCodeReviewSourcesItemScope, plugin_name? : String) -> Self
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::not_equal(Self, Self) -> Bool
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::to_json(Self) -> @json.Json
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItem::to_repr(Self) -> @debug.Repr
@@ -47425,6 +47464,7 @@ pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::equal(Self, Self) -> Bool
@@ -47434,6 +47474,23 @@ pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::to_json(Self) -
 pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemKind::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
 pub impl @json.ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemKind
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum PullRequestReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::equal(Self, Self) -> Bool
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::not_equal(Self, Self) -> Bool
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::to_json(Self) -> @json.Json
+pub fn PullRequestReviewCommentCopilotCodeReviewSourcesItemScope::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope
+pub impl @json.ToJson for PullRequestReviewCommentCopilotCodeReviewSourcesItemScope
 
 #derive(Eq, @debug.Debug)
 pub(all) struct PullRequestReviewCommentLinks {
@@ -55448,10 +55505,13 @@ pub(all) struct ReviewCommentCopilotCodeReviewSourcesItem {
   kind : ReviewCommentCopilotCodeReviewSourcesItemKind
   name : String
   path : String?
+  contributor_id : String?
+  scope : ReviewCommentCopilotCodeReviewSourcesItemScope?
+  plugin_name : String?
 }
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::equal(Self, Self) -> Bool
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : ReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String) -> Self
+pub fn ReviewCommentCopilotCodeReviewSourcesItem::new(kind~ : ReviewCommentCopilotCodeReviewSourcesItemKind, name~ : String, path? : String, contributor_id? : String, scope? : ReviewCommentCopilotCodeReviewSourcesItemScope, plugin_name? : String) -> Self
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::not_equal(Self, Self) -> Bool
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::to_json(Self) -> @json.Json
 pub fn ReviewCommentCopilotCodeReviewSourcesItem::to_repr(Self) -> @debug.Repr
@@ -55464,6 +55524,7 @@ pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemKind {
   SKILL
   MCP
   CUSTOMINSTRUCTIONS
+  CUSTOMAGENT
   Unknown(String)
 }
 pub fn ReviewCommentCopilotCodeReviewSourcesItemKind::equal(Self, Self) -> Bool
@@ -55473,6 +55534,23 @@ pub fn ReviewCommentCopilotCodeReviewSourcesItemKind::to_json(Self) -> @json.Jso
 pub fn ReviewCommentCopilotCodeReviewSourcesItemKind::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemKind
 pub impl @json.ToJson for ReviewCommentCopilotCodeReviewSourcesItemKind
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum ReviewCommentCopilotCodeReviewSourcesItemScope {
+  REPOSITORY
+  ORGANIZATION
+  ENTERPRISE
+  PLUGIN
+  Unknown(String)
+}
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::equal(Self, Self) -> Bool
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::not_equal(Self, Self) -> Bool
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::to_json(Self) -> @json.Json
+pub fn ReviewCommentCopilotCodeReviewSourcesItemScope::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ReviewCommentCopilotCodeReviewSourcesItemScope
+pub impl @json.ToJson for ReviewCommentCopilotCodeReviewSourcesItemScope
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ReviewCommentLinks {
@@ -56573,6 +56651,85 @@ pub impl @json.FromJson for SecretScanningBulkDeleteRepoCustomPatternsRequestPos
 pub impl @json.ToJson for SecretScanningBulkDeleteRepoCustomPatternsRequestPostDeleteAction
 
 #derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunOrgCustomPatternsRequest {
+  patterns : Array[SecretScanningCustomPatternToDryRun]
+  selected_repository_ids : Array[Int32]?
+}
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::new(patterns~ : Array[SecretScanningCustomPatternToDryRun], selected_repository_ids? : Array[Int32]) -> Self
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::not_equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::to_json(Self) -> @json.Json
+pub fn SecretScanningBulkDryRunOrgCustomPatternsRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningBulkDryRunOrgCustomPatternsRequest
+pub impl @json.ToJson for SecretScanningBulkDryRunOrgCustomPatternsRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunOrgCustomPatternsResponse {
+  dry_run_id : Int32
+}
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::new(dry_run_id~ : Int32) -> Self
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::not_equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::to_json(Self) -> @json.Json
+pub fn SecretScanningBulkDryRunOrgCustomPatternsResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningBulkDryRunOrgCustomPatternsResponse
+pub impl @json.ToJson for SecretScanningBulkDryRunOrgCustomPatternsResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunRepoCustomPatternsRequest {
+  patterns : Array[SecretScanningCustomPatternToDryRun]
+}
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::new(patterns~ : Array[SecretScanningCustomPatternToDryRun]) -> Self
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::not_equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::to_json(Self) -> @json.Json
+pub fn SecretScanningBulkDryRunRepoCustomPatternsRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningBulkDryRunRepoCustomPatternsRequest
+pub impl @json.ToJson for SecretScanningBulkDryRunRepoCustomPatternsRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningBulkDryRunRepoCustomPatternsResponse {
+  dry_run_id : Int32
+}
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::new(dry_run_id~ : Int32) -> Self
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::not_equal(Self, Self) -> Bool
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::to_json(Self) -> @json.Json
+pub fn SecretScanningBulkDryRunRepoCustomPatternsResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningBulkDryRunRepoCustomPatternsResponse
+pub impl @json.ToJson for SecretScanningBulkDryRunRepoCustomPatternsResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCancelBulkDryRunOrgCustomPatternsResponse {
+  dry_run_id : Int32
+}
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::equal(Self, Self) -> Bool
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::new(dry_run_id~ : Int32) -> Self
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::to_json(Self) -> @json.Json
+pub fn SecretScanningCancelBulkDryRunOrgCustomPatternsResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCancelBulkDryRunOrgCustomPatternsResponse
+pub impl @json.ToJson for SecretScanningCancelBulkDryRunOrgCustomPatternsResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCancelBulkDryRunRepoCustomPatternsResponse {
+  dry_run_id : Int32
+}
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::equal(Self, Self) -> Bool
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::new(dry_run_id~ : Int32) -> Self
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::to_json(Self) -> @json.Json
+pub fn SecretScanningCancelBulkDryRunRepoCustomPatternsResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCancelBulkDryRunRepoCustomPatternsResponse
+pub impl @json.ToJson for SecretScanningCancelBulkDryRunRepoCustomPatternsResponse
+
+#derive(Eq, @debug.Debug)
 pub(all) struct SecretScanningCreatePushProtectionBypassRequest {
   reason : SecretScanningPushProtectionBypassReason
   placeholder_id : String
@@ -56610,6 +56767,78 @@ pub fn SecretScanningCustomPattern::to_json(Self) -> @json.Json
 pub fn SecretScanningCustomPattern::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for SecretScanningCustomPattern
 pub impl @json.ToJson for SecretScanningCustomPattern
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternBulkDryRunStatus {
+  dry_run_id : Int32
+  status : SecretScanningCustomPatternBulkDryRunStatusStatus
+  total_repos : Int32
+  started_at : String?
+  finished_at : String?
+  patterns : Array[SecretScanningCustomPatternDryRunResult]
+}
+pub fn SecretScanningCustomPatternBulkDryRunStatus::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternBulkDryRunStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternBulkDryRunStatus::new(dry_run_id~ : Int32, status~ : SecretScanningCustomPatternBulkDryRunStatusStatus, total_repos~ : Int32, patterns~ : Array[SecretScanningCustomPatternDryRunResult], started_at? : String, finished_at? : String) -> Self
+pub fn SecretScanningCustomPatternBulkDryRunStatus::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternBulkDryRunStatus::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternBulkDryRunStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternBulkDryRunStatus
+pub impl @json.ToJson for SecretScanningCustomPatternBulkDryRunStatus
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum SecretScanningCustomPatternBulkDryRunStatusStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Unknown(String)
+}
+pub fn SecretScanningCustomPatternBulkDryRunStatusStatus::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternBulkDryRunStatusStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternBulkDryRunStatusStatus::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternBulkDryRunStatusStatus::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternBulkDryRunStatusStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternBulkDryRunStatusStatus
+pub impl @json.ToJson for SecretScanningCustomPatternBulkDryRunStatusStatus
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternDryRunResult {
+  id : Int32
+  name : String
+  custom_pattern_version : String?
+  status : SecretScanningCustomPatternDryRunResultStatus
+  match_count : Int32
+  reason : String?
+}
+pub fn SecretScanningCustomPatternDryRunResult::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternDryRunResult::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternDryRunResult::new(id~ : Int32, name~ : String, status~ : SecretScanningCustomPatternDryRunResultStatus, match_count~ : Int32, custom_pattern_version? : String, reason? : String) -> Self
+pub fn SecretScanningCustomPatternDryRunResult::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternDryRunResult::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternDryRunResult::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternDryRunResult
+pub impl @json.ToJson for SecretScanningCustomPatternDryRunResult
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum SecretScanningCustomPatternDryRunResultStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Unknown(String)
+}
+pub fn SecretScanningCustomPatternDryRunResultStatus::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternDryRunResultStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternDryRunResultStatus::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternDryRunResultStatus::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternDryRunResultStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternDryRunResultStatus
+pub impl @json.ToJson for SecretScanningCustomPatternDryRunResultStatus
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
@@ -56657,6 +56886,20 @@ pub fn SecretScanningCustomPatternToDelete::to_json(Self) -> @json.Json
 pub fn SecretScanningCustomPatternToDelete::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for SecretScanningCustomPatternToDelete
 pub impl @json.ToJson for SecretScanningCustomPatternToDelete
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternToDryRun {
+  pattern_id : Int32
+  custom_pattern_version : String?
+}
+pub fn SecretScanningCustomPatternToDryRun::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternToDryRun::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternToDryRun::new(pattern_id~ : Int32, custom_pattern_version? : String) -> Self
+pub fn SecretScanningCustomPatternToDryRun::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternToDryRun::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternToDryRun::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternToDryRun
+pub impl @json.ToJson for SecretScanningCustomPatternToDryRun
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SecretScanningCustomPatternToUpdate {
@@ -56728,15 +56971,51 @@ pub(all) struct SecretScanningCustomPatternWithDryRun {
   custom_pattern_version : @jsonkit.Presence[String]
   created_at : String?
   updated_at : String?
+  dry_run : @jsonkit.Presence[SecretScanningCustomPatternWithDryRunDryRun]
 }
 pub fn SecretScanningCustomPatternWithDryRun::equal(Self, Self) -> Bool
 pub fn SecretScanningCustomPatternWithDryRun::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SecretScanningCustomPatternWithDryRun::new(id~ : Int32, name~ : String, pattern~ : String, slug~ : String, state~ : SecretScanningCustomPatternWithDryRunState, push_protection_enabled~ : Bool, start_delimiter? : String, end_delimiter? : String, must_match? : Array[String], must_not_match? : Array[String], custom_pattern_version? : String, created_at? : String, updated_at? : String) -> Self
+pub fn SecretScanningCustomPatternWithDryRun::new(id~ : Int32, name~ : String, pattern~ : String, slug~ : String, state~ : SecretScanningCustomPatternWithDryRunState, push_protection_enabled~ : Bool, start_delimiter? : String, end_delimiter? : String, must_match? : Array[String], must_not_match? : Array[String], custom_pattern_version? : String, created_at? : String, updated_at? : String, dry_run? : SecretScanningCustomPatternWithDryRunDryRun) -> Self
 pub fn SecretScanningCustomPatternWithDryRun::not_equal(Self, Self) -> Bool
 pub fn SecretScanningCustomPatternWithDryRun::to_json(Self) -> @json.Json
 pub fn SecretScanningCustomPatternWithDryRun::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for SecretScanningCustomPatternWithDryRun
 pub impl @json.ToJson for SecretScanningCustomPatternWithDryRun
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SecretScanningCustomPatternWithDryRunDryRun {
+  dry_run_id : Int32?
+  status : SecretScanningCustomPatternWithDryRunDryRunStatus
+  match_count : Int32
+  started_at : String?
+  finished_at : String?
+}
+pub fn SecretScanningCustomPatternWithDryRunDryRun::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternWithDryRunDryRun::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternWithDryRunDryRun::new(status~ : SecretScanningCustomPatternWithDryRunDryRunStatus, match_count~ : Int32, dry_run_id? : Int32, started_at? : String, finished_at? : String) -> Self
+pub fn SecretScanningCustomPatternWithDryRunDryRun::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternWithDryRunDryRun::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternWithDryRunDryRun::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternWithDryRunDryRun
+pub impl @json.ToJson for SecretScanningCustomPatternWithDryRunDryRun
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum SecretScanningCustomPatternWithDryRunDryRunStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Unknown(String)
+}
+pub fn SecretScanningCustomPatternWithDryRunDryRunStatus::equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternWithDryRunDryRunStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningCustomPatternWithDryRunDryRunStatus::not_equal(Self, Self) -> Bool
+pub fn SecretScanningCustomPatternWithDryRunDryRunStatus::to_json(Self) -> @json.Json
+pub fn SecretScanningCustomPatternWithDryRunDryRunStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningCustomPatternWithDryRunDryRunStatus
+pub impl @json.ToJson for SecretScanningCustomPatternWithDryRunDryRunStatus
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
@@ -56860,6 +57139,24 @@ pub impl @json.ToJson for SecretScanningListOrgCustomPatternsDirection
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
+pub(all) enum SecretScanningListOrgCustomPatternsDryRunStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Custom(String)
+}
+pub fn SecretScanningListOrgCustomPatternsDryRunStatus::equal(Self, Self) -> Bool
+pub fn SecretScanningListOrgCustomPatternsDryRunStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningListOrgCustomPatternsDryRunStatus::not_equal(Self, Self) -> Bool
+pub fn SecretScanningListOrgCustomPatternsDryRunStatus::to_json(Self) -> @json.Json
+pub fn SecretScanningListOrgCustomPatternsDryRunStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningListOrgCustomPatternsDryRunStatus
+pub impl @json.ToJson for SecretScanningListOrgCustomPatternsDryRunStatus
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
 pub(all) enum SecretScanningListOrgCustomPatternsPushProtection {
   Enabled
   Disabled
@@ -56918,6 +57215,24 @@ pub fn SecretScanningListRepoCustomPatternsDirection::to_json(Self) -> @json.Jso
 pub fn SecretScanningListRepoCustomPatternsDirection::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for SecretScanningListRepoCustomPatternsDirection
 pub impl @json.ToJson for SecretScanningListRepoCustomPatternsDirection
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum SecretScanningListRepoCustomPatternsDryRunStatus {
+  Pending
+  InProgress
+  Completed
+  Failed
+  Cancelled
+  Custom(String)
+}
+pub fn SecretScanningListRepoCustomPatternsDryRunStatus::equal(Self, Self) -> Bool
+pub fn SecretScanningListRepoCustomPatternsDryRunStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningListRepoCustomPatternsDryRunStatus::not_equal(Self, Self) -> Bool
+pub fn SecretScanningListRepoCustomPatternsDryRunStatus::to_json(Self) -> @json.Json
+pub fn SecretScanningListRepoCustomPatternsDryRunStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningListRepoCustomPatternsDryRunStatus
+pub impl @json.ToJson for SecretScanningListRepoCustomPatternsDryRunStatus
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
