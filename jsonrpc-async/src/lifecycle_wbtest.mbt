@@ -453,14 +453,14 @@ async test "a read's first lines are dispatched before the rest is parsed" {
       // hold the read loop at max_inbound, a blank line past the slice
       // boundary, then a notification whose params the request rewrites.
       let text = Buffer()
-      text.write_bytes(
+      text.write_bytesview(
         @jsonrpc.Message::Request(id=Number(1L), name="edit", params=None).encode(
           envelope=Strict,
         ),
       )
-      text.write_bytes(b"x\nx\n")
-      text.write_bytes(Bytes::make(100_000, b' '))
-      text.write_bytes(
+      text.write_bytesview(b"x\nx\n")
+      text.write_bytesview(Bytes::make(100_000, b' '))
+      text.write_bytesview(
         b"\n{\"jsonrpc\":\"2.0\",\"method\":\"note\",\"params\":{\"v\":\"orig\"}}\n",
       )
       let source = text.to_bytes()

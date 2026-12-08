@@ -394,8 +394,8 @@ test "chat decoding retains invalid tool argument JSON as raw text" {
   let completion = decode_chat_completion(success_head(), test_response(text))
   assert_eq(completion.tool_calls[0].arguments, "{")
   try ignore(completion.tool_calls[0].arguments_json()) catch {
-    @json.InvalidEof => ()
-    _ => fail("expected InvalidEof")
+    // The signature allows only @json.ParseError, whose cases are abstract.
+    _ => ()
   } noraise {
     _ => fail("invalid arguments_json must fail only when parsed explicitly")
   }

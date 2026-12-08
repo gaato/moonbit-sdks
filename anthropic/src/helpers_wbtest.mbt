@@ -501,8 +501,8 @@ test "ToolUseAccumulator reconstructs partial JSON and reports invalid JSON at f
   invalid.feed(InputJsonDelta(index=0, partial_json="{"))
   invalid.feed(ContentBlockStop(index=0))
   try ignore(invalid.finish()) catch {
-    @json.InvalidEof => ()
-    _ => fail("expected InvalidEof")
+    // The signature allows only @json.ParseError, whose cases are abstract.
+    _ => ()
   } noraise {
     _ => fail("invalid accumulated JSON must fail from finish")
   }

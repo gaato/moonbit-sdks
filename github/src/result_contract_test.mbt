@@ -35,7 +35,7 @@ test "custom decoder exceptions retain identity and are never retried" {
       @mock.FakeClock::new(),
       limiter=@client.NoLimiter::new(),
     )
-    let original = @json.InvalidEof
+    let original = CallerFailure("raised by the caller")
     let decode : (_, _) -> Result[Unit, @client.ResponseFailure] raise = (_, _) => {
       raise original
     }
@@ -43,11 +43,18 @@ test "custom decoder exceptions retain identity and are never retried" {
       ignore(api.call(@http.Request::get("/"), decode))
       fail("callback exception became a value")
     } catch {
-      @json.InvalidEof as actual =>
+      CallerFailure(_) as actual =>
         assert_true(physical_equal(original, actual))
       error => raise error
     }
     assert_eq(backend.sent().length(), 1)
     backend.verify()
   })
+}
+
+///|
+/// An error of the test's own, so the identity check does not depend on the
+/// representation of another package's error type.
+suberror CallerFailure {
+  CallerFailure(String)
 }

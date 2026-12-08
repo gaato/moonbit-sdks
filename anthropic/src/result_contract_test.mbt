@@ -44,7 +44,7 @@ test "validation is a value and callback decode exceptions remain effects" {
       is Err(@anthropic.Validation(_)),
     )
     assert_eq(backend.sent().length(), 0)
-    let original = @json.InvalidEof
+    let original = CallerFailure("raised by the caller")
     try {
       ignore(
         api.stream_message(
@@ -54,11 +54,18 @@ test "validation is a value and callback decode exceptions remain effects" {
       )
       fail("callback exception became a value")
     } catch {
-      @json.InvalidEof as actual =>
+      CallerFailure(_) as actual =>
         assert_true(physical_equal(original, actual))
       error => raise error
     }
     assert_eq(backend.sent().length(), 1)
     backend.verify()
   })
+}
+
+///|
+/// An error of the test's own, so the identity check does not depend on the
+/// representation of another package's error type.
+suberror CallerFailure {
+  CallerFailure(String)
 }
