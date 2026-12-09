@@ -43545,6 +43545,53 @@
                           "alias": {
                             "type": "string"
                           },
+                          "aws_role": {
+                            "description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "oidc_audience": {
+                                "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+                                "type": "string",
+                                "x-stainless-terraform-configurability": "computed"
+                              },
+                              "oidc_issuer": {
+                                "description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+                                "type": "string",
+                                "x-stainless-terraform-configurability": "computed"
+                              },
+                              "oidc_subject": {
+                                "description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+                                "type": "string",
+                                "x-stainless-terraform-configurability": "computed"
+                              },
+                              "role_arn": {
+                                "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+                                "type": "string",
+                                "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+                                "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                              },
+                              "role_session_name": {
+                                "description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+                                "type": "string",
+                                "x-stainless-terraform-configurability": "computed"
+                              },
+                              "sts_region": {
+                                "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+                                "type": "string",
+                                "example": "us-east-1",
+                                "pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+                              }
+                            },
+                            "required": [
+                              "role_arn",
+                              "sts_region",
+                              "oidc_issuer",
+                              "oidc_audience",
+                              "oidc_subject",
+                              "role_session_name"
+                            ]
+                          },
                           "default_config": {
                             "type": "boolean"
                           },
@@ -43693,7 +43740,7 @@
       "post": {
         "operationId": "aig-config-create-providers",
         "summary": "Store a provider key",
-        "description": "Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret.",
+        "description": "Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.",
         "parameters": [
           {
             "name": "account_id",
@@ -43723,39 +43770,100 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "alias": {
-                    "type": "string"
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "alias": {
+                        "type": "string"
+                      },
+                      "aws_role": {
+                        "description": "An IAM role in your AWS account for AI Gateway to assume, in place of a key.",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "role_arn": {
+                            "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+                            "type": "string",
+                            "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+                            "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                          },
+                          "sts_region": {
+                            "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+                            "type": "string",
+                            "example": "us-east-1",
+                            "pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+                          }
+                        },
+                        "required": [
+                          "role_arn",
+                          "sts_region"
+                        ]
+                      },
+                      "default_config": {
+                        "type": "boolean"
+                      },
+                      "provider_slug": {
+                        "type": "string",
+                        "enum": [
+                          "aws-bedrock"
+                        ]
+                      },
+                      "rate_limit": {
+                        "type": "number"
+                      },
+                      "rate_limit_period": {
+                        "type": "number",
+                        "default": 60
+                      }
+                    },
+                    "required": [
+                      "provider_slug",
+                      "default_config",
+                      "alias",
+                      "aws_role"
+                    ],
+                    "title": "IAM role",
+                    "type": "object"
                   },
-                  "default_config": {
-                    "type": "boolean"
-                  },
-                  "provider_slug": {
-                    "type": "string"
-                  },
-                  "rate_limit": {
-                    "type": "number"
-                  },
-                  "rate_limit_period": {
-                    "type": "number",
-                    "default": 60
-                  },
-                  "secret": {
-                    "description": "Provider API key to store in the Secrets Store configured on the gateway.",
-                    "type": "string",
-                    "x-auditable": false,
-                    "x-forge-sensitive": true,
-                    "x-sensitive": true
-                  },
-                  "secret_id": {
-                    "type": "string"
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "alias": {
+                        "type": "string"
+                      },
+                      "default_config": {
+                        "type": "boolean"
+                      },
+                      "provider_slug": {
+                        "type": "string"
+                      },
+                      "rate_limit": {
+                        "type": "number"
+                      },
+                      "rate_limit_period": {
+                        "type": "number",
+                        "default": 60
+                      },
+                      "secret": {
+                        "description": "Provider API key to store in the Secrets Store configured on the gateway.",
+                        "type": "string",
+                        "x-auditable": false,
+                        "x-forge-sensitive": true,
+                        "x-sensitive": true
+                      },
+                      "secret_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "provider_slug",
+                      "default_config",
+                      "alias"
+                    ],
+                    "title": "Stored key",
+                    "type": "object"
                   }
-                },
-                "required": [
-                  "provider_slug",
-                  "default_config",
-                  "alias"
                 ]
               }
             }
@@ -43774,6 +43882,53 @@
                       "properties": {
                         "alias": {
                           "type": "string"
+                        },
+                        "aws_role": {
+                          "description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "oidc_audience": {
+                              "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_issuer": {
+                              "description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_subject": {
+                              "description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "role_arn": {
+                              "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+                              "type": "string",
+                              "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+                              "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                            },
+                            "role_session_name": {
+                              "description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "sts_region": {
+                              "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+                              "type": "string",
+                              "example": "us-east-1",
+                              "pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+                            }
+                          },
+                          "required": [
+                            "role_arn",
+                            "sts_region",
+                            "oidc_issuer",
+                            "oidc_audience",
+                            "oidc_subject",
+                            "role_session_name"
+                          ]
                         },
                         "default_config": {
                           "type": "boolean"
@@ -43978,6 +44133,53 @@
                         "alias": {
                           "type": "string"
                         },
+                        "aws_role": {
+                          "description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "oidc_audience": {
+                              "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_issuer": {
+                              "description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_subject": {
+                              "description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "role_arn": {
+                              "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+                              "type": "string",
+                              "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+                              "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                            },
+                            "role_session_name": {
+                              "description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "sts_region": {
+                              "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+                              "type": "string",
+                              "example": "us-east-1",
+                              "pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+                            }
+                          },
+                          "required": [
+                            "role_arn",
+                            "sts_region",
+                            "oidc_issuer",
+                            "oidc_audience",
+                            "oidc_subject",
+                            "role_session_name"
+                          ]
+                        },
                         "default_config": {
                           "type": "boolean"
                         },
@@ -44171,6 +44373,53 @@
                       "properties": {
                         "alias": {
                           "type": "string"
+                        },
+                        "aws_role": {
+                          "description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "oidc_audience": {
+                              "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_issuer": {
+                              "description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_subject": {
+                              "description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "role_arn": {
+                              "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+                              "type": "string",
+                              "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+                              "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                            },
+                            "role_session_name": {
+                              "description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "sts_region": {
+                              "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+                              "type": "string",
+                              "example": "us-east-1",
+                              "pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+                            }
+                          },
+                          "required": [
+                            "role_arn",
+                            "sts_region",
+                            "oidc_issuer",
+                            "oidc_audience",
+                            "oidc_subject",
+                            "role_session_name"
+                          ]
                         },
                         "default_config": {
                           "type": "boolean"
@@ -44387,6 +44636,53 @@
                       "properties": {
                         "alias": {
                           "type": "string"
+                        },
+                        "aws_role": {
+                          "description": "The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "oidc_audience": {
+                              "description": "Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_issuer": {
+                              "description": "Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "oidc_subject": {
+                              "description": "AI Gateway's identity at the issuer. The trust policy requires it as `sub`.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "role_arn": {
+                              "description": "ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.",
+                              "type": "string",
+                              "example": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+                              "pattern": "^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]{1,512}$"
+                            },
+                            "role_session_name": {
+                              "description": "Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.",
+                              "type": "string",
+                              "x-stainless-terraform-configurability": "computed"
+                            },
+                            "sts_region": {
+                              "description": "AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.",
+                              "type": "string",
+                              "example": "us-east-1",
+                              "pattern": "^[a-z]{2}(?:-[a-z]+)+-\\d{1,2}$"
+                            }
+                          },
+                          "required": [
+                            "role_arn",
+                            "sts_region",
+                            "oidc_issuer",
+                            "oidc_audience",
+                            "oidc_subject",
+                            "role_session_name"
+                          ]
                         },
                         "default_config": {
                           "type": "boolean"
@@ -54963,6 +55259,32 @@
                             "type": "number",
                             "nullable": true
                           },
+                          "search_for_agents": {
+                            "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none.",
+                            "type": "object",
+                            "additionalProperties": true,
+                            "nullable": true,
+                            "properties": {
+                              "hostname": {
+                                "description": "Hostname served by Search for Agents.",
+                                "type": "string"
+                              },
+                              "zone_id": {
+                                "description": "Zone ID of the hostname.",
+                                "type": "string"
+                              },
+                              "zone_name": {
+                                "description": "Name of the zone that owns the hostname.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "zone_id",
+                              "zone_name",
+                              "hostname"
+                            ],
+                            "x-stainless-terraform-configurability": "computed_optional"
+                          },
                           "source": {
                             "type": "string",
                             "nullable": true
@@ -55257,7 +55579,8 @@
                           "modified_at",
                           "modified_by",
                           "last_activity",
-                          "namespace"
+                          "namespace",
+                          "search_for_agents"
                         ],
                         "type": "object"
                       }
@@ -55855,6 +56178,32 @@
                     "type": "number",
                     "maximum": 1,
                     "minimum": 0,
+                    "x-auditable": true,
+                    "x-stainless-terraform-configurability": "computed_optional"
+                  },
+                  "search_for_agents": {
+                    "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "hostname": {
+                        "description": "Canonical DNS hostname served by Search for Agents.",
+                        "type": "string"
+                      },
+                      "zone_id": {
+                        "description": "Zone ID of the hostname.",
+                        "type": "string"
+                      },
+                      "zone_name": {
+                        "description": "Name of the zone that owns the hostname.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "zone_id",
+                      "zone_name",
+                      "hostname"
+                    ],
                     "x-auditable": true,
                     "x-stainless-terraform-configurability": "computed_optional"
                   },
@@ -56673,6 +57022,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -56990,6 +57366,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -57819,6 +58196,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -58136,6 +58540,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -58796,6 +59201,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -59113,6 +59545,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -59674,6 +60107,32 @@
                     "type": "number",
                     "maximum": 1,
                     "minimum": 0,
+                    "x-auditable": true,
+                    "x-stainless-terraform-configurability": "computed_optional"
+                  },
+                  "search_for_agents": {
+                    "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "hostname": {
+                        "description": "Canonical DNS hostname served by Search for Agents.",
+                        "type": "string"
+                      },
+                      "zone_id": {
+                        "description": "Zone ID of the hostname.",
+                        "type": "string"
+                      },
+                      "zone_name": {
+                        "description": "Name of the zone that owns the hostname.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "zone_id",
+                      "zone_name",
+                      "hostname"
+                    ],
                     "x-auditable": true,
                     "x-stainless-terraform-configurability": "computed_optional"
                   },
@@ -60503,6 +60962,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -60820,6 +61306,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -65749,6 +66236,32 @@
                             "type": "number",
                             "nullable": true
                           },
+                          "search_for_agents": {
+                            "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none.",
+                            "type": "object",
+                            "additionalProperties": true,
+                            "nullable": true,
+                            "properties": {
+                              "hostname": {
+                                "description": "Hostname served by Search for Agents.",
+                                "type": "string"
+                              },
+                              "zone_id": {
+                                "description": "Zone ID of the hostname.",
+                                "type": "string"
+                              },
+                              "zone_name": {
+                                "description": "Name of the zone that owns the hostname.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "zone_id",
+                              "zone_name",
+                              "hostname"
+                            ],
+                            "x-stainless-terraform-configurability": "computed_optional"
+                          },
                           "source": {
                             "type": "string",
                             "nullable": true
@@ -66043,7 +66556,8 @@
                           "modified_at",
                           "modified_by",
                           "last_activity",
-                          "namespace"
+                          "namespace",
+                          "search_for_agents"
                         ],
                         "type": "object"
                       }
@@ -66656,6 +67170,32 @@
                     "type": "number",
                     "maximum": 1,
                     "minimum": 0,
+                    "x-auditable": true,
+                    "x-stainless-terraform-configurability": "computed_optional"
+                  },
+                  "search_for_agents": {
+                    "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "hostname": {
+                        "description": "Canonical DNS hostname served by Search for Agents.",
+                        "type": "string"
+                      },
+                      "zone_id": {
+                        "description": "Zone ID of the hostname.",
+                        "type": "string"
+                      },
+                      "zone_name": {
+                        "description": "Name of the zone that owns the hostname.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "zone_id",
+                      "zone_name",
+                      "hostname"
+                    ],
                     "x-auditable": true,
                     "x-stainless-terraform-configurability": "computed_optional"
                   },
@@ -67474,6 +68014,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -67791,6 +68358,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -68650,6 +69218,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -68967,6 +69562,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -69647,6 +70243,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -69964,6 +70587,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -70844,6 +71468,32 @@
                     "x-auditable": true,
                     "x-stainless-terraform-configurability": "computed_optional"
                   },
+                  "search_for_agents": {
+                    "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "hostname": {
+                        "description": "Canonical DNS hostname served by Search for Agents.",
+                        "type": "string"
+                      },
+                      "zone_id": {
+                        "description": "Zone ID of the hostname.",
+                        "type": "string"
+                      },
+                      "zone_name": {
+                        "description": "Name of the zone that owns the hostname.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "zone_id",
+                      "zone_name",
+                      "hostname"
+                    ],
+                    "x-auditable": true,
+                    "x-stainless-terraform-configurability": "computed_optional"
+                  },
                   "source": {
                     "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                     "type": "string",
@@ -71670,6 +72320,33 @@
                           "x-auditable": true,
                           "x-stainless-terraform-configurability": "computed_optional"
                         },
+                        "search_for_agents": {
+                          "description": "Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.",
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true,
+                          "properties": {
+                            "hostname": {
+                              "description": "Hostname served by Search for Agents.",
+                              "type": "string"
+                            },
+                            "zone_id": {
+                              "description": "Zone ID of the hostname.",
+                              "type": "string"
+                            },
+                            "zone_name": {
+                              "description": "Name of the zone that owns the hostname.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zone_id",
+                            "zone_name",
+                            "hostname"
+                          ],
+                          "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed_optional"
+                        },
                         "source": {
                           "description": "The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.",
                           "type": "string",
@@ -71987,6 +72664,7 @@
                       },
                       "required": [
                         "id",
+                        "search_for_agents",
                         "created_at",
                         "modified_at"
                       ]
@@ -89982,7 +90660,10 @@
             "in": "query",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "x-auditable": false,
+              "x-forge-sensitive": true,
+              "x-sensitive": true
             }
           }
         ],
@@ -90077,7 +90758,10 @@
             "in": "query",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "x-auditable": false,
+              "x-forge-sensitive": true,
+              "x-sensitive": true
             }
           }
         ],
@@ -93406,6 +94090,107 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the daily UTC quota window resets.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error.",
             "content": {
@@ -96048,6 +96833,107 @@
           },
           "409": {
             "description": "Operation conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the daily UTC quota window resets.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -100595,6 +101481,107 @@
               }
             }
           },
+          "429": {
+            "description": "Too many requests.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the daily UTC quota window resets.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error.",
             "content": {
@@ -101626,6 +102613,107 @@
           },
           "422": {
             "description": "Unprocessable entity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the daily UTC quota window resets.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -105882,6 +106970,107 @@
           },
           "409": {
             "description": "Operation conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 1
+                    },
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "code": {
+                            "type": "integer",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991
+                          },
+                          "documentation_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "object",
+                            "properties": {
+                              "pointer": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "result": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "success",
+                    "errors",
+                    "messages"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the daily UTC quota window resets.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -118852,7 +120041,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -119950,7 +121139,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -121243,7 +122432,7 @@
                         ]
                       },
                       "waitForTimeout": {
-                        "description": "Waits for a specified timeout before continuing.",
+                        "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                         "type": "number",
                         "maximum": 120000
                       }
@@ -125903,7 +127092,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -127001,7 +128190,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -128086,7 +129275,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -129321,7 +130510,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -130783,7 +131972,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -132037,7 +133226,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -132493,11 +133682,33 @@
           "required": true,
           "content": {
             "application/json": {
+              "examples": {
+                "cdp": {
+                  "summary": "CDP (no library)",
+                  "value": {
+                    "code": "async ({ send }) => (await send(\"Runtime.evaluate\", { expression: \"document.title\", returnByValue: true })).result.value"
+                  }
+                },
+                "playwright": {
+                  "summary": "Playwright",
+                  "value": {
+                    "code": "async ({ page }) => await page.title()",
+                    "library": "playwright"
+                  }
+                },
+                "puppeteer": {
+                  "summary": "Puppeteer",
+                  "value": {
+                    "code": "async ({ page }) => await page.title()",
+                    "library": "puppeteer"
+                  }
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {
                   "code": {
-                    "description": "Function body executed against the selected library's runner.",
+                    "description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.",
                     "type": "string"
                   },
                   "library": {
@@ -133136,11 +134347,33 @@
           "required": true,
           "content": {
             "application/json": {
+              "examples": {
+                "cdp": {
+                  "summary": "CDP (no library)",
+                  "value": {
+                    "code": "async ({ send }) => (await send(\"Runtime.evaluate\", { expression: \"document.title\", returnByValue: true })).result.value"
+                  }
+                },
+                "playwright": {
+                  "summary": "Playwright",
+                  "value": {
+                    "code": "async ({ page }) => await page.title()",
+                    "library": "playwright"
+                  }
+                },
+                "puppeteer": {
+                  "summary": "Puppeteer",
+                  "value": {
+                    "code": "async ({ page }) => await page.title()",
+                    "library": "puppeteer"
+                  }
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {
                   "code": {
-                    "description": "Function body executed against the selected library's runner.",
+                    "description": "A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.",
                     "type": "string"
                   },
                   "library": {
@@ -134579,7 +135812,7 @@
                     ]
                   },
                   "waitForTimeout": {
-                    "description": "Waits for a specified timeout before continuing.",
+                    "description": "Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
                     "type": "number",
                     "maximum": 120000
                   }
@@ -139146,14 +140379,11 @@
           "Cloudflare Tunnel Write",
           "Cloudflare Tunnel Read"
         ],
-        "x-fern-audiences": [
-          "sdk"
-        ],
         "x-fern-availability": "generally-available",
-        "x-fern-sdk-group-name": "tunnel",
+        "x-fern-sdk-group-name": "tunnels",
         "x-fern-sdk-method-name": "list",
         "x-forge-availability": "generally-available",
-        "x-forge-group-name": "tunnel",
+        "x-forge-group-name": "tunnels",
         "x-forge-method-name": "list",
         "x-forge-oauth-scopes": [
           "teams-connector-cloudflared.read",
@@ -141782,7 +143012,7 @@
             "name": "searchBranches",
             "in": "query",
             "schema": {
-              "description": "JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.",
+              "description": "JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.",
               "type": "array",
               "items": {
                 "items": {
@@ -142944,7 +144174,7 @@
                     "maxItems": 10
                   },
                   "searchBranches": {
-                    "description": "OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.",
+                    "description": "OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.",
                     "type": "array",
                     "items": {
                       "items": {
@@ -157737,6 +158967,11 @@
                         "deprecated": true,
                         "nullable": true
                       },
+                      "display_json": {
+                        "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Null when unset.",
+                        "type": "string",
+                        "nullable": true
+                      },
                       "id": {
                         "description": "Unique identifier for the saved query",
                         "type": "integer"
@@ -157891,6 +159126,11 @@
                     "default": false,
                     "deprecated": true
                   },
+                  "display_json": {
+                    "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes).",
+                    "type": "string",
+                    "nullable": true
+                  },
                   "name": {
                     "description": "Unique name for the saved query",
                     "type": "string"
@@ -157948,6 +159188,11 @@
                       "description": "Deprecated: saved-query alerting and rules were removed. Always null.",
                       "type": "integer",
                       "deprecated": true,
+                      "nullable": true
+                    },
+                    "display_json": {
+                      "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Null when unset.",
+                      "type": "string",
                       "nullable": true
                     },
                     "id": {
@@ -158213,6 +159458,11 @@
                       "deprecated": true,
                       "nullable": true
                     },
+                    "display_json": {
+                      "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Null when unset.",
+                      "type": "string",
+                      "nullable": true
+                    },
                     "id": {
                       "description": "Unique identifier for the saved query",
                       "type": "integer"
@@ -158368,6 +159618,11 @@
                     "type": "boolean",
                     "deprecated": true
                   },
+                  "display_json": {
+                    "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it.",
+                    "type": "string",
+                    "nullable": true
+                  },
                   "name": {
                     "description": "Unique name for the saved query",
                     "type": "string"
@@ -158420,6 +159675,11 @@
                       "description": "Deprecated: saved-query alerting and rules were removed. Always null.",
                       "type": "integer",
                       "deprecated": true,
+                      "nullable": true
+                    },
+                    "display_json": {
+                      "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Null when unset.",
+                      "type": "string",
                       "nullable": true
                     },
                     "id": {
@@ -158613,6 +159873,11 @@
                     "type": "boolean",
                     "deprecated": true
                   },
+                  "display_json": {
+                    "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it.",
+                    "type": "string",
+                    "nullable": true
+                  },
                   "name": {
                     "description": "Unique name for the saved query",
                     "type": "string"
@@ -158665,6 +159930,11 @@
                       "description": "Deprecated: saved-query alerting and rules were removed. Always null.",
                       "type": "integer",
                       "deprecated": true,
+                      "nullable": true
+                    },
+                    "display_json": {
+                      "description": "Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {\"version\":1,\"charts\":[\"top:ATTACKER\",\"time:ATTACKER:APT%2028\"]}. At most 16 KB (16,384 bytes). Null when unset.",
+                      "type": "string",
                       "nullable": true
                     },
                     "id": {
@@ -182829,7 +184099,7 @@
                     ]
                   },
                   "dataset_scope": {
-                    "description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
+                    "description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -185864,7 +187134,7 @@
       "post": {
         "operationId": "post_PirResolve",
         "summary": "Resolve structured PIR answers without saving",
-        "description": "Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.",
+        "description": "Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.",
         "parameters": [
           {
             "name": "account_id",
@@ -186219,7 +187489,7 @@
                     "type": "boolean"
                   },
                   "dataset_scope": {
-                    "description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
+                    "description": "`default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -212161,7 +213431,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/cws_TenantNodeBody"
+                "$ref": "#/components/schemas/cws_TenantNodeUpdateBody"
               }
             }
           }
@@ -356301,6 +357571,11 @@
         "responses": {
           "200": {
             "description": "Get tags for single resource response.",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/resource-tagging_etag"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -356394,6 +357669,11 @@
         "responses": {
           "200": {
             "description": "Set tags response.",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/resource-tagging_etag"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -360557,10 +361837,10 @@
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "tunnels",
-        "x-fern-sdk-method-name": "list",
+        "x-fern-sdk-method-name": "list-all",
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "tunnels",
-        "x-forge-method-name": "list",
+        "x-forge-method-name": "list-all",
         "x-forge-oauth-scopes": [
           "teams-connector-cloudflared.read",
           "teams-connectors.read",
@@ -376669,8 +377949,8 @@
     "/accounts/{account_id}/warp_connector/{tunnel_id}/configurations": {
       "get": {
         "operationId": "cloudflare-tunnel-configuration-get-warp-connector-configuration",
-        "summary": "Get Mesh node HA configuration",
-        "description": "Gets the high-availability configuration for a Mesh node.",
+        "summary": "Get Mesh node configuration",
+        "description": "Gets the configuration for a Mesh node.",
         "parameters": [
           {
             "name": "account_id",
@@ -376691,7 +377971,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Get Mesh node HA configuration response",
+            "description": "Get Mesh node configuration response",
             "content": {
               "application/json": {
                 "schema": {
@@ -376701,7 +377981,7 @@
             }
           },
           "4XX": {
-            "description": "Get Mesh node HA configuration response failure",
+            "description": "Get Mesh node configuration response failure",
             "content": {
               "application/json": {
                 "schema": {
@@ -376747,8 +378027,8 @@
       },
       "put": {
         "operationId": "cloudflare-tunnel-configuration-update-warp-connector-configuration",
-        "summary": "Update Mesh node HA configuration",
-        "description": "Adds or updates the high-availability configuration for a Mesh node.",
+        "summary": "Update Mesh node configuration",
+        "description": "Adds or updates the configuration for a Mesh node.",
         "parameters": [
           {
             "name": "account_id",
@@ -376779,7 +378059,7 @@
         },
         "responses": {
           "200": {
-            "description": "Update Mesh node HA configuration response",
+            "description": "Update Mesh node configuration response",
             "content": {
               "application/json": {
                 "schema": {
@@ -376789,7 +378069,7 @@
             }
           },
           "4XX": {
-            "description": "Update Mesh node HA configuration response failure",
+            "description": "Update Mesh node configuration response failure",
             "content": {
               "application/json": {
                 "schema": {
@@ -376820,10 +378100,10 @@
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "mesh.nodes.configurations",
-        "x-fern-sdk-method-name": "update",
+        "x-fern-sdk-method-name": "replace",
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "mesh.nodes.configurations",
-        "x-forge-method-name": "update",
+        "x-forge-method-name": "replace",
         "x-forge-oauth-scopes": [
           "teams-connector-warp.write",
           "teams-connectors.write"
@@ -395818,7 +397098,7 @@
                     "x-forge-property-name": "preview"
                   },
                   "granularity": {
-                    "description": "Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity.",
+                    "description": "Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).",
                     "type": "number"
                   },
                   "ignoreSeries": {
@@ -398194,7 +399474,7 @@
                     "x-forge-property-name": "preview"
                   },
                   "granularity": {
-                    "description": "Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity.",
+                    "description": "Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).",
                     "type": "number"
                   },
                   "ignoreSeries": {
@@ -425007,7 +426287,7 @@
       "get": {
         "operationId": "Organizations_getAccounts",
         "summary": "List organization accounts",
-        "description": "Retrieve the accounts immediately attached to a specific organization. Accounts\nattached to sub-organizations are not included. Use `page_token` and `page_size` for cursor\npagination. The default response uses Account fields;\n`Accept: application/json; legacy=true` requests the LegacyAccount representation.",
+        "description": "Retrieve the accounts attached to a specific organization. By default only accounts\nimmediately attached to the organization are returned and accounts attached to\nsub-organizations are not included. Set `include_descendants=true` to also return the\naccounts attached to every sub-organization below it, at any depth. Each account\ncarries `parent_organization_id`. Use `page_token` and `page_size` for cursor\npagination. The default response uses Account fields;\n`Accept: application/json; legacy=true` requests the LegacyAccount representation.",
         "parameters": [
           {
             "name": "Accept",
@@ -425156,6 +426436,16 @@
             "schema": {
               "type": "boolean",
               "default": true
+            },
+            "explode": false
+          },
+          {
+            "name": "include_descendants",
+            "in": "query",
+            "description": "When true, returns the accounts attached to the organization and to every\nsub-organization below it, at any depth. Use `parent_organization_id` on each\naccount to see where it is attached. Only active sub-organizations contribute\naccounts: the accounts attached directly to a deleted sub-organization are omitted,\neven with `status=deleted`, but active sub-organizations below it are still\nincluded. Page tokens from a subtree listing (`true`) cannot be used in a direct\nlisting (`false` or omitted), or the reverse. Does not apply to\n`GET /tenants/{tenant_id}/accounts`. Defaults to false.",
+            "schema": {
+              "type": "boolean",
+              "default": false
             },
             "explode": false
           },
@@ -426363,7 +427653,7 @@
       "post": {
         "operationId": "Members_create",
         "summary": "Create organization member",
-        "description": "Create a membership that grants access to a specific Organization.",
+        "description": "Create a membership that grants access to a specific Organization.\n\nOn HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:\n\n- `EMAIL_REQUIRED`: supply an email.\n- `EMAIL_INVALID`: correct the email address.\n- `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.\n- `SELF_INVITE`: remove the inviter's own address.\n- `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.\n\n`EMAIL_DUPLICATED_IN_REQUEST` applies only to batch creation. When present,\n`errors[].source.pointer` identifies the affected request field. For this operation, `/user/email`\nis relative to the `member` object. Callers must tolerate absent and unfamiliar reasons and use the\nhuman-readable `message` for guidance.\n\nExample response for an invalid email:\n\n```json\n{\n  \"success\": false,\n  \"errors\": [{\n    \"code\": 1425,\n    \"message\": \"Invalid member creation request: Email is not valid: not an email address\",\n    \"reason\": \"EMAIL_INVALID\",\n    \"source\": {\"pointer\": \"/user/email\"}\n  }],\n  \"messages\": [],\n  \"result\": null\n}\n```",
         "parameters": [
           {
             "name": "organization_id",
@@ -426430,7 +427720,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/organizations_V4ErrorResponse"
+                  "$ref": "#/components/schemas/organizations_MemberCreateErrorResponse"
                 }
               }
             }
@@ -426670,7 +427960,7 @@
       "post": {
         "operationId": "Members_batchCreate",
         "summary": "Batch create organization members",
-        "description": "Batch create multiple memberships that grant access to a specific Organization.",
+        "description": "Create multiple memberships in one organization.\n\nOn HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:\n\n- `EMAIL_REQUIRED`: supply an email.\n- `EMAIL_INVALID`: correct the email address.\n- `EMAIL_DUPLICATED_IN_REQUEST`: the same email string appears more than once (case-sensitive); remove the repeated entry.\n- `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.\n- `SELF_INVITE`: remove the inviter's own address.\n- `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.\n\nWhen present, `errors[].source.pointer` identifies the affected request field.\n`/members/1/user/email`, for example, identifies the second submitted email address. Indices are\nzero-based. Callers must tolerate absent and unfamiliar reasons and use the human-readable `message`\nfor guidance.\n\nIf any entry fails validation, no invitations are sent. Correct or remove the indicated entries, then\nresubmit the batch to invite the remaining users. One rejection can report multiple validation errors:\n\n```json\n{\n  \"success\": false,\n  \"errors\": [\n    {\n      \"code\": 1425,\n      \"message\": \"Invalid member creation request: Cannot invite self to organizations\",\n      \"reason\": \"SELF_INVITE\",\n      \"source\": {\"pointer\": \"/members/0/user/email\"}\n    },\n    {\n      \"code\": 1425,\n      \"message\": \"Invalid member creation request: No active user with email address of \\\"nobody@example.com\\\"\",\n      \"reason\": \"NO_ACTIVE_USER_FOR_EMAIL\",\n      \"source\": {\"pointer\": \"/members/1/user/email\"}\n    }\n  ],\n  \"messages\": [],\n  \"result\": null\n}\n```",
         "parameters": [
           {
             "name": "organization_id",
@@ -426740,7 +428030,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/organizations_V4ErrorResponse"
+                  "$ref": "#/components/schemas/organizations_MemberCreateErrorResponse"
                 }
               }
             }
@@ -567710,7 +569000,7 @@
       "get": {
         "operationId": "Tenants_listAccounts",
         "summary": "List tenant accounts",
-        "description": "Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account\nresponse shape. Use `GET /organizations/{organization_id}/accounts` to list only accounts\nimmediately attached to a specific Organization using the modern Account response shape.\nUse `page_token` and `page_size` for cursor pagination.",
+        "description": "Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account\nresponse shape. Use `GET /organizations/{organization_id}/accounts` to list accounts\nimmediately attached to a specific Organization (or, with `include_descendants=true`,\nattached anywhere in its subtree) using the modern Account response shape.\n`include_descendants` does not apply to this endpoint.\nUse `page_token` and `page_size` for cursor pagination.",
         "parameters": [
           {
             "name": "tenant_id",
@@ -636537,6 +637827,11 @@
         "responses": {
           "200": {
             "description": "Get tags for single resource response.",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/resource-tagging_etag"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -636630,6 +637925,11 @@
         "responses": {
           "200": {
             "description": "Set tags response.",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/resource-tagging_etag"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -654666,6 +655966,11 @@
         "responses": {
           "200": {
             "description": "Get tags for single resource response.",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/resource-tagging_etag"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -654763,6 +656068,11 @@
         "responses": {
           "200": {
             "description": "Set tags response.",
+            "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/resource-tagging_etag"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -688524,14 +689834,6 @@
         "x-auditable": true,
         "x-stainless-terraform-configurability": "computed_optional"
       },
-      "bot-management_ai_bots_migration_opt_out": {
-        "description": "Temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
-        "type": "boolean",
-        "example": false,
-        "default": false,
-        "x-auditable": true,
-        "x-stainless-terraform-configurability": "computed_optional"
-      },
       "bot-management_ai_bots_protection": {
         "description": "Enable rule to block AI Scrapers and Crawlers.",
         "type": "string",
@@ -688674,9 +689976,6 @@
             "properties": {
               "ai_agents": {
                 "$ref": "#/components/schemas/bot-management_ai_agents"
-              },
-              "ai_bots_migration_opt_out": {
-                "$ref": "#/components/schemas/bot-management_ai_bots_migration_opt_out"
               },
               "ai_bots_protection": {
                 "$ref": "#/components/schemas/bot-management_ai_bots_protection"
@@ -695158,6 +696457,9 @@
               }
             ]
           },
+          "last_termination": {
+            "$ref": "#/components/schemas/cc_ContainerInstanceTermination"
+          },
           "location": {
             "$ref": "#/components/schemas/cc_ContainerInstanceLocation"
           },
@@ -695264,6 +696566,62 @@
           "unhealthy",
           "inactive",
           "unknown"
+        ]
+      },
+      "cc_ContainerInstanceTermination": {
+        "description": "The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable.",
+        "type": "object",
+        "properties": {
+          "exit_code": {
+            "description": "The reported process exit code. Omitted when unknown.",
+            "type": "integer"
+          },
+          "last_signal": {
+            "description": "The last successful caller signal request. This does not establish that the signal caused termination.",
+            "type": "object",
+            "properties": {
+              "requested_at": {
+                "$ref": "#/components/schemas/cc_ISO8601Timestamp"
+              },
+              "signal": {
+                "type": "integer",
+                "maximum": 64,
+                "minimum": 1
+              }
+            },
+            "required": [
+              "signal",
+              "requested_at"
+            ]
+          },
+          "placement_id": {
+            "type": "string"
+          },
+          "requested_stop_reason": {
+            "description": "The runtime stop reason requested by the host, before compatibility mapping.",
+            "type": "string"
+          },
+          "runtime_reason": {
+            "description": "The runtime's reported stop reason, when available.",
+            "type": "string"
+          },
+          "shutdown_signal": {
+            "description": "The signal received by the launcher when shutdown_trigger is launcher_signal.",
+            "type": "integer",
+            "maximum": 64,
+            "minimum": 1
+          },
+          "shutdown_trigger": {
+            "description": "The observed request that initiated runtime shutdown, when known.",
+            "type": "string"
+          },
+          "stopped_at": {
+            "$ref": "#/components/schemas/cc_ISO8601Timestamp"
+          }
+        },
+        "required": [
+          "placement_id",
+          "stopped_at"
         ]
       },
       "cc_ContainersAccountRegistryToken": {
@@ -700183,6 +701541,14 @@
                   }
                 }
               },
+              "event_source": {
+                "description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+                "type": "string",
+                "enum": [
+                  "operational",
+                  "analytics"
+                ]
+              },
               "mode": {
                 "type": "string",
                 "enum": [
@@ -700300,6 +701666,14 @@
           {
             "additionalProperties": false,
             "properties": {
+              "event_source": {
+                "description": "The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.",
+                "type": "string",
+                "enum": [
+                  "operational",
+                  "analytics"
+                ]
+              },
               "mode": {
                 "type": "string",
                 "enum": [
@@ -709426,6 +710800,38 @@
           },
           "parent": {
             "description": "Native ID of this node's parent. Required for non-root nodes and omitted for the root. The parent must be in the same structure and able to contain this node kind.",
+            "type": "string",
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "node_kind",
+          "native_id"
+        ]
+      },
+      "cws_TenantNodeUpdateBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Full replacement display name.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "native_id": {
+            "description": "Cloud-native identifier. Must match the existing immutable value.",
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1
+          },
+          "node_kind": {
+            "description": "Position in the tree. Must match the existing immutable value.",
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1
+          },
+          "parent": {
+            "description": "Full replacement parent native ID; omit for the root.",
             "type": "string",
             "maxLength": 255
           }
@@ -736375,7 +737781,7 @@
             "x-stainless-terraform-configurability": "computed_optional"
           },
           "type": {
-            "description": "the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.",
+            "description": "The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created.",
             "example": "standard",
             "default": "standard",
             "allOf": [
@@ -736383,8 +737789,6 @@
                 "$ref": "#/components/schemas/iam_account-type"
               }
             ],
-            "deprecated": true,
-            "x-stainless-deprecation-message": "The 'type' field should no longer be set through the API.",
             "x-stainless-terraform-configurability": "computed_optional"
           },
           "unit": {
@@ -765247,6 +766651,11 @@
             "type": "string",
             "nullable": true
           },
+          "parent_organization_id": {
+            "description": "ID of the organization the account is directly attached to. Not included in the\nLegacyAccount representation.",
+            "type": "string",
+            "example": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
+          },
           "provisioning_mode": {
             "type": "string",
             "enum": [
@@ -765697,7 +767106,7 @@
             }
           },
           "policies": {
-            "description": "Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.",
+            "description": "Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/organizations_MemberPolicy"
@@ -765728,6 +767137,70 @@
           "meta",
           "create_time",
           "update_time"
+        ]
+      },
+      "organizations_MemberCreateError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/organizations_MemberCreateErrorSource"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "organizations_MemberCreateErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/organizations_MemberCreateError"
+            }
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/organizations_V4Message"
+            }
+          },
+          "result": {
+            "type": "object",
+            "nullable": true
+          },
+          "success": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "errors",
+          "messages"
+        ]
+      },
+      "organizations_MemberCreateErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pointer"
         ]
       },
       "organizations_MemberID": {
@@ -816198,6 +817671,10 @@
           },
           "ha_mode": {
             "$ref": "#/components/schemas/tunnel_mesh_ha_mode"
+          },
+          "nat_mode": {
+            "description": "Whether source NAT is enabled. If omitted, the existing value is left unchanged.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -816230,6 +817707,10 @@
           "ha_mode": {
             "$ref": "#/components/schemas/tunnel_mesh_ha_mode"
           },
+          "nat_mode": {
+            "description": "Whether source NAT is enabled.",
+            "type": "boolean"
+          },
           "tunnel_id": {
             "$ref": "#/components/schemas/tunnel_tunnel_id-2"
           },
@@ -816241,6 +817722,7 @@
           "tunnel_id",
           "configuration_version",
           "ha_mode",
+          "nat_mode",
           "created_at"
         ]
       },
@@ -825410,7 +826892,7 @@
             "type": "boolean"
           },
           "granularity": {
-            "description": "Number of time-series buckets used for the query. Higher values produce more detailed series data.",
+            "description": "Time-series bucket size in milliseconds used for the query.",
             "type": "number"
           },
           "id": {
@@ -826580,32 +828062,6 @@
             "description": "Observability settings for the Preview.",
             "type": "object",
             "properties": {
-              "agents": {
-                "description": "Agents observability settings for the Preview.",
-                "type": "object",
-                "nullable": true,
-                "properties": {
-                  "enabled": {
-                    "description": "Whether Agents observability is enabled for the Preview.",
-                    "type": "boolean",
-                    "default": false,
-                    "x-auditable": true
-                  },
-                  "head_sampling_rate": {
-                    "description": "The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).",
-                    "type": "number",
-                    "example": 1,
-                    "default": 1,
-                    "x-auditable": true
-                  },
-                  "persist": {
-                    "description": "Whether Agents observability data is persisted for the Preview.",
-                    "type": "boolean",
-                    "default": true,
-                    "x-auditable": true
-                  }
-                }
-              },
               "enabled": {
                 "description": "Whether observability is enabled for the Preview.",
                 "type": "boolean",
@@ -827530,32 +828986,6 @@
             "description": "Observability settings for the Worker.",
             "type": "object",
             "properties": {
-              "agents": {
-                "description": "Agents observability settings for the Worker.",
-                "type": "object",
-                "nullable": true,
-                "properties": {
-                  "enabled": {
-                    "description": "Whether Agents observability is enabled for the Worker.",
-                    "type": "boolean",
-                    "default": false,
-                    "x-auditable": true
-                  },
-                  "head_sampling_rate": {
-                    "description": "The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).",
-                    "type": "number",
-                    "example": 1,
-                    "default": 1,
-                    "x-auditable": true
-                  },
-                  "persist": {
-                    "description": "Whether Agents observability data is persisted for the Worker.",
-                    "type": "boolean",
-                    "default": true,
-                    "x-auditable": true
-                  }
-                }
-              },
               "enabled": {
                 "description": "Whether observability is enabled for the Worker.",
                 "type": "boolean",
@@ -831399,32 +832829,6 @@
         "description": "Observability settings for the Worker.",
         "type": "object",
         "properties": {
-          "agents": {
-            "description": "Agents observability settings for the Worker.",
-            "type": "object",
-            "nullable": true,
-            "properties": {
-              "enabled": {
-                "description": "Whether Agents observability is enabled for the Worker.",
-                "type": "boolean",
-                "default": false,
-                "x-auditable": true
-              },
-              "head_sampling_rate": {
-                "description": "The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).",
-                "type": "number",
-                "example": 1,
-                "default": 1,
-                "x-auditable": true
-              },
-              "persist": {
-                "description": "Whether Agents observability data is persisted for the Worker.",
-                "type": "boolean",
-                "default": true,
-                "x-auditable": true
-              }
-            }
-          },
           "enabled": {
             "description": "Whether observability is enabled for the Worker.",
             "type": "boolean",
@@ -831548,33 +832952,6 @@
         "description": "Observability settings for the Worker.",
         "type": "object",
         "properties": {
-          "agents": {
-            "description": "Agents observability settings for the Worker.",
-            "type": "object",
-            "nullable": true,
-            "properties": {
-              "enabled": {
-                "description": "Whether Agents observability is enabled for the Worker.",
-                "type": "boolean",
-                "example": true,
-                "x-auditable": true
-              },
-              "head_sampling_rate": {
-                "description": "The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.",
-                "type": "number",
-                "example": 0.1,
-                "nullable": true,
-                "x-auditable": true
-              },
-              "persist": {
-                "description": "Whether Agents observability data is persisted for the Worker.",
-                "type": "boolean",
-                "example": true,
-                "default": true,
-                "x-auditable": true
-              }
-            }
-          },
           "enabled": {
             "description": "Whether observability is enabled for the Worker.",
             "type": "boolean",
@@ -835269,7 +836646,6 @@
         "type": "object",
         "properties": {
           "errors": {
-            "type": "object",
             "example": [
               {
                 "code": 7003,
@@ -835281,16 +836657,10 @@
                 "$ref": "#/components/schemas/zero-trust-gateway_messages"
               }
             ],
-            "minLength": 1
+            "minItems": 1
           },
           "messages": {
-            "type": "object",
-            "example": [],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/zero-trust-gateway_messages"
-              }
-            ]
+            "$ref": "#/components/schemas/zero-trust-gateway_messages"
           },
           "result": {
             "type": "object",
@@ -846437,6 +847807,12 @@
         "schema": {
           "type": "string",
           "example": "\"3\""
+        }
+      },
+      "resource-tagging_etag": {
+        "description": "Quoted entity tag for the resource's current tags, equal to the `etag`\nfield in the result wrapped in double quotes (for example `\"v1:abc123\"`).\nSend it unchanged in `If-Match` on a later write.\n",
+        "schema": {
+          "type": "string"
         }
       },
       "security-center_collectionTotal": {
