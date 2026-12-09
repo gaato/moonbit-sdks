@@ -33507,6 +33507,7 @@ pub(all) enum DependabotAlertReachabilityReason {
   ReachableVulnerableFunctionCalled
   UnreachableVulnerableFunctionNotCalled
   PotentiallyReachableUnresolvedDynamicCall
+  PotentiallyReachableVulnerabilityNotReviewable
   UnknownValue(String)
 }
 pub fn DependabotAlertReachabilityReason::equal(Self, Self) -> Bool
@@ -33856,6 +33857,7 @@ pub(all) enum DependabotAlertWithRepositoryReachabilityReason {
   ReachableVulnerableFunctionCalled
   UnreachableVulnerableFunctionNotCalled
   PotentiallyReachableUnresolvedDynamicCall
+  PotentiallyReachableVulnerabilityNotReviewable
   UnknownValue(String)
 }
 pub fn DependabotAlertWithRepositoryReachabilityReason::equal(Self, Self) -> Bool
