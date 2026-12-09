@@ -13430,6 +13430,7 @@ pub(all) enum DependabotAlertWithRepositoryReachabilityReason {
   ReachableVulnerableFunctionCalled
   UnreachableVulnerableFunctionNotCalled
   PotentiallyReachableUnresolvedDynamicCall
+  PotentiallyReachableVulnerabilityNotReviewable
   UnknownValue(String)
 }
 
@@ -13481,6 +13482,8 @@ pub impl ToJson for DependabotAlertWithRepositoryReachabilityReason with fn to_j
       "unreachable_vulnerable_function_not_called"
     DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableUnresolvedDynamicCall =>
       "potentially_reachable_unresolved_dynamic_call"
+    DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable =>
+      "potentially_reachable_vulnerability_not_reviewable"
     DependabotAlertWithRepositoryReachabilityReason::UnknownValue(raw) => raw
   }
   @json.Json::Json(raw)
@@ -13552,6 +13555,10 @@ pub impl @json.FromJson for DependabotAlertWithRepositoryReachabilityReason with
         "potentially_reachable_unresolved_dynamic_call" =>
           Option::Some(
             DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableUnresolvedDynamicCall,
+          )
+        "potentially_reachable_vulnerability_not_reviewable" =>
+          Option::Some(
+            DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable,
           )
         _ => Option::None
       }
@@ -76100,6 +76107,7 @@ pub(all) enum DependabotAlertReachabilityReason {
   ReachableVulnerableFunctionCalled
   UnreachableVulnerableFunctionNotCalled
   PotentiallyReachableUnresolvedDynamicCall
+  PotentiallyReachableVulnerabilityNotReviewable
   UnknownValue(String)
 }
 
@@ -76142,6 +76150,8 @@ pub impl ToJson for DependabotAlertReachabilityReason with fn to_json(self) {
       "unreachable_vulnerable_function_not_called"
     DependabotAlertReachabilityReason::PotentiallyReachableUnresolvedDynamicCall =>
       "potentially_reachable_unresolved_dynamic_call"
+    DependabotAlertReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable =>
+      "potentially_reachable_vulnerability_not_reviewable"
     DependabotAlertReachabilityReason::UnknownValue(raw) => raw
   }
   @json.Json::Json(raw)
@@ -76210,6 +76220,10 @@ pub impl @json.FromJson for DependabotAlertReachabilityReason with fn from_json(
         "potentially_reachable_unresolved_dynamic_call" =>
           Option::Some(
             DependabotAlertReachabilityReason::PotentiallyReachableUnresolvedDynamicCall,
+          )
+        "potentially_reachable_vulnerability_not_reviewable" =>
+          Option::Some(
+            DependabotAlertReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable,
           )
         _ => Option::None
       }
