@@ -61,55 +61,6 @@ fn[T : @json.FromJson] decode_defaulted_field(
 
 ///|
 ///
-/// Generated representation of APIError.
-#derive(Eq, @debug.Debug)
-pub(all) struct APIError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend APIError with Eq::{equal, not_equal}
-
-///|
-pub extend APIError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a APIError with omitted optional fields absent.
-pub fn APIError::new(message~ : String, type_~ : String) -> APIError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend APIError with ToJson::{to_json}
-
-///|
-pub impl ToJson for APIError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend APIError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for APIError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
 /// Specifies who can invoke a tool. Values: direct: The model can call this tool directly. code_execution_20250825: The tool can be called from the code execution environment (v1). code_execution_20260120: The tool can be called from the code execution environment (v2 with persistence). code_execution_20260521: The tool can be called from the code execution environment (v2 with persistence).
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -5268,12 +5219,72 @@ pub impl @json.FromJson for RequestToolResultBlockContent with fn from_json(
 
 ///|
 ///
+/// The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum RequestToolResultBlockStatus {
+  Running
+  Completed
+  Failed
+  Custom(String)
+}
+
+///|
+pub extend RequestToolResultBlockStatus with Eq::{equal, not_equal}
+
+///|
+pub extend RequestToolResultBlockStatus with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend RequestToolResultBlockStatus with ToJson::{to_json}
+
+///|
+pub impl ToJson for RequestToolResultBlockStatus with fn to_json(self) {
+  let raw = match self {
+    RequestToolResultBlockStatus::Running => "running"
+    RequestToolResultBlockStatus::Completed => "completed"
+    RequestToolResultBlockStatus::Failed => "failed"
+    RequestToolResultBlockStatus::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend RequestToolResultBlockStatus with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for RequestToolResultBlockStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "running" => Option::Some(RequestToolResultBlockStatus::Running)
+        "completed" => Option::Some(RequestToolResultBlockStatus::Completed)
+        "failed" => Option::Some(RequestToolResultBlockStatus::Failed)
+        _ => Option::None
+      }
+    },
+    raw => RequestToolResultBlockStatus::Custom(raw),
+  )
+}
+
+///|
+///
 /// Generated representation of RequestToolResultBlock.
 #derive(Eq, @debug.Debug)
 pub(all) struct RequestToolResultBlock {
   cache_control : @sdkjson.Presence[RequestToolResultBlockCacheControl]
   content : RequestToolResultBlockContent?
   is_error : Bool?
+  status : RequestToolResultBlockStatus?
   tool_use_id : String
   toolset_name : @sdkjson.Presence[String]
   type_ : String
@@ -5294,12 +5305,14 @@ pub fn RequestToolResultBlock::new(
   cache_control? : RequestToolResultBlockCacheControl,
   content? : RequestToolResultBlockContent,
   is_error? : Bool,
+  status? : RequestToolResultBlockStatus,
   toolset_name? : String,
 ) -> RequestToolResultBlock {
   {
     cache_control: @sdkjson.Presence::from_option(cache_control),
     content,
     is_error,
+    status,
     tool_use_id,
     toolset_name: @sdkjson.Presence::from_option(toolset_name),
     type_,
@@ -5317,6 +5330,7 @@ pub impl ToJson for RequestToolResultBlock with fn to_json(self) {
   .presence("cache_control", self.cache_control)
   .opt("content", self.content)
   .opt("is_error", self.is_error)
+  .opt("status", self.status)
   .field("tool_use_id", self.tool_use_id)
   .presence("toolset_name", self.toolset_name)
   .field("type", self.type_)
@@ -5338,6 +5352,7 @@ pub impl @json.FromJson for RequestToolResultBlock with fn from_json(
     cache_control: @sdkjson.presence_field(obj, "cache_control", path),
     content: @sdkjson.opt_field(obj, "content", path),
     is_error: @sdkjson.opt_field(obj, "is_error", path),
+    status: @sdkjson.opt_field(obj, "status", path),
     tool_use_id: required_field(obj, "tool_use_id", path),
     toolset_name: @sdkjson.presence_field(obj, "toolset_name", path),
     type_: required_field(obj, "type", path),
@@ -7057,58 +7072,6 @@ pub impl @json.FromJson for AssistantInputMessage with fn from_json(value, path)
 
 ///|
 ///
-/// Generated representation of AuthenticationError.
-#derive(Eq, @debug.Debug)
-pub(all) struct AuthenticationError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend AuthenticationError with Eq::{equal, not_equal}
-
-///|
-pub extend AuthenticationError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a AuthenticationError with omitted optional fields absent.
-pub fn AuthenticationError::new(
-  message~ : String,
-  type_~ : String,
-) -> AuthenticationError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend AuthenticationError with ToJson::{to_json}
-
-///|
-pub impl ToJson for AuthenticationError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend AuthenticationError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for AuthenticationError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
 /// The tools available after a message exceed a limit on their number or their size.
 #derive(Eq, @debug.Debug)
 pub(all) struct AvailableToolsLimitExceededErrorDetails {}
@@ -7269,55 +7232,6 @@ pub impl @json.FromJson for BashTool20250124 with fn from_json(value, path) {
     defer_loading: @sdkjson.opt_field(obj, "defer_loading", path),
     input_examples: @sdkjson.opt_field(obj, "input_examples", path),
     strict: @sdkjson.opt_field(obj, "strict", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated representation of BillingError.
-#derive(Eq, @debug.Debug)
-pub(all) struct BillingError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend BillingError with Eq::{equal, not_equal}
-
-///|
-pub extend BillingError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a BillingError with omitted optional fields absent.
-pub fn BillingError::new(message~ : String, type_~ : String) -> BillingError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend BillingError with ToJson::{to_json}
-
-///|
-pub impl ToJson for BillingError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend BillingError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for BillingError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
     type_: required_field(obj, "type", path),
   }
 }
@@ -20643,6 +20557,115 @@ pub impl @json.FromJson for ToolSearchToolRegex20251119 with fn from_json(
 
 ///|
 ///
+/// Create a cache control breakpoint at this content block.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum WaitTool20261101CacheControl {
+  Ephemeral(CacheControlEphemeral)
+  Unknown(String, Json)
+}
+
+///|
+pub extend WaitTool20261101CacheControl with Eq::{equal, not_equal}
+
+///|
+pub extend WaitTool20261101CacheControl with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this tagged union as JSON.
+pub extend WaitTool20261101CacheControl with ToJson::{to_json}
+
+///|
+pub impl ToJson for WaitTool20261101CacheControl with fn to_json(self) {
+  match self {
+    WaitTool20261101CacheControl::Ephemeral(value) => @json.Json::Json(value)
+    WaitTool20261101CacheControl::Unknown(_, value) => value
+  }
+}
+
+///|
+///
+/// Decodes this tagged union from JSON.
+pub extend WaitTool20261101CacheControl with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for WaitTool20261101CacheControl with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  let tag : String = required_field(obj, "type", path)
+  match tag {
+    "ephemeral" =>
+      WaitTool20261101CacheControl::Ephemeral(@json.from_json(value, path~))
+    other => WaitTool20261101CacheControl::Unknown(other, value)
+  }
+}
+
+///|
+///
+/// The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
+#derive(Eq, @debug.Debug)
+pub(all) struct WaitTool20261101 {
+  cache_control : @sdkjson.Presence[WaitTool20261101CacheControl]
+  max_wait_seconds : Int32?
+  type_ : String
+}
+
+///|
+pub extend WaitTool20261101 with Eq::{equal, not_equal}
+
+///|
+pub extend WaitTool20261101 with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a WaitTool20261101 with omitted optional fields absent.
+pub fn WaitTool20261101::new(
+  type_~ : String,
+  cache_control? : WaitTool20261101CacheControl,
+  max_wait_seconds? : Int32,
+) -> WaitTool20261101 {
+  {
+    cache_control: @sdkjson.Presence::from_option(cache_control),
+    max_wait_seconds,
+    type_,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend WaitTool20261101 with ToJson::{to_json}
+
+///|
+pub impl ToJson for WaitTool20261101 with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .presence("cache_control", self.cache_control)
+  .opt("max_wait_seconds", self.max_wait_seconds)
+  .field("name", "wait")
+  .field("type", self.type_)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend WaitTool20261101 with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for WaitTool20261101 with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    cache_control: @sdkjson.presence_field(obj, "cache_control", path),
+    max_wait_seconds: @sdkjson.opt_field(obj, "max_wait_seconds", path),
+    type_: required_field(obj, "type", path),
+  }
+}
+
+///|
+///
 /// Generated tagged union CountMessageTokensParamsToolsItem.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -20668,6 +20691,7 @@ pub(all) enum CountMessageTokensParamsToolsItem {
   WebFetchTool20260318(WebFetchTool20260318)
   ToolSearchToolBM2520251119(ToolSearchToolBM2520251119)
   ToolSearchToolRegex20251119(ToolSearchToolRegex20251119)
+  WaitTool20261101(WaitTool20261101)
   Unknown(String, Json)
 }
 
@@ -20725,6 +20749,8 @@ pub impl ToJson for CountMessageTokensParamsToolsItem with fn to_json(self) {
     CountMessageTokensParamsToolsItem::ToolSearchToolBM2520251119(value) =>
       @json.Json::Json(value)
     CountMessageTokensParamsToolsItem::ToolSearchToolRegex20251119(value) =>
+      @json.Json::Json(value)
+    CountMessageTokensParamsToolsItem::WaitTool20261101(value) =>
       @json.Json::Json(value)
     CountMessageTokensParamsToolsItem::Unknown(_, value) => value
   }
@@ -20835,6 +20861,10 @@ pub impl @json.FromJson for CountMessageTokensParamsToolsItem with fn from_json(
       )
     "tool_search_tool_regex" =>
       CountMessageTokensParamsToolsItem::ToolSearchToolRegex20251119(
+        @json.from_json(value, path~),
+      )
+    "wait_20261101" =>
+      CountMessageTokensParamsToolsItem::WaitTool20261101(
         @json.from_json(value, path~),
       )
     other => CountMessageTokensParamsToolsItem::Unknown(other, value)
@@ -21309,6 +21339,7 @@ pub(all) enum CreateMessageParamsToolsItem {
   WebFetchTool20260318(WebFetchTool20260318)
   ToolSearchToolBM2520251119(ToolSearchToolBM2520251119)
   ToolSearchToolRegex20251119(ToolSearchToolRegex20251119)
+  WaitTool20261101(WaitTool20261101)
   Unknown(String, Json)
 }
 
@@ -21366,6 +21397,8 @@ pub impl ToJson for CreateMessageParamsToolsItem with fn to_json(self) {
     CreateMessageParamsToolsItem::ToolSearchToolBM2520251119(value) =>
       @json.Json::Json(value)
     CreateMessageParamsToolsItem::ToolSearchToolRegex20251119(value) =>
+      @json.Json::Json(value)
+    CreateMessageParamsToolsItem::WaitTool20261101(value) =>
       @json.Json::Json(value)
     CreateMessageParamsToolsItem::Unknown(_, value) => value
   }
@@ -21476,6 +21509,10 @@ pub impl @json.FromJson for CreateMessageParamsToolsItem with fn from_json(
       )
     "tool_search_tool_regex" =>
       CreateMessageParamsToolsItem::ToolSearchToolRegex20251119(
+        @json.from_json(value, path~),
+      )
+    "wait_20261101" =>
+      CreateMessageParamsToolsItem::WaitTool20261101(
         @json.from_json(value, path~),
       )
     other => CreateMessageParamsToolsItem::Unknown(other, value)
@@ -21661,6 +21698,46 @@ pub impl @json.FromJson for Diagnostics with fn from_json(value, path) {
 
 ///|
 ///
+/// The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+#derive(Eq, @debug.Debug)
+pub(all) struct DocumentTextLimitExceededErrorDetails {}
+
+///|
+pub extend DocumentTextLimitExceededErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend DocumentTextLimitExceededErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend DocumentTextLimitExceededErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for DocumentTextLimitExceededErrorDetails with fn to_json(_self) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "document_text_limit_exceeded")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend DocumentTextLimitExceededErrorDetails with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for DocumentTextLimitExceededErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  DocumentTextLimitExceededErrorDetails::{ }
+}
+
+///|
+///
 /// Effort (reasoning_effort) capability details.
 #derive(Eq, @debug.Debug)
 pub(all) struct EffortCapability {
@@ -21769,447 +21846,6 @@ pub impl @json.FromJson for EnforcedSpendLimitReachedErrorDetails with fn from_j
 
 ///|
 ///
-/// Generated representation of InvalidRequestError.
-#derive(Eq, @debug.Debug)
-pub(all) struct InvalidRequestError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend InvalidRequestError with Eq::{equal, not_equal}
-
-///|
-pub extend InvalidRequestError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a InvalidRequestError with omitted optional fields absent.
-pub fn InvalidRequestError::new(
-  message~ : String,
-  type_~ : String,
-) -> InvalidRequestError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend InvalidRequestError with ToJson::{to_json}
-
-///|
-pub impl ToJson for InvalidRequestError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend InvalidRequestError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for InvalidRequestError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated representation of NotFoundError.
-#derive(Eq, @debug.Debug)
-pub(all) struct NotFoundError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend NotFoundError with Eq::{equal, not_equal}
-
-///|
-pub extend NotFoundError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a NotFoundError with omitted optional fields absent.
-pub fn NotFoundError::new(message~ : String, type_~ : String) -> NotFoundError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend NotFoundError with ToJson::{to_json}
-
-///|
-pub impl ToJson for NotFoundError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend NotFoundError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for NotFoundError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated representation of OverloadedError.
-#derive(Eq, @debug.Debug)
-pub(all) struct OverloadedError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend OverloadedError with Eq::{equal, not_equal}
-
-///|
-pub extend OverloadedError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a OverloadedError with omitted optional fields absent.
-pub fn OverloadedError::new(
-  message~ : String,
-  type_~ : String,
-) -> OverloadedError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend OverloadedError with ToJson::{to_json}
-
-///|
-pub impl ToJson for OverloadedError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend OverloadedError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for OverloadedError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated representation of PermissionError.
-#derive(Eq, @debug.Debug)
-pub(all) struct PermissionError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend PermissionError with Eq::{equal, not_equal}
-
-///|
-pub extend PermissionError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a PermissionError with omitted optional fields absent.
-pub fn PermissionError::new(
-  message~ : String,
-  type_~ : String,
-) -> PermissionError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend PermissionError with ToJson::{to_json}
-
-///|
-pub impl ToJson for PermissionError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend PermissionError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for PermissionError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated representation of RateLimitError.
-#derive(Eq, @debug.Debug)
-pub(all) struct RateLimitError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend RateLimitError with Eq::{equal, not_equal}
-
-///|
-pub extend RateLimitError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a RateLimitError with omitted optional fields absent.
-pub fn RateLimitError::new(
-  message~ : String,
-  type_~ : String,
-) -> RateLimitError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend RateLimitError with ToJson::{to_json}
-
-///|
-pub impl ToJson for RateLimitError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend RateLimitError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for RateLimitError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated representation of GatewayTimeoutError.
-#derive(Eq, @debug.Debug)
-pub(all) struct GatewayTimeoutError {
-  message : String
-  type_ : String
-}
-
-///|
-pub extend GatewayTimeoutError with Eq::{equal, not_equal}
-
-///|
-pub extend GatewayTimeoutError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a GatewayTimeoutError with omitted optional fields absent.
-pub fn GatewayTimeoutError::new(
-  message~ : String,
-  type_~ : String,
-) -> GatewayTimeoutError {
-  { message, type_, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend GatewayTimeoutError with ToJson::{to_json}
-
-///|
-pub impl ToJson for GatewayTimeoutError with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("message", self.message)
-  .field("type", self.type_)
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend GatewayTimeoutError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for GatewayTimeoutError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    message: required_field(obj, "message", path),
-    type_: required_field(obj, "type", path),
-  }
-}
-
-///|
-///
-/// Generated tagged union ErrorResponseError.
-#derive(Eq, @debug.Debug)
-#non_exhaustive
-pub(all) enum ErrorResponseError {
-  ApiError(APIError)
-  AuthenticationError(AuthenticationError)
-  BillingError(BillingError)
-  InvalidRequestError(InvalidRequestError)
-  NotFoundError(NotFoundError)
-  OverloadedError(OverloadedError)
-  PermissionError(PermissionError)
-  RateLimitError(RateLimitError)
-  TimeoutError(GatewayTimeoutError)
-  Unknown(String, Json)
-}
-
-///|
-pub extend ErrorResponseError with Eq::{equal, not_equal}
-
-///|
-pub extend ErrorResponseError with @debug.Debug::{to_repr}
-
-///|
-///
-/// Encodes this tagged union as JSON.
-pub extend ErrorResponseError with ToJson::{to_json}
-
-///|
-pub impl ToJson for ErrorResponseError with fn to_json(self) {
-  match self {
-    ErrorResponseError::ApiError(value) => @json.Json::Json(value)
-    ErrorResponseError::AuthenticationError(value) => @json.Json::Json(value)
-    ErrorResponseError::BillingError(value) => @json.Json::Json(value)
-    ErrorResponseError::InvalidRequestError(value) => @json.Json::Json(value)
-    ErrorResponseError::NotFoundError(value) => @json.Json::Json(value)
-    ErrorResponseError::OverloadedError(value) => @json.Json::Json(value)
-    ErrorResponseError::PermissionError(value) => @json.Json::Json(value)
-    ErrorResponseError::RateLimitError(value) => @json.Json::Json(value)
-    ErrorResponseError::TimeoutError(value) => @json.Json::Json(value)
-    ErrorResponseError::Unknown(_, value) => value
-  }
-}
-
-///|
-///
-/// Decodes this tagged union from JSON.
-pub extend ErrorResponseError with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ErrorResponseError with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  let tag : String = required_field(obj, "type", path)
-  match tag {
-    "api_error" => ErrorResponseError::ApiError(@json.from_json(value, path~))
-    "authentication_error" =>
-      ErrorResponseError::AuthenticationError(@json.from_json(value, path~))
-    "billing_error" =>
-      ErrorResponseError::BillingError(@json.from_json(value, path~))
-    "invalid_request_error" =>
-      ErrorResponseError::InvalidRequestError(@json.from_json(value, path~))
-    "not_found_error" =>
-      ErrorResponseError::NotFoundError(@json.from_json(value, path~))
-    "overloaded_error" =>
-      ErrorResponseError::OverloadedError(@json.from_json(value, path~))
-    "permission_error" =>
-      ErrorResponseError::PermissionError(@json.from_json(value, path~))
-    "rate_limit_error" =>
-      ErrorResponseError::RateLimitError(@json.from_json(value, path~))
-    "timeout_error" =>
-      ErrorResponseError::TimeoutError(@json.from_json(value, path~))
-    other => ErrorResponseError::Unknown(other, value)
-  }
-}
-
-///|
-///
-/// Generated representation of ErrorResponse.
-#derive(Eq, @debug.Debug)
-pub(all) struct ErrorResponse {
-  error : ErrorResponseError
-  request_id : String?
-}
-
-///|
-pub extend ErrorResponse with Eq::{equal, not_equal}
-
-///|
-pub extend ErrorResponse with @debug.Debug::{to_repr}
-
-///|
-///
-/// Creates a ErrorResponse with omitted optional fields absent.
-pub fn ErrorResponse::new(
-  error~ : ErrorResponseError,
-  request_id? : String,
-) -> ErrorResponse {
-  { error, request_id, }
-}
-
-///|
-///
-/// Encodes this value as JSON.
-pub extend ErrorResponse with ToJson::{to_json}
-
-///|
-pub impl ToJson for ErrorResponse with fn to_json(self) {
-  @sdkjson.ObjBuilder::new()
-  .field("error", self.error)
-  .presence(
-    "request_id",
-    nullable_presence(self.request_id.map(value => value)),
-  )
-  .field("type", "error")
-  .build()
-}
-
-///|
-///
-/// Decodes this value from JSON.
-pub extend ErrorResponse with @json.FromJson::{from_json}
-
-///|
-pub impl @json.FromJson for ErrorResponse with fn from_json(value, path) {
-  let obj = @sdkjson.expect_object(value, path)
-  {
-    error: required_field(obj, "error", path),
-    request_id: decode_nullable_field(obj, "request_id", path),
-  }
-}
-
-///|
-///
 /// The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 #derive(Eq, @debug.Debug)
 pub(all) struct ImageDimensionsTooLargeErrorDetails {
@@ -22262,6 +21898,82 @@ pub impl @json.FromJson for ImageDimensionsTooLargeErrorDetails with fn from_jso
     max_side_length_pixels: required_field(obj, "max_side_length_pixels", path),
     paths: required_field(obj, "paths", path),
   }
+}
+
+///|
+///
+/// The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+#derive(Eq, @debug.Debug)
+pub(all) struct InferenceGeoRequiredErrorDetails {}
+
+///|
+pub extend InferenceGeoRequiredErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend InferenceGeoRequiredErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend InferenceGeoRequiredErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for InferenceGeoRequiredErrorDetails with fn to_json(_self) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "inference_geo_required")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend InferenceGeoRequiredErrorDetails with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for InferenceGeoRequiredErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  InferenceGeoRequiredErrorDetails::{ }
+}
+
+///|
+///
+/// The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+#derive(Eq, @debug.Debug)
+pub(all) struct LinkedBillingRequiredErrorDetails {}
+
+///|
+pub extend LinkedBillingRequiredErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend LinkedBillingRequiredErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend LinkedBillingRequiredErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for LinkedBillingRequiredErrorDetails with fn to_json(_self) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "linked_billing_required")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend LinkedBillingRequiredErrorDetails with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for LinkedBillingRequiredErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  LinkedBillingRequiredErrorDetails::{ }
 }
 
 ///|
@@ -22535,6 +22247,7 @@ pub impl @json.FromJson for ThinkingCapability with fn from_json(value, path) {
 /// Model capability information.
 #derive(Eq, @debug.Debug)
 pub(all) struct ModelCapabilities {
+  async_tools : CapabilitySupport
   batch : CapabilitySupport
   citations : CapabilitySupport
   code_execution : CapabilitySupport
@@ -22557,6 +22270,7 @@ pub extend ModelCapabilities with @debug.Debug::{to_repr}
 ///
 /// Creates a ModelCapabilities with omitted optional fields absent.
 pub fn ModelCapabilities::new(
+  async_tools~ : CapabilitySupport,
   batch~ : CapabilitySupport,
   citations~ : CapabilitySupport,
   code_execution~ : CapabilitySupport,
@@ -22569,6 +22283,7 @@ pub fn ModelCapabilities::new(
   thinking~ : ThinkingCapability,
 ) -> ModelCapabilities {
   {
+    async_tools,
     batch,
     citations,
     code_execution,
@@ -22590,6 +22305,7 @@ pub extend ModelCapabilities with ToJson::{to_json}
 ///|
 pub impl ToJson for ModelCapabilities with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
+  .field("async_tools", self.async_tools)
   .field("batch", self.batch)
   .field("citations", self.citations)
   .field("code_execution", self.code_execution)
@@ -22612,6 +22328,7 @@ pub extend ModelCapabilities with @json.FromJson::{from_json}
 pub impl @json.FromJson for ModelCapabilities with fn from_json(value, path) {
   let obj = @sdkjson.expect_object(value, path)
   {
+    async_tools: required_field(obj, "async_tools", path),
     batch: required_field(obj, "batch", path),
     citations: required_field(obj, "citations", path),
     code_execution: required_field(obj, "code_execution", path),
@@ -22916,6 +22633,106 @@ pub impl @json.FromJson for ListResponseModelInfo with fn from_json(value, path)
 
 ///|
 ///
+/// One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+#derive(Eq, @debug.Debug)
+pub(all) struct MediaDownloadFailedErrorDetails {
+  paths : Array[String]
+}
+
+///|
+pub extend MediaDownloadFailedErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend MediaDownloadFailedErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a MediaDownloadFailedErrorDetails with omitted optional fields absent.
+pub fn MediaDownloadFailedErrorDetails::new(
+  paths~ : Array[String],
+) -> MediaDownloadFailedErrorDetails {
+  { paths, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend MediaDownloadFailedErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for MediaDownloadFailedErrorDetails with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "media_download_failed")
+  .field("paths", self.paths)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend MediaDownloadFailedErrorDetails with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for MediaDownloadFailedErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { paths: required_field(obj, "paths", path), }
+}
+
+///|
+///
+/// The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+#derive(Eq, @debug.Debug)
+pub(all) struct MediaProcessingFailedErrorDetails {
+  paths : Array[String]
+}
+
+///|
+pub extend MediaProcessingFailedErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend MediaProcessingFailedErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a MediaProcessingFailedErrorDetails with omitted optional fields absent.
+pub fn MediaProcessingFailedErrorDetails::new(
+  paths~ : Array[String],
+) -> MediaProcessingFailedErrorDetails {
+  { paths, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend MediaProcessingFailedErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for MediaProcessingFailedErrorDetails with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "media_processing_failed")
+  .field("paths", self.paths)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend MediaProcessingFailedErrorDetails with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for MediaProcessingFailedErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { paths: required_field(obj, "paths", path), }
+}
+
+///|
+///
 /// Generated string enum StopReason.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -22994,6 +22811,7 @@ pub(all) enum RefusalCategory {
   FrontierLlm
   ReasoningExtraction
   GeneralHarms
+  Cryptanalysis
   Unknown(String)
 }
 
@@ -23016,6 +22834,7 @@ pub impl ToJson for RefusalCategory with fn to_json(self) {
     RefusalCategory::FrontierLlm => "frontier_llm"
     RefusalCategory::ReasoningExtraction => "reasoning_extraction"
     RefusalCategory::GeneralHarms => "general_harms"
+    RefusalCategory::Cryptanalysis => "cryptanalysis"
     RefusalCategory::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
@@ -23039,6 +22858,7 @@ pub impl @json.FromJson for RefusalCategory with fn from_json(value, path) {
         "reasoning_extraction" =>
           Option::Some(RefusalCategory::ReasoningExtraction)
         "general_harms" => Option::Some(RefusalCategory::GeneralHarms)
+        "cryptanalysis" => Option::Some(RefusalCategory::Cryptanalysis)
         _ => Option::None
       }
     },
@@ -24137,6 +23957,53 @@ pub impl @json.FromJson for RequestBodyTooLargeAfterDecodingErrorDetails with fn
 
 ///|
 ///
+/// The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+#derive(Eq, @debug.Debug)
+pub(all) struct RequestJsonValuesLimitExceededErrorDetails {}
+
+///|
+pub extend RequestJsonValuesLimitExceededErrorDetails with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend RequestJsonValuesLimitExceededErrorDetails with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend RequestJsonValuesLimitExceededErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for RequestJsonValuesLimitExceededErrorDetails with fn to_json(
+  _self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "request_json_values_limit_exceeded")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend RequestJsonValuesLimitExceededErrorDetails with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for RequestJsonValuesLimitExceededErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  RequestJsonValuesLimitExceededErrorDetails::{ }
+}
+
+///|
+///
 /// A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
 #derive(Eq, @debug.Debug)
 pub(all) struct SkillReadBlockedUndecryptableErrorDetails {}
@@ -24181,7 +24048,7 @@ pub impl @json.FromJson for SkillReadBlockedUndecryptableErrorDetails with fn fr
 
 ///|
 ///
-/// This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+/// This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 #derive(Eq, @debug.Debug)
 pub(all) struct StorageNotReadyErrorDetails {}
 
