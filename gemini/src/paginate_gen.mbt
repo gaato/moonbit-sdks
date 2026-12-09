@@ -131,10 +131,10 @@ pub fn[T : @json.FromJson] Gemini::paginate(
 /// Pages files_list, building the first request from the operation parameters.
 pub fn Gemini::list_files_pages(
   self : Gemini,
-  page_size? : Int32,
   page_token? : String,
+  page_size? : Int32,
 ) -> @client.Paginator[@gen.File, Failure] {
-  let first = @gen.files_list_request(page_size?, page_token?)
+  let first = @gen.files_list_request(page_token?, page_size?)
   self.paginate(
     first,
     kind=PageKind::Cursor("pageToken"),
