@@ -8520,7 +8520,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-8"
+                  "$ref": "#/components/schemas/access_response_collection-7"
                 }
               }
             }
@@ -9256,7 +9256,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-9"
+                  "$ref": "#/components/schemas/access_response_collection-8"
                 }
               }
             }
@@ -9742,7 +9742,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-9"
+                  "$ref": "#/components/schemas/access_response_collection-8"
                 }
               }
             }
@@ -10128,7 +10128,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-17"
+                  "$ref": "#/components/schemas/access_response_collection-16"
                 }
               }
             }
@@ -10205,7 +10205,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-15"
+                  "$ref": "#/components/schemas/access_response_collection-14"
                 }
               }
             }
@@ -11173,7 +11173,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-11"
+                  "$ref": "#/components/schemas/access_response_collection-10"
                 }
               }
             }
@@ -11616,10 +11616,74 @@
       }
     },
     "/accounts/{account_id}/access/gateway_ca": {
+      "delete": {
+        "operationId": "access-gateway-ca-delete-an-SSH-ca",
+        "summary": "Delete the SSH Certificate Authority (CA)",
+        "description": "Deletes the account's SSH Certificate Authority (CA). Succeeds, with an empty `id`, if the account has none.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/access_identifier"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Delete the SSH Certificate Authority (CA) response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/access_id_response"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Delete the SSH Certificate Authority (CA) response failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/access_api-response-common-failure"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          },
+          {
+            "api_email": [],
+            "api_key": []
+          }
+        ],
+        "tags": [
+          "Gateway CA"
+        ],
+        "x-api-token-group": [
+          "Access: SSH Auditing Write",
+          "Zero Trust Write"
+        ],
+        "x-fern-availability": "generally-available",
+        "x-fern-sdk-group-name": "zero-trust.access.infrastructure.ssh-ca",
+        "x-fern-sdk-method-name": "delete",
+        "x-forge-availability": "generally-available",
+        "x-forge-group-name": "zero-trust.access.infrastructure.ssh-ca",
+        "x-forge-method-name": "delete",
+        "x-forge-oauth-scopes": [
+          "access-ssh-auditing.write",
+          "teams.write"
+        ],
+        "x-forge-require-confirmation": "This deletes the account's SSH CA. SSH targets that trust it stop accepting Access for Infrastructure connections until a new CA is created and its public key is deployed to them."
+      },
       "get": {
         "operationId": "access-gateway-ca-list-SSH-ca",
-        "summary": "List SSH Certificate Authorities (CA)",
-        "description": "Lists SSH Certificate Authorities (CA).",
+        "summary": "Get the SSH Certificate Authority (CA)",
+        "description": "Gets the account's SSH Certificate Authority (CA). An account has at most one. Returns 404 with error code 12112 if the account has none.",
         "parameters": [
           {
             "name": "account_id",
@@ -11632,17 +11696,17 @@
         ],
         "responses": {
           "200": {
-            "description": "List SSH Certificate Authorities (CA) response",
+            "description": "Get the SSH Certificate Authority (CA) response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-7"
+                  "$ref": "#/components/schemas/access_single_response-8"
                 }
               }
             }
           },
           "4XX": {
-            "description": "List SSH Certificate Authorities (CA) response failure",
+            "description": "Get the SSH Certificate Authority (CA) response failure",
             "content": {
               "application/json": {
                 "schema": {
@@ -11672,10 +11736,10 @@
         ],
         "x-fern-availability": "generally-available",
         "x-fern-sdk-group-name": "zero-trust.access.infrastructure.ssh-ca",
-        "x-fern-sdk-method-name": "list",
+        "x-fern-sdk-method-name": "get",
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "zero-trust.access.infrastructure.ssh-ca",
-        "x-forge-method-name": "list",
+        "x-forge-method-name": "get",
         "x-forge-oauth-scopes": [
           "access-ssh-auditing.read",
           "access-ssh-auditing.write",
@@ -11686,7 +11750,7 @@
       "post": {
         "operationId": "access-gateway-ca-add-an-SSH-ca",
         "summary": "Add a new SSH Certificate Authority (CA)",
-        "description": "Adds a new SSH Certificate Authority (CA).",
+        "description": "Adds a new SSH Certificate Authority (CA). An account has at most one. Returns 409 with error code 12114 if the account already has one.",
         "parameters": [
           {
             "name": "account_id",
@@ -11741,79 +11805,6 @@
         "x-forge-availability": "generally-available",
         "x-forge-group-name": "zero-trust.access.infrastructure.ssh-ca",
         "x-forge-method-name": "create",
-        "x-forge-oauth-scopes": [
-          "access-ssh-auditing.write",
-          "teams.write"
-        ]
-      }
-    },
-    "/accounts/{account_id}/access/gateway_ca/{certificate_id}": {
-      "delete": {
-        "operationId": "access-gateway-ca-delete-an-SSH-ca",
-        "summary": "Delete an SSH Certificate Authority (CA)",
-        "description": "Deletes an SSH Certificate Authority.",
-        "parameters": [
-          {
-            "name": "certificate_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/access_uuid"
-            }
-          },
-          {
-            "name": "account_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/access_identifier"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Delete an SSH Certificate Authority (CA) response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/access_id_response"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "description": "Delete an SSH Certificate Authority (CA) response failure",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/access_api-response-common-failure"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "api_token": []
-          },
-          {
-            "api_email": [],
-            "api_key": []
-          }
-        ],
-        "tags": [
-          "Gateway CA"
-        ],
-        "x-api-token-group": [
-          "Access: SSH Auditing Write",
-          "Zero Trust Write"
-        ],
-        "x-fern-availability": "generally-available",
-        "x-fern-sdk-group-name": "zero-trust.access.infrastructure.ssh-ca",
-        "x-fern-sdk-method-name": "delete",
-        "x-forge-availability": "generally-available",
-        "x-forge-group-name": "zero-trust.access.infrastructure.ssh-ca",
-        "x-forge-method-name": "delete",
         "x-forge-oauth-scopes": [
           "access-ssh-auditing.write",
           "teams.write"
@@ -14125,7 +14116,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-12"
+                  "$ref": "#/components/schemas/access_response_collection-11"
                 }
               }
             }
@@ -14239,7 +14230,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-13"
+                  "$ref": "#/components/schemas/access_response_collection-12"
                 }
               }
             }
@@ -15334,7 +15325,7 @@
       "delete": {
         "operationId": "zero-trust-organization-delete-trust-settings",
         "summary": "Delete Zero Trust organization trust settings",
-        "description": "Resets the trust settings for your Zero Trust organization.",
+        "description": "Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
         "parameters": [
           {
             "name": "account_id",
@@ -15399,7 +15390,7 @@
       "get": {
         "operationId": "zero-trust-organization-get-trust-settings",
         "summary": "Get Zero Trust organization trust settings",
-        "description": "Returns the trust settings for your Zero Trust organization.",
+        "description": "Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
         "parameters": [
           {
             "name": "account_id",
@@ -15474,7 +15465,7 @@
       "patch": {
         "operationId": "zero-trust-organization-update-trust-settings",
         "summary": "Update Zero Trust organization trust settings",
-        "description": "Updates the trust settings for your Zero Trust organization.",
+        "description": "Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
         "parameters": [
           {
             "name": "account_id",
@@ -15557,7 +15548,7 @@
       "put": {
         "operationId": "zero-trust-organization-replace-trust-settings",
         "summary": "Replace Zero Trust organization trust settings",
-        "description": "Replaces the trust settings for your Zero Trust organization.",
+        "description": "Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.",
         "parameters": [
           {
             "name": "account_id",
@@ -15676,7 +15667,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-10"
+                  "$ref": "#/components/schemas/access_response_collection-9"
                 }
               }
             }
@@ -16671,7 +16662,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-14"
+                  "$ref": "#/components/schemas/access_response_collection-13"
                 }
               }
             }
@@ -17346,7 +17337,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-16"
+                  "$ref": "#/components/schemas/access_response_collection-15"
                 }
               }
             }
@@ -18527,7 +18518,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-25"
+                  "$ref": "#/components/schemas/access_response_collection-24"
                 }
               }
             }
@@ -32571,6 +32562,7 @@
                             "items": {
                               "properties": {
                                 "authorization": {
+                                  "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                                   "type": "string",
                                   "maxLength": 256
                                 },
@@ -32654,13 +32646,19 @@
                             "x-auditable": true
                           },
                           "secret_name_format": {
-                            "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+                            "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
                             "type": "string",
                             "enum": [
                               "id",
                               "internal_id"
                             ],
                             "x-auditable": true,
+                            "x-stainless-terraform-configurability": "computed"
+                          },
+                          "secret_name_prefix": {
+                            "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
+                            "type": "string",
+                            "readOnly": true,
                             "x-stainless-terraform-configurability": "computed"
                           },
                           "spend_limits": {
@@ -33395,6 +33393,7 @@
                     "items": {
                       "properties": {
                         "authorization": {
+                          "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                           "type": "string",
                           "maxLength": 256
                         },
@@ -33476,6 +33475,16 @@
                     "minimum": 1,
                     "nullable": true,
                     "x-auditable": true
+                  },
+                  "secret_name_format": {
+                    "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
+                    "type": "string",
+                    "enum": [
+                      "id",
+                      "internal_id"
+                    ],
+                    "x-auditable": true,
+                    "x-stainless-terraform-configurability": "computed"
                   },
                   "spend_limits": {
                     "type": "object",
@@ -34130,6 +34139,7 @@
                           "items": {
                             "properties": {
                               "authorization": {
+                                "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                                 "type": "string",
                                 "maxLength": 256
                               },
@@ -34213,13 +34223,19 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed"
+                        },
+                        "secret_name_prefix": {
+                          "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
+                          "type": "string",
+                          "readOnly": true,
                           "x-stainless-terraform-configurability": "computed"
                         },
                         "spend_limits": {
@@ -43619,6 +43635,7 @@
                             "format": "date-time"
                           },
                           "provider_slug": {
+                            "description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
                             "type": "string"
                           },
                           "rate_limit": {
@@ -43630,6 +43647,12 @@
                           },
                           "secret_id": {
                             "type": "string"
+                          },
+                          "secret_name": {
+                            "description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+                            "type": "string",
+                            "readOnly": true,
+                            "x-stainless-terraform-configurability": "computed"
                           },
                           "secret_preview": {
                             "type": "string"
@@ -43836,6 +43859,7 @@
                         "type": "boolean"
                       },
                       "provider_slug": {
+                        "description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
                         "type": "string"
                       },
                       "rate_limit": {
@@ -43846,7 +43870,7 @@
                         "default": 60
                       },
                       "secret": {
-                        "description": "Provider API key to store in the Secrets Store configured on the gateway.",
+                        "description": "Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name.",
                         "type": "string",
                         "x-auditable": false,
                         "x-forge-sensitive": true,
@@ -43957,6 +43981,7 @@
                           "format": "date-time"
                         },
                         "provider_slug": {
+                          "description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
                           "type": "string"
                         },
                         "rate_limit": {
@@ -43968,6 +43993,12 @@
                         },
                         "secret_id": {
                           "type": "string"
+                        },
+                        "secret_name": {
+                          "description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+                          "type": "string",
+                          "readOnly": true,
+                          "x-stainless-terraform-configurability": "computed"
                         },
                         "secret_preview": {
                           "type": "string"
@@ -44207,6 +44238,7 @@
                           "format": "date-time"
                         },
                         "provider_slug": {
+                          "description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
                           "type": "string"
                         },
                         "rate_limit": {
@@ -44218,6 +44250,12 @@
                         },
                         "secret_id": {
                           "type": "string"
+                        },
+                        "secret_name": {
+                          "description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+                          "type": "string",
+                          "readOnly": true,
+                          "x-stainless-terraform-configurability": "computed"
                         },
                         "secret_preview": {
                           "type": "string"
@@ -44448,6 +44486,7 @@
                           "format": "date-time"
                         },
                         "provider_slug": {
+                          "description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
                           "type": "string"
                         },
                         "rate_limit": {
@@ -44459,6 +44498,12 @@
                         },
                         "secret_id": {
                           "type": "string"
+                        },
+                        "secret_name": {
+                          "description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+                          "type": "string",
+                          "readOnly": true,
+                          "x-stainless-terraform-configurability": "computed"
                         },
                         "secret_preview": {
                           "type": "string"
@@ -44711,6 +44756,7 @@
                           "format": "date-time"
                         },
                         "provider_slug": {
+                          "description": "The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.",
                           "type": "string"
                         },
                         "rate_limit": {
@@ -44722,6 +44768,12 @@
                         },
                         "secret_id": {
                           "type": "string"
+                        },
+                        "secret_name": {
+                          "description": "The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.",
+                          "type": "string",
+                          "readOnly": true,
+                          "x-stainless-terraform-configurability": "computed"
                         },
                         "secret_preview": {
                           "type": "string"
@@ -51419,6 +51471,7 @@
                           "items": {
                             "properties": {
                               "authorization": {
+                                "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                                 "type": "string",
                                 "maxLength": 256
                               },
@@ -51502,13 +51555,19 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed"
+                        },
+                        "secret_name_prefix": {
+                          "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
+                          "type": "string",
+                          "readOnly": true,
                           "x-stainless-terraform-configurability": "computed"
                         },
                         "spend_limits": {
@@ -52336,6 +52395,7 @@
                           "items": {
                             "properties": {
                               "authorization": {
+                                "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                                 "type": "string",
                                 "maxLength": 256
                               },
@@ -52419,13 +52479,19 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed"
+                        },
+                        "secret_name_prefix": {
+                          "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
+                          "type": "string",
+                          "readOnly": true,
                           "x-stainless-terraform-configurability": "computed"
                         },
                         "spend_limits": {
@@ -53204,6 +53270,7 @@
                     "items": {
                       "properties": {
                         "authorization": {
+                          "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                           "type": "string",
                           "maxLength": 256
                         },
@@ -53937,6 +54004,7 @@
                           "items": {
                             "properties": {
                               "authorization": {
+                                "description": "Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.",
                                 "type": "string",
                                 "maxLength": 256
                               },
@@ -54020,13 +54088,19 @@
                           "x-auditable": true
                         },
                         "secret_name_format": {
-                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.",
+                          "description": "The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.",
                           "type": "string",
                           "enum": [
                             "id",
                             "internal_id"
                           ],
                           "x-auditable": true,
+                          "x-stainless-terraform-configurability": "computed"
+                        },
+                        "secret_name_prefix": {
+                          "description": "What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.",
+                          "type": "string",
+                          "readOnly": true,
                           "x-stainless-terraform-configurability": "computed"
                         },
                         "spend_limits": {
@@ -85668,6 +85742,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -87427,6 +87504,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -87732,6 +87812,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -87869,6 +87952,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -88170,6 +88256,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -88338,6 +88427,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -88494,6 +88586,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -88655,6 +88750,9 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "code": {
+                            "type": "number"
+                          },
                           "message": {
                             "type": "string"
                           }
@@ -175992,6 +176090,45 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "daily_limit": {
+                      "description": "The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited.",
+                      "type": "object",
+                      "nullable": true,
+                      "properties": {
+                        "limit": {
+                          "description": "New matches this account can store per UTC day.",
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "minimum": 0
+                        },
+                        "reached": {
+                          "description": "True once today's limit is reached; new matches are not stored until `resets_at`.",
+                          "type": "boolean"
+                        },
+                        "remaining": {
+                          "description": "New matches the account can still store today.",
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "resets_at": {
+                          "description": "Next 00:00 UTC, when the daily count resets.",
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "used": {
+                          "description": "New matches stored so far today (UTC).",
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "limit",
+                        "used",
+                        "remaining",
+                        "reached",
+                        "resets_at"
+                      ]
+                    },
                     "matches": {
                       "type": "array",
                       "items": {
@@ -176151,7 +176288,8 @@
                   },
                   "required": [
                     "matches",
-                    "total"
+                    "total",
+                    "daily_limit"
                   ]
                 }
               }
@@ -301930,6 +302068,7 @@
                               "component_id": "common/name_integration",
                               "is_used_in_create": true,
                               "is_used_in_update": true,
+                              "is_used_in_use_case_update": false,
                               "parameters": null,
                               "type": "component"
                             },
@@ -301938,6 +302077,7 @@
                               "dynamic_content": null,
                               "is_used_in_create": true,
                               "is_used_in_update": false,
+                              "is_used_in_use_case_update": false,
                               "title": "Authorize Application",
                               "type": "oauth_redirect"
                             }
@@ -315203,6 +315343,19 @@
               "maximum": 500,
               "minimum": 1
             }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Filter queues by exact name. Repeat this parameter to match any of the supplied names.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "explode": true,
+            "style": "form"
           }
         ],
         "responses": {
@@ -337186,7 +337339,7 @@
       "get": {
         "operationId": "getResourceLibraryApplications",
         "summary": "List applications",
-        "description": "List the applications available to an account, both the applications Cloudflare\ncurates and the custom applications the account has defined.\n\nResults are paginated. Page with `cursor` so that applications added or removed\nbetween requests do not make other results repeat or go missing; `offset` paging can\nrepeat or miss results when the list changes between requests. Use `filter` and\n`search` to narrow the list, `order_by` to sort it, and `fields` to reduce each result\nto only the properties you need.\nUse `lookup` to find complete application names mentioned in a rule sentence,\nignoring case. Lookup does not correct misspellings. It ranks matches by\nrelevance and uses the same filters, fields, and pagination as listing.\n`lookup` cannot be combined with `search`.\n\nInvalid UTF-8 or a NUL character (U+0000) in any query parameter name or value\nreturns `400`.\n\nThe authenticated principal must have access to the account identified by\n`account_id`.\n",
+        "description": "List the applications available to an account, both the applications Cloudflare\ncurates and the custom applications the account has defined.\n\nResults are paginated. Page with `cursor` so that applications added or removed\nbetween requests do not make other results repeat or go missing; `offset` paging can\nrepeat or miss results when the list changes between requests. Use `filter` and\n`search` to narrow the list, `order_by` to sort it, and `fields` to reduce each result\nto only the properties you need.\nUse `lookup` to find complete application names mentioned in a rule sentence,\nignoring case. Lookup does not correct misspellings. It ranks matches by\nrelevance and uses the same filters, fields, and pagination as listing.\n`lookup` cannot be combined with `search`.\n\nInvalid UTF-8 or a NUL character (U+0000) in any query parameter name or value\nreturns `400`, and so does a query string that does not parse, such as an\nunencoded `;` or a `%` not followed by two hex digits.\n\nThe authenticated principal must have access to the account identified by\n`account_id`.\n",
         "parameters": [
           {
             "name": "account_id",
@@ -337201,7 +337354,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Filter applications using `key:value` format. Supported filter keys:\n- `name`: application name (for example, `name:HR`).\n- `id`: application ID (for example, `id:498`).\n- `human_id`: human-readable ID (for example, `human_id:HR`).\n- `hostname`: hostname or support domain (for example, `hostname:portal.example.com`).\n- `source`: application source name (for example, `source:cloudflare`).\n- `ip_subnet`: CIDR containment; returns applications where a stored subnet contains the search value (for example, `ip_subnet:10.0.1.5/32` matches `10.0.0.0/16`).\n- `category_id`: category ID (for example, `category_id:12`).\n- `category_name`: category name (for example, `category_name:HR`).\n- `supported`: supported Cloudflare product. Values: `GATEWAY`, `ACCESS`, `CASB`.\n- `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.\n- `tag`: a tag the account set on the application. `tag:vc` matches the key-only tag `vc`, and `tag:env=prod` matches the key `env` with exactly the value `prod`. The key ends at the first `=`, and matching is case-sensitive. Repeat `tag` to require several tags: an application must carry all of them. At most 25 `tag` filters. Available only to accounts with application tags enabled; for other accounts `tag` is an unknown key.\n",
+            "description": "Filter applications using `key:value` format. Supported filter keys:\n- `name`: application name (for example, `name:HR`).\n- `id`: application ID (for example, `id:498`).\n- `human_id`: human-readable ID (for example, `human_id:HR`).\n- `hostname`: hostname or support domain (for example, `hostname:portal.example.com`).\n- `source`: application source name (for example, `source:cloudflare`).\n- `ip_subnet`: CIDR containment; returns applications where a stored subnet contains the search value (for example, `ip_subnet:10.0.1.5/32` matches `10.0.0.0/16`).\n- `category_id`: category ID (for example, `category_id:12`).\n- `category_name`: category name (for example, `category_name:HR`).\n- `supported`: supported Cloudflare product. Values: `GATEWAY`, `ACCESS`, `CASB`.\n- `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.\n- `tag`: a tag the account set on the application. `tag:vc` matches the key-only tag `vc`, and `tag:env=prod` matches the key `env` with exactly the value `prod`. The key ends at the first `=`, and matching is case-sensitive. Repeat `tag` to require several tags: an application must carry all of them. At most 25 `tag` filters. Available only to accounts with application tags enabled; for other accounts `tag` is an unknown key. The API gateway refuses a request URL longer than about 25 KB with `431`, so many long `tag` filters may not fit in one request.\n",
             "schema": {
               "type": "string"
             },
@@ -337450,7 +337603,7 @@
       "post": {
         "operationId": "lookupResourceLibraryApplications",
         "summary": "Look up applications in a rule sentence",
-        "description": "Find complete application names mentioned in a rule sentence, ignoring case.\nLookup does not correct misspellings. Matches are ranked by relevance.\n\nThis endpoint takes the rule sentence in the request body, so the text stays out\nof URLs and request logs. Use it instead of the `lookup` query parameter on the\nlist endpoint when the text may contain sensitive content.\n\n`fields`, `limit`, and `filter` work the same way as on the list endpoint and are\npassed as query parameters. Results are not paged: `offset`, `cursor`, `order_by`,\n`search`, and `lookup` query parameters return `400`. Unknown request body properties also\nreturn `400`. Invalid UTF-8 or a NUL character (U+0000) in any query parameter\nname or value returns `400`.\n\nThe authenticated principal must have access to the account identified by\n`account_id`.\n",
+        "description": "Find complete application names mentioned in a rule sentence, ignoring case.\nLookup does not correct misspellings. Matches are ranked by relevance.\n\nThis endpoint takes the rule sentence in the request body, so the text stays out\nof URLs and request logs. Use it instead of the `lookup` query parameter on the\nlist endpoint when the text may contain sensitive content.\n\n`fields`, `limit`, and `filter` work the same way as on the list endpoint and are\npassed as query parameters. Results are not paged: `offset`, `cursor`, `order_by`,\n`search`, and `lookup` query parameters return `400`. Unknown request body properties also\nreturn `400`. Invalid UTF-8 or a NUL character (U+0000) in any query parameter\nname or value returns `400`, and so does a query string that does not parse, such\nas an unencoded `;` or a `%` not followed by two hex digits.\n\nThe authenticated principal must have access to the account identified by\n`account_id`.\n",
         "parameters": [
           {
             "name": "account_id",
@@ -376937,6 +377090,107 @@
           "account-waiting-rooms.read"
         ],
         "x-forge-skip": true
+      }
+    },
+    "/accounts/{account_id}/wallets/activation": {
+      "post": {
+        "operationId": "wallets-create-activation",
+        "summary": "Activate account wallets",
+        "description": "Records acceptance of the wallets terms of service and enables wallets for the account. Only accounts approved for Monetization Gateway can activate wallets; any other account is forbidden.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/monetization_account-id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/monetization_wallets-activation-input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Wallets are enabled for the account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/monetization_wallets-activation-response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account is not approved for Monetization Gateway (code 10001).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/monetization_api-response-common-failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The wallets entitlement could not be determined or granted (code 10022). Retry after the `Retry-After` interval.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/monetization_api-response-common-failure"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Failure response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/monetization_api-response-common-failure"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Payments-edge or Entitlements API dependency failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/monetization_api-response-common-failure"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_token": []
+          },
+          {
+            "api_email": [],
+            "api_key": []
+          }
+        ],
+        "tags": [
+          "Wallets"
+        ],
+        "x-fern-availability": "beta",
+        "x-fern-sdk-group-name": "wallets.activation",
+        "x-fern-sdk-method-name": "create",
+        "x-forge-availability": "beta",
+        "x-forge-group-name": "wallets.activation",
+        "x-forge-method-name": "create",
+        "x-stability": "beta"
       }
     },
     "/accounts/{account_id}/warp/{tunnel_id}/hostnames": {
@@ -575605,7 +575859,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-23"
+                  "$ref": "#/components/schemas/access_response_collection-22"
                 }
               }
             }
@@ -575771,7 +576025,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-21"
+                  "$ref": "#/components/schemas/access_response_collection-20"
                 }
               }
             }
@@ -576326,7 +576580,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-24"
+                  "$ref": "#/components/schemas/access_response_collection-23"
                 }
               }
             }
@@ -577144,7 +577398,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-22"
+                  "$ref": "#/components/schemas/access_response_collection-21"
                 }
               }
             }
@@ -577682,7 +577936,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-19"
+                  "$ref": "#/components/schemas/access_response_collection-18"
                 }
               }
             }
@@ -578093,7 +578347,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-18"
+                  "$ref": "#/components/schemas/access_response_collection-17"
                 }
               }
             }
@@ -578823,7 +579077,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-20"
+                  "$ref": "#/components/schemas/access_response_collection-19"
                 }
               }
             }
@@ -580625,7 +580879,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_zone_id"
+              "$ref": "#/components/schemas/wad-public_zone_id"
             }
           }
         ],
@@ -580635,7 +580889,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-topics"
+                  "$ref": "#/components/schemas/wad-public_response-custom-topics"
                 }
               }
             }
@@ -580647,10 +580901,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-topics"
+                      "$ref": "#/components/schemas/wad-public_response-custom-topics"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-3"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
                     }
                   ]
                 }
@@ -580693,7 +580947,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_zone_id"
+              "$ref": "#/components/schemas/wad-public_zone_id"
             }
           }
         ],
@@ -580702,7 +580956,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_custom-topics"
+                "$ref": "#/components/schemas/wad-public_custom-topics"
               }
             }
           }
@@ -580713,7 +580967,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-topics"
+                  "$ref": "#/components/schemas/wad-public_response-custom-topics"
                 }
               }
             }
@@ -580725,10 +580979,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-topics"
+                      "$ref": "#/components/schemas/wad-public_response-custom-topics"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-3"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
                     }
                   ]
                 }
@@ -580772,7 +581026,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_zone_id"
+              "$ref": "#/components/schemas/wad-public_zone_id"
             }
           }
         ],
@@ -580782,7 +581036,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-settings"
+                  "$ref": "#/components/schemas/wad-public_response-settings"
                 }
               }
             }
@@ -580794,10 +581048,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-settings"
+                      "$ref": "#/components/schemas/wad-public_response-settings"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-3"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
                     }
                   ]
                 }
@@ -580840,7 +581094,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_zone_id"
+              "$ref": "#/components/schemas/wad-public_zone_id"
             }
           }
         ],
@@ -580849,7 +581103,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_settings"
+                "$ref": "#/components/schemas/wad-public_settings"
               }
             }
           }
@@ -580860,7 +581114,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-settings"
+                  "$ref": "#/components/schemas/wad-public_response-settings"
                 }
               }
             }
@@ -580872,10 +581126,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-settings"
+                      "$ref": "#/components/schemas/wad-public_response-settings"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-3"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-3"
                     }
                   ]
                 }
@@ -588951,7 +589205,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -588961,7 +589215,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-2"
+                  "$ref": "#/components/schemas/wad-public_api-response-common-2"
                 }
               }
             }
@@ -588973,7 +589227,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                     }
                   ]
                 }
@@ -589018,7 +589272,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -589028,7 +589282,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-2"
+                  "$ref": "#/components/schemas/wad-public_api-response-common-2"
                 }
               }
             }
@@ -589040,7 +589294,7 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                     }
                   ]
                 }
@@ -589085,7 +589339,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -589095,7 +589349,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                 }
               }
             }
@@ -589107,10 +589361,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                     }
                   ]
                 }
@@ -589157,7 +589411,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -589171,7 +589425,7 @@
                 "items": {
                   "properties": {
                     "payload": {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan-payload"
+                      "$ref": "#/components/schemas/wad-public_custom-scan-payload"
                     }
                   },
                   "required": [
@@ -589189,7 +589443,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                 }
               }
             }
@@ -589201,10 +589455,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                     }
                   ]
                 }
@@ -589249,7 +589503,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           },
           {
@@ -589257,7 +589511,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan-id"
+              "$ref": "#/components/schemas/wad-public_custom-scan-id"
             }
           }
         ],
@@ -589267,7 +589521,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                 }
               }
             }
@@ -589279,10 +589533,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                     }
                   ]
                 }
@@ -589326,7 +589580,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           },
           {
@@ -589334,7 +589588,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan-id"
+              "$ref": "#/components/schemas/wad-public_custom-scan-id"
             }
           }
         ],
@@ -589347,7 +589601,7 @@
                 "type": "object",
                 "properties": {
                   "payload": {
-                    "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan-payload"
+                    "$ref": "#/components/schemas/wad-public_custom-scan-payload"
                   }
                 },
                 "required": [
@@ -589363,7 +589617,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                 }
               }
             }
@@ -589375,10 +589629,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-scan-collection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-scan-collection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                     }
                   ]
                 }
@@ -589423,7 +589677,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -589433,7 +589687,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-status-2"
+                  "$ref": "#/components/schemas/wad-public_response-status-2"
                 }
               }
             }
@@ -589443,7 +589697,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                  "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                 }
               }
             }
@@ -589488,7 +589742,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -589523,7 +589777,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-status-2"
+                  "$ref": "#/components/schemas/wad-public_response-status-2"
                 }
               }
             }
@@ -589533,7 +589787,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure-2"
+                  "$ref": "#/components/schemas/wad-public_api-response-common-failure-2"
                 }
               }
             }
@@ -607536,7 +607790,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -607546,7 +607800,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-status"
+                  "$ref": "#/components/schemas/wad-public_response-status"
                 }
               }
             }
@@ -607558,10 +607812,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-status"
+                      "$ref": "#/components/schemas/wad-public_response-status"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                     }
                   ]
                 }
@@ -607608,7 +607862,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -607617,7 +607871,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_status"
+                "$ref": "#/components/schemas/wad-public_status"
               }
             }
           }
@@ -607628,7 +607882,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-status"
+                  "$ref": "#/components/schemas/wad-public_response-status"
                 }
               }
             }
@@ -607640,10 +607894,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-status"
+                      "$ref": "#/components/schemas/wad-public_response-status"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                     }
                   ]
                 }
@@ -607689,7 +607943,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -607699,7 +607953,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection-collection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-detection-collection"
                 }
               }
             }
@@ -607711,10 +607965,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection-collection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-detection-collection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                     }
                   ]
                 }
@@ -607761,7 +608015,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           }
         ],
@@ -607770,7 +608024,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_custom-detection"
+                "$ref": "#/components/schemas/wad-public_custom-detection"
               }
             }
           }
@@ -607781,7 +608035,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-detection"
                 }
               }
             }
@@ -607793,10 +608047,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-detection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                     }
                   ]
                 }
@@ -607841,7 +608095,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           },
           {
@@ -607849,7 +608103,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_detection-id"
+              "$ref": "#/components/schemas/wad-public_detection-id"
             }
           }
         ],
@@ -607859,7 +608113,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common"
+                  "$ref": "#/components/schemas/wad-public_api-response-common"
                 }
               }
             }
@@ -607869,7 +608123,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                  "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                 }
               }
             }
@@ -607911,7 +608165,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           },
           {
@@ -607919,7 +608173,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_detection-id"
+              "$ref": "#/components/schemas/wad-public_detection-id"
             }
           }
         ],
@@ -607929,7 +608183,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-detection"
                 }
               }
             }
@@ -607941,10 +608195,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-detection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                     }
                   ]
                 }
@@ -607991,7 +608245,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
+              "$ref": "#/components/schemas/wad-public_identifier"
             }
           },
           {
@@ -607999,7 +608253,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_detection-id"
+              "$ref": "#/components/schemas/wad-public_detection-id"
             }
           }
         ],
@@ -608008,7 +608262,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_custom-detection"
+                "$ref": "#/components/schemas/wad-public_custom-detection"
               }
             }
           }
@@ -608019,7 +608273,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection"
+                  "$ref": "#/components/schemas/wad-public_response-custom-detection"
                 }
               }
             }
@@ -608031,10 +608285,10 @@
                 "schema": {
                   "allOf": [
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_response-custom-detection"
+                      "$ref": "#/components/schemas/wad-public_response-custom-detection"
                     },
                     {
-                      "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-failure"
+                      "$ref": "#/components/schemas/wad-public_api-response-common-failure"
                     }
                   ]
                 }
@@ -642791,7 +643045,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-8"
+                  "$ref": "#/components/schemas/access_response_collection-7"
                 }
               }
             }
@@ -643562,7 +643816,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/access_response_collection-9"
+                  "$ref": "#/components/schemas/access_response_collection-8"
                 }
               }
             }
@@ -672136,25 +672390,6 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_reusable_policy_resp"
-                }
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "access_response_collection-11": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/access_api-response-collection"
-          },
-          {
-            "properties": {
-              "result": {
-                "type": "array",
-                "items": {
                   "$ref": "#/components/schemas/access_custom_page_without_html"
                 }
               }
@@ -672163,7 +672398,7 @@
           }
         ]
       },
-      "access_response_collection-12": {
+      "access_response_collection-11": {
         "allOf": [
           {
             "$ref": "#/components/schemas/access_api-response-common"
@@ -672181,7 +672416,7 @@
           }
         ]
       },
-      "access_response_collection-13": {
+      "access_response_collection-12": {
         "allOf": [
           {
             "$ref": "#/components/schemas/access_api-response-collection"
@@ -672199,7 +672434,7 @@
           }
         ]
       },
-      "access_response_collection-14": {
+      "access_response_collection-13": {
         "type": "object",
         "allOf": [
           {
@@ -672218,7 +672453,7 @@
           }
         ]
       },
-      "access_response_collection-15": {
+      "access_response_collection-14": {
         "type": "object",
         "allOf": [
           {
@@ -672237,7 +672472,7 @@
           }
         ]
       },
-      "access_response_collection-16": {
+      "access_response_collection-15": {
         "type": "object",
         "allOf": [
           {
@@ -672256,7 +672491,7 @@
           }
         ]
       },
-      "access_response_collection-17": {
+      "access_response_collection-16": {
         "type": "object",
         "allOf": [
           {
@@ -672285,7 +672520,7 @@
           }
         ]
       },
-      "access_response_collection-18": {
+      "access_response_collection-17": {
         "type": "object",
         "allOf": [
           {
@@ -672353,7 +672588,7 @@
           }
         ]
       },
-      "access_response_collection-19": {
+      "access_response_collection-18": {
         "type": "object",
         "allOf": [
           {
@@ -672365,6 +672600,25 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/access_groups-3"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "access_response_collection-19": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/access_api-response-collection"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/access_service-tokens-2"
                 }
               }
             },
@@ -672402,7 +672656,7 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_service-tokens-2"
+                  "$ref": "#/components/schemas/access_ca-2"
                 }
               }
             },
@@ -672421,7 +672675,7 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_ca-2"
+                  "$ref": "#/components/schemas/access_certificates-3"
                 }
               }
             },
@@ -672440,7 +672694,7 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_certificates-3"
+                  "$ref": "#/components/schemas/access_apps"
                 }
               }
             },
@@ -672459,25 +672713,6 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_apps"
-                }
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "access_response_collection-24": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/access_api-response-collection"
-          },
-          {
-            "properties": {
-              "result": {
-                "type": "array",
-                "items": {
                   "$ref": "#/components/schemas/access_policies"
                 }
               }
@@ -672486,7 +672721,7 @@
           }
         ]
       },
-      "access_response_collection-25": {
+      "access_response_collection-24": {
         "type": "object",
         "allOf": [
           {
@@ -672618,7 +672853,7 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_certificates-2"
+                  "$ref": "#/components/schemas/access_app_response"
                 }
               }
             },
@@ -672637,7 +672872,7 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_app_response"
+                  "$ref": "#/components/schemas/access_app_policy_result"
                 }
               }
             },
@@ -672656,7 +672891,7 @@
               "result": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/access_app_policy_result"
+                  "$ref": "#/components/schemas/access_reusable_policy_resp"
                 }
               }
             },
@@ -761727,6 +761962,53 @@
           }
         }
       },
+      "monetization_wallets-activation-input": {
+        "type": "object",
+        "properties": {
+          "accepted_terms_of_service": {
+            "description": "Confirms acceptance of the wallets terms of service.",
+            "type": "boolean",
+            "enum": [
+              true
+            ],
+            "x-auditable": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "accepted_terms_of_service"
+        ]
+      },
+      "monetization_wallets-activation-response": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/monetization_api-response-common"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "Wallets are enabled for the account.",
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              }
+            },
+            "required": [
+              "result"
+            ],
+            "type": "object"
+          }
+        ]
+      },
       "monetization_zone-identifier": {
         "description": "The unique ID of the zone.",
         "type": "string",
@@ -766464,7 +766746,7 @@
             "type": "string"
           },
           "steps": {
-            "description": "Ordered list of setup steps. Each step/field is flagged `is_used_in_create`/`is_used_in_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow for an existing integration, or both.",
+            "description": "Ordered list of setup steps. Each step is flagged `is_used_in_create`/`is_used_in_update`/`is_used_in_use_case_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow, the use-case change flow of an existing integration, or a combination. Fields carry only the first two flags.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/one_SetupFlowStep"
@@ -766528,6 +766810,10 @@
             "description": "Whether this step is shown when fixing an existing integration's credentials (e.g. a re-authorize/delete-and-recreate instruction, or a step holding a patchable field).",
             "type": "boolean"
           },
+          "is_used_in_use_case_update": {
+            "description": "Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product).",
+            "type": "boolean"
+          },
           "parameters": {
             "description": "Component parameters (for component type).",
             "additionalProperties": {
@@ -766554,6 +766840,7 @@
         "required": [
           "is_used_in_create",
           "is_used_in_update",
+          "is_used_in_use_case_update",
           "type"
         ]
       },
@@ -795518,6 +795805,15 @@
                         "minLength": 1,
                         "title": "Content Type"
                       },
+                      "headers": {
+                        "description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/rulesets_ResponseHeader"
+                        },
+                        "maxItems": 30,
+                        "title": "Response Headers"
+                      },
                       "status_code": {
                         "description": "The status code to return.",
                         "type": "integer",
@@ -796510,6 +796806,49 @@
         ],
         "title": "Response"
       },
+      "rulesets_ResponseHeader": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "description": "An expression that returns a string to use as the response header value.",
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "description": "The name of the response header.",
+            "type": "string",
+            "example": "X-Error-Id",
+            "maxLength": 128,
+            "minLength": 1
+          },
+          "value": {
+            "description": "The literal value of the response header.",
+            "type": "string",
+            "example": "request-blocked",
+            "maxLength": 4096,
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        ],
+        "required": [
+          "name"
+        ],
+        "title": "Response Header"
+      },
       "rulesets_ResponseRule": {
         "allOf": [
           {
@@ -797399,6 +797738,15 @@
                     "properties": {
                       "content_type": {
                         "$ref": "#/components/schemas/rulesets_ServeErrorContentType"
+                      },
+                      "headers": {
+                        "description": "Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.",
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/rulesets_ResponseHeader"
+                        },
+                        "maxItems": 30,
+                        "title": "Response Headers"
                       },
                       "status_code": {
                         "$ref": "#/components/schemas/rulesets_ServeErrorStatusCode"
@@ -807889,8 +808237,43 @@
       "teams-devices_antivirus_input_request": {
         "type": "object",
         "properties": {
+          "system_extensions": {
+            "description": "System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.",
+            "type": "array",
+            "items": {
+              "properties": {
+                "bundle_id": {
+                  "description": "The bundle identifier of the system extension.",
+                  "type": "string",
+                  "example": "com.sentinelone.network-monitoring",
+                  "maxLength": 255,
+                  "minLength": 1
+                },
+                "team_id": {
+                  "description": "The Apple Developer Team ID that signed the system extension.",
+                  "type": "string",
+                  "example": "4AYE5J54KN",
+                  "pattern": "^[A-Z0-9]{10}$"
+                }
+              },
+              "required": [
+                "team_id",
+                "bundle_id"
+              ],
+              "type": "object"
+            },
+            "example": [
+              {
+                "bundle_id": "com.sentinelone.network-monitoring",
+                "team_id": "4AYE5J54KN"
+              }
+            ],
+            "maxItems": 25,
+            "minItems": 1,
+            "uniqueItems": true
+          },
           "update_window_days": {
-            "description": "Number of days that the antivirus should be updated within.",
+            "description": "Number of days that the antivirus should be updated within. Windows only.",
             "type": "number",
             "example": 7
           }
@@ -821672,6 +822055,603 @@
           "zone_tag"
         ]
       },
+      "wad-public_api-response-collection": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-common"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "nullable": true
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_api-response-collection-2": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-common-2"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "nullable": true
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_api-response-common": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "$ref": "#/components/schemas/wad-public_messages"
+          },
+          "messages": {
+            "$ref": "#/components/schemas/wad-public_messages"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "success": {
+            "description": "Defines whether the API call was successful.",
+            "type": "boolean",
+            "example": true,
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "errors",
+          "messages",
+          "result"
+        ]
+      },
+      "wad-public_api-response-common-2": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "$ref": "#/components/schemas/wad-public_messages"
+          },
+          "messages": {
+            "$ref": "#/components/schemas/wad-public_messages"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "nullable": true,
+                "type": "string"
+              }
+            ]
+          },
+          "success": {
+            "description": "Whether the API call was successful.",
+            "type": "boolean",
+            "example": true,
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "errors",
+          "messages",
+          "result"
+        ]
+      },
+      "wad-public_api-response-common-failure": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "example": [
+              {
+                "code": 10100,
+                "message": "Unknown error occured, please try again"
+              }
+            ],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/wad-public_messages"
+              }
+            ],
+            "minLength": 1
+          },
+          "messages": {
+            "example": [],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/wad-public_messages"
+              }
+            ]
+          },
+          "result": {
+            "type": "object",
+            "enum": [
+              null
+            ],
+            "nullable": true
+          },
+          "success": {
+            "description": "Defines whether the API call was successful.",
+            "type": "boolean",
+            "example": false,
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "errors",
+          "messages",
+          "result"
+        ]
+      },
+      "wad-public_api-response-common-failure-2": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "example": [
+              {
+                "code": 10000,
+                "message": "Authentication error"
+              }
+            ],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/wad-public_messages"
+              }
+            ],
+            "minLength": 1
+          },
+          "messages": {
+            "example": [],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/wad-public_messages"
+              }
+            ]
+          },
+          "result": {
+            "type": "object",
+            "enum": [
+              null
+            ],
+            "nullable": true
+          },
+          "success": {
+            "description": "Whether the API call was successful.",
+            "type": "boolean",
+            "example": false,
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "errors",
+          "messages",
+          "result"
+        ]
+      },
+      "wad-public_api-response-common-failure-3": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "example": [
+              {
+                "code": 13900,
+                "message": "internal server error"
+              }
+            ],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/wad-public_messages"
+              }
+            ],
+            "minItems": 1
+          },
+          "messages": {
+            "example": [],
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/wad-public_messages"
+              }
+            ]
+          },
+          "result": {
+            "type": "object",
+            "enum": [
+              null
+            ],
+            "nullable": true
+          },
+          "success": {
+            "description": "Defines whether the API call was successful.",
+            "type": "boolean",
+            "example": false,
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "errors",
+          "messages",
+          "result"
+        ]
+      },
+      "wad-public_api-response-single": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-common"
+          },
+          {
+            "properties": {
+              "result": {
+                "anyOf": [
+                  {
+                    "nullable": true,
+                    "type": "object"
+                  },
+                  {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_api-response-single-2": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-common-2"
+          },
+          {
+            "properties": {
+              "result": {
+                "anyOf": [
+                  {
+                    "nullable": true,
+                    "type": "object"
+                  },
+                  {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_custom-detection": {
+        "description": "Defines a custom set of username/password expressions to match Leaked Credential Checks on.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/wad-public_detection-id"
+          },
+          "password": {
+            "description": "Defines ehe ruleset expression to use in matching the password in a request.",
+            "type": "string",
+            "example": "lookup_json_string(http.request.body.raw, \"secret\")",
+            "x-auditable": true
+          },
+          "username": {
+            "description": "Defines the ruleset expression to use in matching the username in a request.",
+            "type": "string",
+            "example": "lookup_json_string(http.request.body.raw, \"user\")",
+            "x-auditable": true
+          }
+        }
+      },
+      "wad-public_custom-scan": {
+        "description": "Defines a Content Scanning custom expression.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/wad-public_custom-scan-id"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/wad-public_custom-scan-payload"
+          }
+        }
+      },
+      "wad-public_custom-scan-id": {
+        "description": "Defines the unique ID for this Content Scanning custom expression.",
+        "example": "a350a054caa840c9becd89c3b4f0195b",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_identifier"
+          }
+        ]
+      },
+      "wad-public_custom-scan-payload": {
+        "description": "Defines the custom content extraction expression used to reach content objects in the request.",
+        "type": "string",
+        "example": "lookup_json_string(http.request.body.raw, \"file\")",
+        "x-auditable": true
+      },
+      "wad-public_custom-topic": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "description": "Unique label identifier. Must contain only lowercase letters (a–z), digits (0–9), and hyphens.",
+            "type": "string",
+            "example": "credit-cards",
+            "maxLength": 20,
+            "minLength": 2,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "topic": {
+            "description": "Description of the topic category. Must contain 2–50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed.",
+            "type": "string",
+            "example": "credit card numbers"
+          }
+        },
+        "required": [
+          "label",
+          "topic"
+        ]
+      },
+      "wad-public_custom-topics": {
+        "type": "object",
+        "properties": {
+          "topics": {
+            "description": "Custom topic categories for AI Security for Apps content detection.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/wad-public_custom-topic"
+            },
+            "maxItems": 20
+          }
+        }
+      },
+      "wad-public_detection-id": {
+        "description": "Defines the unique ID for this custom detection.",
+        "example": "18a14bafaa8eb1df04ce683ec18c765e",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_identifier"
+          }
+        ],
+        "x-auditable": true
+      },
+      "wad-public_identifier": {
+        "description": "Defines an identifier.",
+        "type": "string",
+        "example": "023e105f4ecef8ad9ca31a8372d0c353",
+        "maxLength": 32,
+        "readOnly": true,
+        "x-auditable": true
+      },
+      "wad-public_messages": {
+        "type": "array",
+        "items": {
+          "properties": {
+            "code": {
+              "type": "integer",
+              "minimum": 1000
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "type": "object",
+          "uniqueItems": true
+        },
+        "example": []
+      },
+      "wad-public_response-custom-detection": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-single"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/wad-public_custom-detection"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_response-custom-detection-collection": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-collection"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/wad-public_custom-detection"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_response-custom-scan-collection": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-collection-2"
+          },
+          {
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/wad-public_custom-scan"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_response-custom-topics": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-single"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/wad-public_custom-topics"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_response-settings": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-single"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/wad-public_settings"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_response-status": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-single"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/wad-public_status"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_response-status-2": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/wad-public_api-response-single-2"
+          },
+          {
+            "properties": {
+              "result": {
+                "$ref": "#/components/schemas/wad-public_status-2"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "wad-public_settings": {
+        "description": "AI Security for Apps enablement status for a zone.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "Whether AI Security for Apps is enabled on the zone.",
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "wad-public_status": {
+        "description": "Defines the overall status for Leaked Credential Checks.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "Determines whether or not Leaked Credential Checks are enabled.",
+            "type": "boolean",
+            "example": true,
+            "x-auditable": true
+          }
+        }
+      },
+      "wad-public_status-2": {
+        "description": "Defines the status for Content Scanning.",
+        "type": "object",
+        "properties": {
+          "modified": {
+            "description": "Defines the last modification date (ISO 8601) of the Content Scanning status.",
+            "type": "string",
+            "example": "2024-12-02T09:57:23.150259Z",
+            "x-auditable": true
+          },
+          "value": {
+            "description": "Defines the status of Content Scanning.",
+            "type": "string",
+            "example": "enabled",
+            "x-auditable": true
+          }
+        }
+      },
+      "wad-public_zone_id": {
+        "description": "Defines the zone.",
+        "type": "string",
+        "example": "023e105f4ecef8ad9ca31a8372d0c353",
+        "maxLength": 32
+      },
       "waf-managed-rules_allowed_modes": {
         "description": "Defines the available states for the rule group.",
         "type": "array",
@@ -822269,603 +823249,6 @@
           "package_id"
         ],
         "title": "Traditional (deny) WAF rule"
-      },
-      "waf-product-api-bundle_api-response-collection": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common"
-          },
-          {
-            "properties": {
-              "result": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                },
-                "nullable": true
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_api-response-collection-2": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-2"
-          },
-          {
-            "properties": {
-              "result": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                },
-                "nullable": true
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_api-response-common": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-          },
-          "messages": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-          },
-          "result": {
-            "anyOf": [
-              {
-                "type": "object"
-              },
-              {
-                "items": {
-                  "type": "object"
-                },
-                "type": "array"
-              },
-              {
-                "type": "string"
-              }
-            ]
-          },
-          "success": {
-            "description": "Defines whether the API call was successful.",
-            "type": "boolean",
-            "example": true,
-            "enum": [
-              true
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "errors",
-          "messages",
-          "result"
-        ]
-      },
-      "waf-product-api-bundle_api-response-common-2": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-          },
-          "messages": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-          },
-          "result": {
-            "anyOf": [
-              {
-                "type": "object"
-              },
-              {
-                "items": {
-                  "type": "object"
-                },
-                "type": "array"
-              },
-              {
-                "nullable": true,
-                "type": "string"
-              }
-            ]
-          },
-          "success": {
-            "description": "Whether the API call was successful.",
-            "type": "boolean",
-            "example": true,
-            "enum": [
-              true
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "errors",
-          "messages",
-          "result"
-        ]
-      },
-      "waf-product-api-bundle_api-response-common-failure": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "example": [
-              {
-                "code": 10100,
-                "message": "Unknown error occured, please try again"
-              }
-            ],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-              }
-            ],
-            "minLength": 1
-          },
-          "messages": {
-            "example": [],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-              }
-            ]
-          },
-          "result": {
-            "type": "object",
-            "enum": [
-              null
-            ],
-            "nullable": true
-          },
-          "success": {
-            "description": "Defines whether the API call was successful.",
-            "type": "boolean",
-            "example": false,
-            "enum": [
-              false
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "errors",
-          "messages",
-          "result"
-        ]
-      },
-      "waf-product-api-bundle_api-response-common-failure-2": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "example": [
-              {
-                "code": 10000,
-                "message": "Authentication error"
-              }
-            ],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-              }
-            ],
-            "minLength": 1
-          },
-          "messages": {
-            "example": [],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-              }
-            ]
-          },
-          "result": {
-            "type": "object",
-            "enum": [
-              null
-            ],
-            "nullable": true
-          },
-          "success": {
-            "description": "Whether the API call was successful.",
-            "type": "boolean",
-            "example": false,
-            "enum": [
-              false
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "errors",
-          "messages",
-          "result"
-        ]
-      },
-      "waf-product-api-bundle_api-response-common-failure-3": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "example": [
-              {
-                "code": 13900,
-                "message": "internal server error"
-              }
-            ],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-              }
-            ],
-            "minItems": 1
-          },
-          "messages": {
-            "example": [],
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/waf-product-api-bundle_messages"
-              }
-            ]
-          },
-          "result": {
-            "type": "object",
-            "enum": [
-              null
-            ],
-            "nullable": true
-          },
-          "success": {
-            "description": "Defines whether the API call was successful.",
-            "type": "boolean",
-            "example": false,
-            "enum": [
-              false
-            ]
-          }
-        },
-        "required": [
-          "success",
-          "errors",
-          "messages",
-          "result"
-        ]
-      },
-      "waf-product-api-bundle_api-response-single": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common"
-          },
-          {
-            "properties": {
-              "result": {
-                "anyOf": [
-                  {
-                    "nullable": true,
-                    "type": "object"
-                  },
-                  {
-                    "nullable": true,
-                    "type": "string"
-                  }
-                ]
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_api-response-single-2": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-common-2"
-          },
-          {
-            "properties": {
-              "result": {
-                "anyOf": [
-                  {
-                    "nullable": true,
-                    "type": "object"
-                  },
-                  {
-                    "nullable": true,
-                    "type": "string"
-                  }
-                ]
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_custom-detection": {
-        "description": "Defines a custom set of username/password expressions to match Leaked Credential Checks on.",
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_detection-id"
-          },
-          "password": {
-            "description": "Defines ehe ruleset expression to use in matching the password in a request.",
-            "type": "string",
-            "example": "lookup_json_string(http.request.body.raw, \"secret\")",
-            "x-auditable": true
-          },
-          "username": {
-            "description": "Defines the ruleset expression to use in matching the username in a request.",
-            "type": "string",
-            "example": "lookup_json_string(http.request.body.raw, \"user\")",
-            "x-auditable": true
-          }
-        }
-      },
-      "waf-product-api-bundle_custom-scan": {
-        "description": "Defines a Content Scanning custom expression.",
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan-id"
-          },
-          "payload": {
-            "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan-payload"
-          }
-        }
-      },
-      "waf-product-api-bundle_custom-scan-id": {
-        "description": "Defines the unique ID for this Content Scanning custom expression.",
-        "example": "a350a054caa840c9becd89c3b4f0195b",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
-          }
-        ]
-      },
-      "waf-product-api-bundle_custom-scan-payload": {
-        "description": "Defines the custom content extraction expression used to reach content objects in the request.",
-        "type": "string",
-        "example": "lookup_json_string(http.request.body.raw, \"file\")",
-        "x-auditable": true
-      },
-      "waf-product-api-bundle_custom-topic": {
-        "type": "object",
-        "properties": {
-          "label": {
-            "description": "Unique label identifier. Must contain only lowercase letters (a–z), digits (0–9), and hyphens.",
-            "type": "string",
-            "example": "credit-cards",
-            "maxLength": 20,
-            "minLength": 2,
-            "pattern": "^[a-z0-9-]+$"
-          },
-          "topic": {
-            "description": "Description of the topic category. Must contain 2–50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed.",
-            "type": "string",
-            "example": "credit card numbers"
-          }
-        },
-        "required": [
-          "label",
-          "topic"
-        ]
-      },
-      "waf-product-api-bundle_custom-topics": {
-        "type": "object",
-        "properties": {
-          "topics": {
-            "description": "Custom topic categories for AI Security for Apps content detection.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/waf-product-api-bundle_custom-topic"
-            },
-            "maxItems": 20
-          }
-        }
-      },
-      "waf-product-api-bundle_detection-id": {
-        "description": "Defines the unique ID for this custom detection.",
-        "example": "18a14bafaa8eb1df04ce683ec18c765e",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_identifier"
-          }
-        ],
-        "x-auditable": true
-      },
-      "waf-product-api-bundle_identifier": {
-        "description": "Defines an identifier.",
-        "type": "string",
-        "example": "023e105f4ecef8ad9ca31a8372d0c353",
-        "maxLength": 32,
-        "readOnly": true,
-        "x-auditable": true
-      },
-      "waf-product-api-bundle_messages": {
-        "type": "array",
-        "items": {
-          "properties": {
-            "code": {
-              "type": "integer",
-              "minimum": 1000
-            },
-            "message": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "code",
-            "message"
-          ],
-          "type": "object",
-          "uniqueItems": true
-        },
-        "example": []
-      },
-      "waf-product-api-bundle_response-custom-detection": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-single"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_custom-detection"
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_response-custom-detection-collection": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-collection"
-          },
-          {
-            "properties": {
-              "result": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_custom-detection"
-                }
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_response-custom-scan-collection": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-collection-2"
-          },
-          {
-            "properties": {
-              "result": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/waf-product-api-bundle_custom-scan"
-                }
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_response-custom-topics": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-single"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_custom-topics"
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_response-settings": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-single"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_settings"
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_response-status": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-single"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_status"
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_response-status-2": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/waf-product-api-bundle_api-response-single-2"
-          },
-          {
-            "properties": {
-              "result": {
-                "$ref": "#/components/schemas/waf-product-api-bundle_status-2"
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "waf-product-api-bundle_settings": {
-        "description": "AI Security for Apps enablement status for a zone.",
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "Whether AI Security for Apps is enabled on the zone.",
-            "type": "boolean",
-            "example": true
-          }
-        }
-      },
-      "waf-product-api-bundle_status": {
-        "description": "Defines the overall status for Leaked Credential Checks.",
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "Determines whether or not Leaked Credential Checks are enabled.",
-            "type": "boolean",
-            "example": true,
-            "x-auditable": true
-          }
-        }
-      },
-      "waf-product-api-bundle_status-2": {
-        "description": "Defines the status for Content Scanning.",
-        "type": "object",
-        "properties": {
-          "modified": {
-            "description": "Defines the last modification date (ISO 8601) of the Content Scanning status.",
-            "type": "string",
-            "example": "2024-12-02T09:57:23.150259Z",
-            "x-auditable": true
-          },
-          "value": {
-            "description": "Defines the status of Content Scanning.",
-            "type": "string",
-            "example": "enabled",
-            "x-auditable": true
-          }
-        }
-      },
-      "waf-product-api-bundle_zone_id": {
-        "description": "Defines the zone.",
-        "type": "string",
-        "example": "023e105f4ecef8ad9ca31a8372d0c353",
-        "maxLength": 32
       },
       "waitingroom_additional_routes": {
         "description": "Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms.",
