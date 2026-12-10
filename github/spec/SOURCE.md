@@ -1,8 +1,8 @@
 # api.github.com.2022-11-28.yaml
 
 - Source: https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.2022-11-28.yaml
-- Fetched: 2026-12-09
-- sha256: 1d4a4efad752c64bf38ace6a931462d084a725188c5d1614044b635a9fcc8fb8
+- Fetched: 2026-12-10
+- sha256: 3d489d0a12225f4ed0618f47af545e725a4ccd8b51496b4f8b1aad61fa70c84b
 - OpenAPI version: 3.0.3 (info.version 1.1.4)
 
 GitHub publishes the description of every REST API version in `github/rest-api-description`. Three files describe the same 1,221 operations:
