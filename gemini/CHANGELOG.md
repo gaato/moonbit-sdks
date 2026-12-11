@@ -6,6 +6,7 @@
 
 - **Regenerated from the upstream spec fetched 2026-12-08** (sha256 `51f75d7df952`). Changes are batched for the next weekly release; see the generated interface diff.
 - **Regenerated from the upstream spec fetched 2026-12-09** (sha256 `2deb8d0e2672`). Changes are batched for the next weekly release; see the generated interface diff.
+- **Regenerated from the upstream spec fetched 2026-12-11** (sha256 `b39f92b184ad`). Changes are batched for the next weekly release; see the generated interface diff.
 
 ## [0.4.0] - 2026-12-07
 
