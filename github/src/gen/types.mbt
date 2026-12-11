@@ -130618,6 +130618,89 @@ pub impl @json.FromJson for AgentAutomationsListAvailableRepoAutomationTriggersR
 
 ///|
 ///
+/// Effective repository automation enablement, caller management permission, and policy constraints.
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsGetRepoAutomationConfigurationResponse {
+  automations_enabled : Bool
+  can_manage_automations : Bool
+  allow_read_access_triggers : Bool
+  require_trigger_scoped_writes : Bool
+}
+
+///|
+pub extend AgentAutomationsGetRepoAutomationConfigurationResponse with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend AgentAutomationsGetRepoAutomationConfigurationResponse with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a AgentAutomationsGetRepoAutomationConfigurationResponse with omitted optional fields absent.
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::new(
+  automations_enabled~ : Bool,
+  can_manage_automations~ : Bool,
+  allow_read_access_triggers~ : Bool,
+  require_trigger_scoped_writes~ : Bool,
+) -> AgentAutomationsGetRepoAutomationConfigurationResponse {
+  {
+    automations_enabled,
+    can_manage_automations,
+    allow_read_access_triggers,
+    require_trigger_scoped_writes,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend AgentAutomationsGetRepoAutomationConfigurationResponse with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for AgentAutomationsGetRepoAutomationConfigurationResponse with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("automations_enabled", self.automations_enabled)
+  .field("can_manage_automations", self.can_manage_automations)
+  .field("allow_read_access_triggers", self.allow_read_access_triggers)
+  .field("require_trigger_scoped_writes", self.require_trigger_scoped_writes)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend AgentAutomationsGetRepoAutomationConfigurationResponse with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for AgentAutomationsGetRepoAutomationConfigurationResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    automations_enabled: required_field(obj, "automations_enabled", path),
+    can_manage_automations: required_field(obj, "can_manage_automations", path),
+    allow_read_access_triggers: required_field(
+      obj, "allow_read_access_triggers", path,
+    ),
+    require_trigger_scoped_writes: required_field(
+      obj, "require_trigger_scoped_writes", path,
+    ),
+  }
+}
+
+///|
+///
 /// The type of automation. `personal` keeps it private to its creator and its runs act as that user. `shared` makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as the Copilot app rather than as a person.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -235875,11 +235958,74 @@ pub impl @json.FromJson for ReposGetViewsPer with fn from_json(value, path) {
 
 ///|
 ///
+/// Generated untagged union ReposTransferRequestCustomPropertiesValue.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum ReposTransferRequestCustomPropertiesValue {
+  Text(String)
+  TextArray(Array[String])
+}
+
+///|
+pub extend ReposTransferRequestCustomPropertiesValue with Eq::{equal, not_equal}
+
+///|
+pub extend ReposTransferRequestCustomPropertiesValue with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this union as JSON.
+pub extend ReposTransferRequestCustomPropertiesValue with ToJson::{to_json}
+
+///|
+pub impl ToJson for ReposTransferRequestCustomPropertiesValue with fn to_json(
+  self,
+) {
+  match self {
+    ReposTransferRequestCustomPropertiesValue::Text(value) =>
+      @json.Json::Json(value)
+    ReposTransferRequestCustomPropertiesValue::TextArray(value) =>
+      @json.Json::Json(value)
+  }
+}
+
+///|
+///
+/// Decodes this union from JSON.
+pub extend ReposTransferRequestCustomPropertiesValue with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for ReposTransferRequestCustomPropertiesValue with fn from_json(
+  value,
+  path,
+) {
+  if value is @json.Json::String(_) {
+    let decoded : String = @json.from_json(value, path~)
+    return ReposTransferRequestCustomPropertiesValue::Text(decoded)
+  }
+  if json_array_matches(value, item => item is @json.Json::String(_)) {
+    let decoded : Array[String] = @json.from_json(value, path~)
+    return ReposTransferRequestCustomPropertiesValue::TextArray(decoded)
+  }
+  raise @json.JsonDecodeError::JsonDecodeError(
+    (
+      path, "JSON shape does not match any ReposTransferRequestCustomPropertiesValue variant",
+    ),
+  )
+}
+
+///|
+///
 /// Generated representation of ReposTransferRequest.
 #derive(Eq, @debug.Debug)
 pub(all) struct ReposTransferRequest {
   new_owner : String
   new_name : String?
+  custom_properties : Map[String, ReposTransferRequestCustomPropertiesValue]?
   team_ids : Array[Int32]?
 }
 
@@ -235895,9 +236041,10 @@ pub extend ReposTransferRequest with @debug.Debug::{to_repr}
 pub fn ReposTransferRequest::new(
   new_owner~ : String,
   new_name? : String,
+  custom_properties? : Map[String, ReposTransferRequestCustomPropertiesValue],
   team_ids? : Array[Int32],
 ) -> ReposTransferRequest {
-  { new_owner, new_name, team_ids, }
+  { new_owner, new_name, custom_properties, team_ids, }
 }
 
 ///|
@@ -235910,6 +236057,10 @@ pub impl ToJson for ReposTransferRequest with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .field("new_owner", self.new_owner)
   .opt("new_name", self.new_name)
+  .opt(
+    "custom_properties",
+    self.custom_properties.map(value => json_map_to_json(value)),
+  )
   .opt("team_ids", self.team_ids)
   .build()
 }
@@ -235925,6 +236076,7 @@ pub impl @json.FromJson for ReposTransferRequest with fn from_json(value, path) 
   {
     new_owner: required_field(obj, "new_owner", path),
     new_name: @sdkjson.opt_field(obj, "new_name", path),
+    custom_properties: decode_optional_json_map(obj, "custom_properties", path),
     team_ids: @sdkjson.opt_field(obj, "team_ids", path),
   }
 }
