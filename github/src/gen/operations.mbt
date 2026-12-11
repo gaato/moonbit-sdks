@@ -656,6 +656,44 @@ pub fn agent_automations_list_available_repo_automation_triggers_decode(
 
 ///|
 ///
+/// Get repository automation configuration
+pub fn agent_automations_get_repo_automation_configuration_request(
+  owner : String,
+  repo : String,
+) -> @http.Request {
+  @http.Request::get(
+    "/agents/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/automations/configuration",
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful agent-automations/get-repo-automation-configuration response.
+pub fn agent_automations_get_repo_automation_configuration_decode_json(
+  value : Json,
+) -> AgentAutomationsGetRepoAutomationConfigurationResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful agent-automations/get-repo-automation-configuration response.
+pub fn agent_automations_get_repo_automation_configuration_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[
+  AgentAutomationsGetRepoAutomationConfigurationResponse,
+  @client.ResponseFailure,
+] {
+  decode_response(head, body)
+}
+
+///|
+///
 /// Get an automation
 pub fn agent_automations_get_repo_automation_request(
   owner : String,

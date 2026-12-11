@@ -1120,6 +1120,12 @@ pub fn agent_automations_get_automation_revision_decode_json(@json.Json) -> Agen
 
 pub fn agent_automations_get_automation_revision_request(String, String, String, String) -> @mttp_core.Request
 
+pub fn agent_automations_get_repo_automation_configuration_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsGetRepoAutomationConfigurationResponse, @client.ResponseFailure]
+
+pub fn agent_automations_get_repo_automation_configuration_decode_json(@json.Json) -> AgentAutomationsGetRepoAutomationConfigurationResponse raise @json.JsonDecodeError
+
+pub fn agent_automations_get_repo_automation_configuration_request(String, String) -> @mttp_core.Request
+
 pub fn agent_automations_get_repo_automation_decode(@mttp_core.ResponseHead, Bytes) -> Result[AgentAutomationsGetRepoAutomationResponse, @client.ResponseFailure]
 
 pub fn agent_automations_get_repo_automation_decode_json(@json.Json) -> AgentAutomationsGetRepoAutomationResponse raise @json.JsonDecodeError
@@ -14949,6 +14955,22 @@ pub fn AgentAutomationsGetAutomationRevisionResponseSnapshotType::to_json(Self) 
 pub fn AgentAutomationsGetAutomationRevisionResponseSnapshotType::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for AgentAutomationsGetAutomationRevisionResponseSnapshotType
 pub impl @json.ToJson for AgentAutomationsGetAutomationRevisionResponseSnapshotType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AgentAutomationsGetRepoAutomationConfigurationResponse {
+  automations_enabled : Bool
+  can_manage_automations : Bool
+  allow_read_access_triggers : Bool
+  require_trigger_scoped_writes : Bool
+}
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::equal(Self, Self) -> Bool
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::new(automations_enabled~ : Bool, can_manage_automations~ : Bool, allow_read_access_triggers~ : Bool, require_trigger_scoped_writes~ : Bool) -> Self
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::not_equal(Self, Self) -> Bool
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::to_json(Self) -> @json.Json
+pub fn AgentAutomationsGetRepoAutomationConfigurationResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for AgentAutomationsGetRepoAutomationConfigurationResponse
+pub impl @json.ToJson for AgentAutomationsGetRepoAutomationConfigurationResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AgentAutomationsGetRepoAutomationResponse {
@@ -51130,16 +51152,31 @@ pub impl @json.ToJson for ReposSetUserAccessRestrictionsRequest
 pub(all) struct ReposTransferRequest {
   new_owner : String
   new_name : String?
+  custom_properties : Map[String, ReposTransferRequestCustomPropertiesValue]?
   team_ids : Array[Int32]?
 }
 pub fn ReposTransferRequest::equal(Self, Self) -> Bool
 pub fn ReposTransferRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ReposTransferRequest::new(new_owner~ : String, new_name? : String, team_ids? : Array[Int32]) -> Self
+pub fn ReposTransferRequest::new(new_owner~ : String, new_name? : String, custom_properties? : Map[String, ReposTransferRequestCustomPropertiesValue], team_ids? : Array[Int32]) -> Self
 pub fn ReposTransferRequest::not_equal(Self, Self) -> Bool
 pub fn ReposTransferRequest::to_json(Self) -> @json.Json
 pub fn ReposTransferRequest::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ReposTransferRequest
 pub impl @json.ToJson for ReposTransferRequest
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum ReposTransferRequestCustomPropertiesValue {
+  Text(String)
+  TextArray(Array[String])
+}
+pub fn ReposTransferRequestCustomPropertiesValue::equal(Self, Self) -> Bool
+pub fn ReposTransferRequestCustomPropertiesValue::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ReposTransferRequestCustomPropertiesValue::not_equal(Self, Self) -> Bool
+pub fn ReposTransferRequestCustomPropertiesValue::to_json(Self) -> @json.Json
+pub fn ReposTransferRequestCustomPropertiesValue::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ReposTransferRequestCustomPropertiesValue
+pub impl @json.ToJson for ReposTransferRequestCustomPropertiesValue
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ReposUpdateBranchProtectionRequest {
