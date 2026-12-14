@@ -1,10 +1,10 @@
 {
   "api": {
-    "src/gen/pkg.generated.mbti": "1783d05d8558e868fff40176e4710a9cec38433c3acba59d618332452f4ca632",
-    "src/pkg.generated.mbti": "9c35f3c5acceab32951aac524011ec254678ef4f958274e98527a49a0a9520f4"
+    "src/gen/pkg.generated.mbti": "1b5db23f57d9aa3f2add79c17c52dbf829e2ef4c1c36312bd4736c4809687efa",
+    "src/pkg.generated.mbti": "ea845ccef3c9532e28b6335e38c61410f99ee27664025454f231cae018b61361"
   },
-  "artifact_checksum": "720e5c38639e59eb68b961fc912088fa2c3c6d943e6e741d78068bdfe7686933",
+  "artifact_checksum": "716196b62ba6d8438605fe24f2e93ba6f9ef68420d9a0c8465afc9f69d08fc55",
   "module": "gaato/cloudflare_dns",
-  "published_at": "2026-11-23T00:51:22.869564+00:00",
-  "version": "0.1.2"
+  "published_at": "2026-12-14T00:57:55.382462+00:00",
+  "version": "0.2.0"
 }
