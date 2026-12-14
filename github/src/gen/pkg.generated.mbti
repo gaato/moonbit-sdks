@@ -1776,6 +1776,8 @@ pub fn code_scanning_commit_autofix_decode_json(@json.Json) -> CodeScanningAutof
 
 pub fn code_scanning_commit_autofix_request(String, String, Int32, CodeScanningAutofixCommits) -> @mttp_core.Request
 
+pub fn code_scanning_create_agentic_autofix_request(String, String, CodeScanningCreateAgenticAutofixRequest) -> @mttp_core.Request
+
 pub fn code_scanning_create_autofix_decode(@mttp_core.ResponseHead, Bytes) -> Result[CodeScanningAutofix, @client.ResponseFailure]
 
 pub fn code_scanning_create_autofix_decode_json(@json.Json) -> CodeScanningAutofix raise @json.JsonDecodeError
@@ -4422,6 +4424,12 @@ pub fn pulls_create_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullRequest
 
 pub fn pulls_create_decode_json(@json.Json) -> PullRequest raise @json.JsonDecodeError
 
+pub fn pulls_create_or_update_pull_request_artifact_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullRequestArtifact, @client.ResponseFailure]
+
+pub fn pulls_create_or_update_pull_request_artifact_decode_json(@json.Json) -> PullRequestArtifact raise @json.JsonDecodeError
+
+pub fn pulls_create_or_update_pull_request_artifact_request(String, String, Int32, String, PullsCreateOrUpdatePullRequestArtifactRequest) -> @mttp_core.Request
+
 pub fn pulls_create_reply_for_review_comment_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullRequestReviewComment, @client.ResponseFailure]
 
 pub fn pulls_create_reply_for_review_comment_decode_json(@json.Json) -> PullRequestReviewComment raise @json.JsonDecodeError
@@ -4448,6 +4456,8 @@ pub fn pulls_delete_pending_review_decode_json(@json.Json) -> PullRequestReview 
 
 pub fn pulls_delete_pending_review_request(String, String, Int32, Int32) -> @mttp_core.Request
 
+pub fn pulls_delete_pull_request_artifact_request(String, String, Int32, String) -> @mttp_core.Request
+
 pub fn pulls_delete_review_comment_request(String, String, Int64) -> @mttp_core.Request
 
 pub fn pulls_dismiss_review_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullRequestReview, @client.ResponseFailure]
@@ -4465,6 +4475,12 @@ pub fn pulls_get_merge_async_result_decode(@mttp_core.ResponseHead, Bytes) -> Re
 pub fn pulls_get_merge_async_result_decode_json(@json.Json) -> PullRequestMergeAsyncResult raise @json.JsonDecodeError
 
 pub fn pulls_get_merge_async_result_request(String, String, Int32, String) -> @mttp_core.Request
+
+pub fn pulls_get_pull_request_artifact_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullsGetPullRequestArtifactResponse, @client.ResponseFailure]
+
+pub fn pulls_get_pull_request_artifact_decode_json(@json.Json) -> PullsGetPullRequestArtifactResponse raise @json.JsonDecodeError
+
+pub fn pulls_get_pull_request_artifact_request(String, String, Int32, String, page? : Int32, per_page? : Int32) -> @mttp_core.Request
 
 pub fn pulls_get_request(String, String, Int32) -> @mttp_core.Request
 
@@ -4501,6 +4517,12 @@ pub fn pulls_list_files_decode(@mttp_core.ResponseHead, Bytes) -> Result[Array[D
 pub fn pulls_list_files_decode_json(@json.Json) -> Array[DiffEntry] raise @json.JsonDecodeError
 
 pub fn pulls_list_files_request(String, String, Int32, per_page? : Int32, page? : Int32) -> @mttp_core.Request
+
+pub fn pulls_list_pull_request_artifacts_decode(@mttp_core.ResponseHead, Bytes) -> Result[Array[PullRequestArtifact], @client.ResponseFailure]
+
+pub fn pulls_list_pull_request_artifacts_decode_json(@json.Json) -> Array[PullRequestArtifact] raise @json.JsonDecodeError
+
+pub fn pulls_list_pull_request_artifacts_request(String, String, Int32, commit_oid? : String, page? : Int32, per_page? : Int32) -> @mttp_core.Request
 
 pub fn pulls_list_request(String, String, state? : PullsListState, head? : String, base? : String, sort? : PullsListSort, direction? : PullsListDirection, per_page? : Int32, page? : Int32) -> @mttp_core.Request
 
@@ -4579,6 +4601,12 @@ pub fn pulls_update_branch_request(String, String, Int32, PullsUpdateBranchReque
 pub fn pulls_update_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullRequest, @client.ResponseFailure]
 
 pub fn pulls_update_decode_json(@json.Json) -> PullRequest raise @json.JsonDecodeError
+
+pub fn pulls_update_pull_request_artifact_decode(@mttp_core.ResponseHead, Bytes) -> Result[PullRequestArtifact, @client.ResponseFailure]
+
+pub fn pulls_update_pull_request_artifact_decode_json(@json.Json) -> PullRequestArtifact raise @json.JsonDecodeError
+
+pub fn pulls_update_pull_request_artifact_request(String, String, Int32, String, PullsUpdatePullRequestArtifactRequest) -> @mttp_core.Request
 
 pub fn pulls_update_request(String, String, Int32, PullsUpdateRequest) -> @mttp_core.Request
 
@@ -26439,6 +26467,19 @@ pub impl @json.FromJson for CodeScanningCodeqlDatabase
 pub impl @json.ToJson for CodeScanningCodeqlDatabase
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CodeScanningCreateAgenticAutofixRequest {
+  alert_numbers : Array[Int32]
+}
+pub fn CodeScanningCreateAgenticAutofixRequest::equal(Self, Self) -> Bool
+pub fn CodeScanningCreateAgenticAutofixRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CodeScanningCreateAgenticAutofixRequest::new(alert_numbers~ : Array[Int32]) -> Self
+pub fn CodeScanningCreateAgenticAutofixRequest::not_equal(Self, Self) -> Bool
+pub fn CodeScanningCreateAgenticAutofixRequest::to_json(Self) -> @json.Json
+pub fn CodeScanningCreateAgenticAutofixRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CodeScanningCreateAgenticAutofixRequest
+pub impl @json.ToJson for CodeScanningCreateAgenticAutofixRequest
+
+#derive(Eq, @debug.Debug)
 pub(all) struct CodeScanningCreateVariantAnalysisRequest {
   language : CodeScanningVariantAnalysisLanguage
   query_pack : String
@@ -47181,6 +47222,88 @@ pub impl @json.FromJson for PullRequest
 pub impl @json.ToJson for PullRequest
 
 #derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifact {
+  id : Int64
+  number : Int32
+  name : String
+  type_ : String
+  body : String
+  creator : PullRequestArtifactCreator
+  updated_by_actor : PullRequestArtifactUpdatedByActor?
+  commit_oid : String?
+  created_at : String?
+  updated_at : String?
+}
+pub fn PullRequestArtifact::equal(Self, Self) -> Bool
+pub fn PullRequestArtifact::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestArtifact::new(id~ : Int64, number~ : Int32, name~ : String, type_~ : String, body~ : String, creator~ : PullRequestArtifactCreator, updated_by_actor? : PullRequestArtifactUpdatedByActor, commit_oid? : String, created_at? : String, updated_at? : String) -> Self
+pub fn PullRequestArtifact::not_equal(Self, Self) -> Bool
+pub fn PullRequestArtifact::to_json(Self) -> @json.Json
+pub fn PullRequestArtifact::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestArtifact
+pub impl @json.ToJson for PullRequestArtifact
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactCreator {
+  login : String
+  id : Int64
+}
+pub fn PullRequestArtifactCreator::equal(Self, Self) -> Bool
+pub fn PullRequestArtifactCreator::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestArtifactCreator::new(login~ : String, id~ : Int64) -> Self
+pub fn PullRequestArtifactCreator::not_equal(Self, Self) -> Bool
+pub fn PullRequestArtifactCreator::to_json(Self) -> @json.Json
+pub fn PullRequestArtifactCreator::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestArtifactCreator
+pub impl @json.ToJson for PullRequestArtifactCreator
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactUpdatedByActor {
+  login : String
+  id : Int64
+}
+pub fn PullRequestArtifactUpdatedByActor::equal(Self, Self) -> Bool
+pub fn PullRequestArtifactUpdatedByActor::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestArtifactUpdatedByActor::new(login~ : String, id~ : Int64) -> Self
+pub fn PullRequestArtifactUpdatedByActor::not_equal(Self, Self) -> Bool
+pub fn PullRequestArtifactUpdatedByActor::to_json(Self) -> @json.Json
+pub fn PullRequestArtifactUpdatedByActor::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestArtifactUpdatedByActor
+pub impl @json.ToJson for PullRequestArtifactUpdatedByActor
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactVersion {
+  version : Int32
+  name : String
+  body : String
+  commit_oid : String?
+  actor : PullRequestArtifactVersionActor?
+  created_at : String?
+}
+pub fn PullRequestArtifactVersion::equal(Self, Self) -> Bool
+pub fn PullRequestArtifactVersion::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestArtifactVersion::new(version~ : Int32, name~ : String, body~ : String, commit_oid? : String, actor? : PullRequestArtifactVersionActor, created_at? : String) -> Self
+pub fn PullRequestArtifactVersion::not_equal(Self, Self) -> Bool
+pub fn PullRequestArtifactVersion::to_json(Self) -> @json.Json
+pub fn PullRequestArtifactVersion::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestArtifactVersion
+pub impl @json.ToJson for PullRequestArtifactVersion
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactVersionActor {
+  login : String
+  id : Int64
+}
+pub fn PullRequestArtifactVersionActor::equal(Self, Self) -> Bool
+pub fn PullRequestArtifactVersionActor::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullRequestArtifactVersionActor::new(login~ : String, id~ : Int64) -> Self
+pub fn PullRequestArtifactVersionActor::not_equal(Self, Self) -> Bool
+pub fn PullRequestArtifactVersionActor::to_json(Self) -> @json.Json
+pub fn PullRequestArtifactVersionActor::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullRequestArtifactVersionActor
+pub impl @json.ToJson for PullRequestArtifactVersionActor
+
+#derive(Eq, @debug.Debug)
 pub(all) struct PullRequestBase {
   label : String
   ref_ : String
@@ -48212,6 +48335,36 @@ pub impl @json.FromJson for PullRequestsOnAlertsState
 pub impl @json.ToJson for PullRequestsOnAlertsState
 
 #derive(Eq, @debug.Debug)
+pub(all) struct PullsCreateOrUpdatePullRequestArtifactRequest {
+  type_ : PullsCreateOrUpdatePullRequestArtifactRequestType?
+  body : String
+  commit_oid : String?
+}
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::equal(Self, Self) -> Bool
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::new(body~ : String, type_? : PullsCreateOrUpdatePullRequestArtifactRequestType, commit_oid? : String) -> Self
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::not_equal(Self, Self) -> Bool
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::to_json(Self) -> @json.Json
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullsCreateOrUpdatePullRequestArtifactRequest
+pub impl @json.ToJson for PullsCreateOrUpdatePullRequestArtifactRequest
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum PullsCreateOrUpdatePullRequestArtifactRequestType {
+  Generic
+  EmbeddedHtml
+  Custom(String)
+}
+pub fn PullsCreateOrUpdatePullRequestArtifactRequestType::equal(Self, Self) -> Bool
+pub fn PullsCreateOrUpdatePullRequestArtifactRequestType::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullsCreateOrUpdatePullRequestArtifactRequestType::not_equal(Self, Self) -> Bool
+pub fn PullsCreateOrUpdatePullRequestArtifactRequestType::to_json(Self) -> @json.Json
+pub fn PullsCreateOrUpdatePullRequestArtifactRequestType::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullsCreateOrUpdatePullRequestArtifactRequestType
+pub impl @json.ToJson for PullsCreateOrUpdatePullRequestArtifactRequestType
+
+#derive(Eq, @debug.Debug)
 pub(all) struct PullsCreateReplyForReviewCommentRequest {
   body : String
 }
@@ -48375,6 +48528,21 @@ pub fn PullsDismissReviewRequest::to_json(Self) -> @json.Json
 pub fn PullsDismissReviewRequest::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for PullsDismissReviewRequest
 pub impl @json.ToJson for PullsDismissReviewRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PullsGetPullRequestArtifactResponse {
+  artifact : PullRequestArtifact
+  versions : Array[PullRequestArtifactVersion]
+  has_next_page : Bool
+}
+pub fn PullsGetPullRequestArtifactResponse::equal(Self, Self) -> Bool
+pub fn PullsGetPullRequestArtifactResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullsGetPullRequestArtifactResponse::new(artifact~ : PullRequestArtifact, versions~ : Array[PullRequestArtifactVersion], has_next_page~ : Bool) -> Self
+pub fn PullsGetPullRequestArtifactResponse::not_equal(Self, Self) -> Bool
+pub fn PullsGetPullRequestArtifactResponse::to_json(Self) -> @json.Json
+pub fn PullsGetPullRequestArtifactResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullsGetPullRequestArtifactResponse
+pub impl @json.ToJson for PullsGetPullRequestArtifactResponse
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
@@ -48678,6 +48846,20 @@ pub fn PullsUpdateBranchResponse::to_json(Self) -> @json.Json
 pub fn PullsUpdateBranchResponse::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for PullsUpdateBranchResponse
 pub impl @json.ToJson for PullsUpdateBranchResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PullsUpdatePullRequestArtifactRequest {
+  body : String?
+  commit_oid : String?
+}
+pub fn PullsUpdatePullRequestArtifactRequest::equal(Self, Self) -> Bool
+pub fn PullsUpdatePullRequestArtifactRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn PullsUpdatePullRequestArtifactRequest::new(body? : String, commit_oid? : String) -> Self
+pub fn PullsUpdatePullRequestArtifactRequest::not_equal(Self, Self) -> Bool
+pub fn PullsUpdatePullRequestArtifactRequest::to_json(Self) -> @json.Json
+pub fn PullsUpdatePullRequestArtifactRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for PullsUpdatePullRequestArtifactRequest
+pub impl @json.ToJson for PullsUpdatePullRequestArtifactRequest
 
 #derive(Eq, @debug.Debug)
 pub(all) struct PullsUpdateRequest {
