@@ -48784,7 +48784,7 @@ pub impl @json.FromJson for RepositoryRuleCodeScanning with fn from_json(
 
 ///|
 ///
-/// The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+/// The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
 pub(all) enum RepositoryRuleCodeQualityParametersSeverity {
@@ -48905,7 +48905,7 @@ pub impl @json.FromJson for RepositoryRuleCodeQualityParameters with fn from_jso
 
 ///|
 ///
-/// Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.
+/// Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.
 #derive(Eq, @debug.Debug)
 pub(all) struct RepositoryRuleCodeQuality {
   type_ : String
@@ -49015,7 +49015,7 @@ pub impl @json.FromJson for RepositoryRuleCodeCoverageParameters with fn from_js
 
 ///|
 ///
-/// Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.
+/// Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.
 #derive(Eq, @debug.Debug)
 pub(all) struct RepositoryRuleCodeCoverage {
   type_ : String
@@ -86484,6 +86484,355 @@ pub impl @json.FromJson for PullRequest with fn from_json(value, path) {
 
 ///|
 ///
+/// The user or integration that created the artifact.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactCreator {
+  login : String
+  id : Int64
+}
+
+///|
+pub extend PullRequestArtifactCreator with Eq::{equal, not_equal}
+
+///|
+pub extend PullRequestArtifactCreator with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullRequestArtifactCreator with omitted optional fields absent.
+pub fn PullRequestArtifactCreator::new(
+  login~ : String,
+  id~ : Int64,
+) -> PullRequestArtifactCreator {
+  { login, id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullRequestArtifactCreator with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullRequestArtifactCreator with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("login", self.login)
+  .field("id", json_int64_to_json(self.id))
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullRequestArtifactCreator with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PullRequestArtifactCreator with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    login: required_field(obj, "login", path),
+    id: json_int64(required_field(obj, "id", path), path.add_key("id")),
+  }
+}
+
+///|
+///
+/// The user or integration that wrote the returned version of the artifact.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactUpdatedByActor {
+  login : String
+  id : Int64
+}
+
+///|
+pub extend PullRequestArtifactUpdatedByActor with Eq::{equal, not_equal}
+
+///|
+pub extend PullRequestArtifactUpdatedByActor with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullRequestArtifactUpdatedByActor with omitted optional fields absent.
+pub fn PullRequestArtifactUpdatedByActor::new(
+  login~ : String,
+  id~ : Int64,
+) -> PullRequestArtifactUpdatedByActor {
+  { login, id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullRequestArtifactUpdatedByActor with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullRequestArtifactUpdatedByActor with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("login", self.login)
+  .field("id", json_int64_to_json(self.id))
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullRequestArtifactUpdatedByActor with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PullRequestArtifactUpdatedByActor with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    login: required_field(obj, "login", path),
+    id: json_int64(required_field(obj, "id", path), path.add_key("id")),
+  }
+}
+
+///|
+///
+/// Generated representation of PullRequestArtifact.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifact {
+  id : Int64
+  number : Int32
+  name : String
+  type_ : String
+  body : String
+  creator : PullRequestArtifactCreator
+  updated_by_actor : PullRequestArtifactUpdatedByActor?
+  commit_oid : String?
+  created_at : String?
+  updated_at : String?
+}
+
+///|
+pub extend PullRequestArtifact with Eq::{equal, not_equal}
+
+///|
+pub extend PullRequestArtifact with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullRequestArtifact with omitted optional fields absent.
+pub fn PullRequestArtifact::new(
+  id~ : Int64,
+  number~ : Int32,
+  name~ : String,
+  type_~ : String,
+  body~ : String,
+  creator~ : PullRequestArtifactCreator,
+  updated_by_actor? : PullRequestArtifactUpdatedByActor,
+  commit_oid? : String,
+  created_at? : String,
+  updated_at? : String,
+) -> PullRequestArtifact {
+  {
+    id,
+    number,
+    name,
+    type_,
+    body,
+    creator,
+    updated_by_actor,
+    commit_oid,
+    created_at,
+    updated_at,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullRequestArtifact with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullRequestArtifact with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("id", json_int64_to_json(self.id))
+  .field("number", self.number)
+  .field("name", self.name)
+  .field("type", self.type_)
+  .field("body", self.body)
+  .field("creator", self.creator)
+  .presence(
+    "updated_by_actor",
+    nullable_presence(self.updated_by_actor.map(value => value)),
+  )
+  .presence(
+    "commit_oid",
+    nullable_presence(self.commit_oid.map(value => value)),
+  )
+  .presence(
+    "created_at",
+    nullable_presence(self.created_at.map(value => value)),
+  )
+  .presence(
+    "updated_at",
+    nullable_presence(self.updated_at.map(value => value)),
+  )
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullRequestArtifact with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PullRequestArtifact with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    id: json_int64(required_field(obj, "id", path), path.add_key("id")),
+    number: required_field(obj, "number", path),
+    name: required_field(obj, "name", path),
+    type_: required_field(obj, "type", path),
+    body: required_field(obj, "body", path),
+    creator: required_field(obj, "creator", path),
+    updated_by_actor: decode_nullable_field(obj, "updated_by_actor", path),
+    commit_oid: decode_nullable_field(obj, "commit_oid", path),
+    created_at: decode_nullable_field(obj, "created_at", path),
+    updated_at: decode_nullable_field(obj, "updated_at", path),
+  }
+}
+
+///|
+///
+/// The user or integration that wrote this version.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactVersionActor {
+  login : String
+  id : Int64
+}
+
+///|
+pub extend PullRequestArtifactVersionActor with Eq::{equal, not_equal}
+
+///|
+pub extend PullRequestArtifactVersionActor with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullRequestArtifactVersionActor with omitted optional fields absent.
+pub fn PullRequestArtifactVersionActor::new(
+  login~ : String,
+  id~ : Int64,
+) -> PullRequestArtifactVersionActor {
+  { login, id, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullRequestArtifactVersionActor with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullRequestArtifactVersionActor with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("login", self.login)
+  .field("id", json_int64_to_json(self.id))
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullRequestArtifactVersionActor with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PullRequestArtifactVersionActor with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    login: required_field(obj, "login", path),
+    id: json_int64(required_field(obj, "id", path), path.add_key("id")),
+  }
+}
+
+///|
+///
+/// Generated representation of PullRequestArtifactVersion.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullRequestArtifactVersion {
+  version : Int32
+  name : String
+  body : String
+  commit_oid : String?
+  actor : PullRequestArtifactVersionActor?
+  created_at : String?
+}
+
+///|
+pub extend PullRequestArtifactVersion with Eq::{equal, not_equal}
+
+///|
+pub extend PullRequestArtifactVersion with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullRequestArtifactVersion with omitted optional fields absent.
+pub fn PullRequestArtifactVersion::new(
+  version~ : Int32,
+  name~ : String,
+  body~ : String,
+  commit_oid? : String,
+  actor? : PullRequestArtifactVersionActor,
+  created_at? : String,
+) -> PullRequestArtifactVersion {
+  { version, name, body, commit_oid, actor, created_at, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullRequestArtifactVersion with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullRequestArtifactVersion with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("version", self.version)
+  .field("name", self.name)
+  .field("body", self.body)
+  .presence(
+    "commit_oid",
+    nullable_presence(self.commit_oid.map(value => value)),
+  )
+  .presence("actor", nullable_presence(self.actor.map(value => value)))
+  .presence(
+    "created_at",
+    nullable_presence(self.created_at.map(value => value)),
+  )
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullRequestArtifactVersion with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PullRequestArtifactVersion with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    version: required_field(obj, "version", path),
+    name: required_field(obj, "name", path),
+    body: required_field(obj, "body", path),
+    commit_oid: decode_nullable_field(obj, "commit_oid", path),
+    actor: decode_nullable_field(obj, "actor", path),
+    created_at: decode_nullable_field(obj, "created_at", path),
+  }
+}
+
+///|
+///
 /// A request for Copilot to review a pull request.
 #derive(Eq, @debug.Debug)
 pub(all) struct CopilotCodeReviewRequest {
@@ -92272,7 +92621,7 @@ pub impl @json.FromJson for RepositoryRuleDetailedCodeScanning with fn from_json
 
 ///|
 ///
-/// The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+/// The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
 pub(all) enum RepositoryRuleDetailedCodeQualityParametersSeverity {
@@ -215198,6 +215547,57 @@ pub impl @json.FromJson for CodeQualityListFindingsForRepoState with fn from_jso
 
 ///|
 ///
+/// Generated representation of CodeScanningCreateAgenticAutofixRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct CodeScanningCreateAgenticAutofixRequest {
+  alert_numbers : Array[Int32]
+}
+
+///|
+pub extend CodeScanningCreateAgenticAutofixRequest with Eq::{equal, not_equal}
+
+///|
+pub extend CodeScanningCreateAgenticAutofixRequest with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a CodeScanningCreateAgenticAutofixRequest with omitted optional fields absent.
+pub fn CodeScanningCreateAgenticAutofixRequest::new(
+  alert_numbers~ : Array[Int32],
+) -> CodeScanningCreateAgenticAutofixRequest {
+  { alert_numbers, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CodeScanningCreateAgenticAutofixRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for CodeScanningCreateAgenticAutofixRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new().field("alert_numbers", self.alert_numbers).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CodeScanningCreateAgenticAutofixRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CodeScanningCreateAgenticAutofixRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { alert_numbers: required_field(obj, "alert_numbers", path), }
+}
+
+///|
+///
 /// Generated string enum CodeScanningListAlertsForRepoDirection.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -230700,6 +231100,264 @@ pub impl @json.FromJson for PullsUpdateRequest with fn from_json(value, path) {
     maintainer_can_modify: @sdkjson.opt_field(
       obj, "maintainer_can_modify", path,
     ),
+  }
+}
+
+///|
+///
+/// Generated representation of PullsGetPullRequestArtifactResponse.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullsGetPullRequestArtifactResponse {
+  artifact : PullRequestArtifact
+  versions : Array[PullRequestArtifactVersion]
+  has_next_page : Bool
+}
+
+///|
+pub extend PullsGetPullRequestArtifactResponse with Eq::{equal, not_equal}
+
+///|
+pub extend PullsGetPullRequestArtifactResponse with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullsGetPullRequestArtifactResponse with omitted optional fields absent.
+pub fn PullsGetPullRequestArtifactResponse::new(
+  artifact~ : PullRequestArtifact,
+  versions~ : Array[PullRequestArtifactVersion],
+  has_next_page~ : Bool,
+) -> PullsGetPullRequestArtifactResponse {
+  { artifact, versions, has_next_page, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullsGetPullRequestArtifactResponse with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullsGetPullRequestArtifactResponse with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("artifact", self.artifact)
+  .field("versions", self.versions)
+  .field("has_next_page", self.has_next_page)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullsGetPullRequestArtifactResponse with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for PullsGetPullRequestArtifactResponse with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    artifact: required_field(obj, "artifact", path),
+    versions: required_field(obj, "versions", path),
+    has_next_page: required_field(obj, "has_next_page", path),
+  }
+}
+
+///|
+///
+/// The immutable artifact type. Omission defaults to generic on both creation and update. HTML artifacts require embedded_html on every create or update request.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum PullsCreateOrUpdatePullRequestArtifactRequestType {
+  Generic
+  EmbeddedHtml
+  Custom(String)
+}
+
+///|
+pub extend PullsCreateOrUpdatePullRequestArtifactRequestType with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend PullsCreateOrUpdatePullRequestArtifactRequestType with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend PullsCreateOrUpdatePullRequestArtifactRequestType with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for PullsCreateOrUpdatePullRequestArtifactRequestType with fn to_json(
+  self,
+) {
+  let raw = match self {
+    PullsCreateOrUpdatePullRequestArtifactRequestType::Generic => "generic"
+    PullsCreateOrUpdatePullRequestArtifactRequestType::EmbeddedHtml =>
+      "embedded_html"
+    PullsCreateOrUpdatePullRequestArtifactRequestType::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend PullsCreateOrUpdatePullRequestArtifactRequestType with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for PullsCreateOrUpdatePullRequestArtifactRequestType with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "generic" =>
+          Option::Some(
+            PullsCreateOrUpdatePullRequestArtifactRequestType::Generic,
+          )
+        "embedded_html" =>
+          Option::Some(
+            PullsCreateOrUpdatePullRequestArtifactRequestType::EmbeddedHtml,
+          )
+        _ => Option::None
+      }
+    },
+    raw => PullsCreateOrUpdatePullRequestArtifactRequestType::Custom(raw),
+  )
+}
+
+///|
+///
+/// Generated representation of PullsCreateOrUpdatePullRequestArtifactRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullsCreateOrUpdatePullRequestArtifactRequest {
+  type_ : PullsCreateOrUpdatePullRequestArtifactRequestType?
+  body : String
+  commit_oid : String?
+}
+
+///|
+pub extend PullsCreateOrUpdatePullRequestArtifactRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend PullsCreateOrUpdatePullRequestArtifactRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a PullsCreateOrUpdatePullRequestArtifactRequest with omitted optional fields absent.
+pub fn PullsCreateOrUpdatePullRequestArtifactRequest::new(
+  body~ : String,
+  type_? : PullsCreateOrUpdatePullRequestArtifactRequestType,
+  commit_oid? : String,
+) -> PullsCreateOrUpdatePullRequestArtifactRequest {
+  { type_, body, commit_oid, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullsCreateOrUpdatePullRequestArtifactRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullsCreateOrUpdatePullRequestArtifactRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .opt("type", self.type_)
+  .field("body", self.body)
+  .opt("commit_oid", self.commit_oid)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullsCreateOrUpdatePullRequestArtifactRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for PullsCreateOrUpdatePullRequestArtifactRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    type_: @sdkjson.opt_field(obj, "type", path),
+    body: required_field(obj, "body", path),
+    commit_oid: @sdkjson.opt_field(obj, "commit_oid", path),
+  }
+}
+
+///|
+///
+/// Generated representation of PullsUpdatePullRequestArtifactRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct PullsUpdatePullRequestArtifactRequest {
+  body : String?
+  commit_oid : String?
+}
+
+///|
+pub extend PullsUpdatePullRequestArtifactRequest with Eq::{equal, not_equal}
+
+///|
+pub extend PullsUpdatePullRequestArtifactRequest with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a PullsUpdatePullRequestArtifactRequest with omitted optional fields absent.
+pub fn PullsUpdatePullRequestArtifactRequest::new(
+  body? : String,
+  commit_oid? : String,
+) -> PullsUpdatePullRequestArtifactRequest {
+  { body, commit_oid, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend PullsUpdatePullRequestArtifactRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for PullsUpdatePullRequestArtifactRequest with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .opt("body", self.body)
+  .opt("commit_oid", self.commit_oid)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend PullsUpdatePullRequestArtifactRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for PullsUpdatePullRequestArtifactRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    body: @sdkjson.opt_field(obj, "body", path),
+    commit_oid: @sdkjson.opt_field(obj, "commit_oid", path),
   }
 }
 

@@ -23908,6 +23908,23 @@ pub fn code_quality_update_setup_decode(
 
 ///|
 ///
+/// Send code scanning alerts to agentic autofix The caller handles the response as @http.Response.
+pub fn code_scanning_create_agentic_autofix_request(
+  owner : String,
+  repo : String,
+  body : CodeScanningCreateAgenticAutofixRequest,
+) -> @http.Request {
+  @http.Request::post(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/code-scanning/agentic-autofixes",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
 /// Get AI Scan enablement for a repository
 pub fn code_scanning_get_ai_scan_enablement_request(
   owner : String,
@@ -34393,6 +34410,215 @@ pub fn pulls_update_decode(
   body : Bytes,
 ) -> Result[PullRequest, @client.ResponseFailure] {
   decode_response(head, body)
+}
+
+///|
+///
+/// List pull request artifacts
+pub fn pulls_list_pull_request_artifacts_request(
+  owner : String,
+  repo : String,
+  pull_number : Int32,
+  commit_oid? : String,
+  page? : Int32,
+  per_page? : Int32,
+) -> @http.Request {
+  let mut url = "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/pulls/" +
+    @http.percent_encode(parameter_value(pull_number)) +
+    "/artifacts"
+  match commit_oid {
+    Option::Some(value) =>
+      url = @http.append_query(url, "commit_oid", parameter_value(value))
+    Option::None => ()
+  }
+  match page {
+    Option::Some(value) =>
+      url = @http.append_query(url, "page", parameter_value(value))
+    Option::None => ()
+  }
+  match per_page {
+    Option::Some(value) =>
+      url = @http.append_query(url, "per_page", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
+}
+
+///|
+///
+/// Decodes a parsed successful pulls/list-pull-request-artifacts response.
+pub fn pulls_list_pull_request_artifacts_decode_json(
+  value : Json,
+) -> Array[PullRequestArtifact] raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful pulls/list-pull-request-artifacts response.
+pub fn pulls_list_pull_request_artifacts_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[Array[PullRequestArtifact], @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Get a pull request artifact
+pub fn pulls_get_pull_request_artifact_request(
+  owner : String,
+  repo : String,
+  pull_number : Int32,
+  identifier : String,
+  page? : Int32,
+  per_page? : Int32,
+) -> @http.Request {
+  let mut url = "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/pulls/" +
+    @http.percent_encode(parameter_value(pull_number)) +
+    "/artifacts/" +
+    @http.percent_encode(parameter_value(identifier))
+  match page {
+    Option::Some(value) =>
+      url = @http.append_query(url, "page", parameter_value(value))
+    Option::None => ()
+  }
+  match per_page {
+    Option::Some(value) =>
+      url = @http.append_query(url, "per_page", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
+}
+
+///|
+///
+/// Decodes a parsed successful pulls/get-pull-request-artifact response.
+pub fn pulls_get_pull_request_artifact_decode_json(
+  value : Json,
+) -> PullsGetPullRequestArtifactResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful pulls/get-pull-request-artifact response.
+pub fn pulls_get_pull_request_artifact_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[PullsGetPullRequestArtifactResponse, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Create or update a pull request artifact
+pub fn pulls_create_or_update_pull_request_artifact_request(
+  owner : String,
+  repo : String,
+  pull_number : Int32,
+  identifier : String,
+  body : PullsCreateOrUpdatePullRequestArtifactRequest,
+) -> @http.Request {
+  @http.Request::put(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/pulls/" +
+    @http.percent_encode(parameter_value(pull_number)) +
+    "/artifacts/" +
+    @http.percent_encode(parameter_value(identifier)),
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful pulls/create-or-update-pull-request-artifact response.
+pub fn pulls_create_or_update_pull_request_artifact_decode_json(
+  value : Json,
+) -> PullRequestArtifact raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful pulls/create-or-update-pull-request-artifact response.
+pub fn pulls_create_or_update_pull_request_artifact_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[PullRequestArtifact, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Update a pull request artifact
+pub fn pulls_update_pull_request_artifact_request(
+  owner : String,
+  repo : String,
+  pull_number : Int32,
+  identifier : String,
+  body : PullsUpdatePullRequestArtifactRequest,
+) -> @http.Request {
+  @http.Request::patch(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/pulls/" +
+    @http.percent_encode(parameter_value(pull_number)) +
+    "/artifacts/" +
+    @http.percent_encode(parameter_value(identifier)),
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful pulls/update-pull-request-artifact response.
+pub fn pulls_update_pull_request_artifact_decode_json(
+  value : Json,
+) -> PullRequestArtifact raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful pulls/update-pull-request-artifact response.
+pub fn pulls_update_pull_request_artifact_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[PullRequestArtifact, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Delete a pull request artifact The caller handles the response as @http.Response.
+pub fn pulls_delete_pull_request_artifact_request(
+  owner : String,
+  repo : String,
+  pull_number : Int32,
+  identifier : String,
+) -> @http.Request {
+  @http.Request::delete(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/pulls/" +
+    @http.percent_encode(parameter_value(pull_number)) +
+    "/artifacts/" +
+    @http.percent_encode(parameter_value(identifier)),
+  )
 }
 
 ///|
