@@ -13431,6 +13431,7 @@ pub(all) enum DependabotAlertWithRepositoryReachabilityReason {
   UnreachableVulnerableFunctionNotCalled
   PotentiallyReachableUnresolvedDynamicCall
   PotentiallyReachableVulnerabilityNotReviewable
+  PotentiallyReachableMinifiedFilesFunction
   UnknownValue(String)
 }
 
@@ -13484,6 +13485,8 @@ pub impl ToJson for DependabotAlertWithRepositoryReachabilityReason with fn to_j
       "potentially_reachable_unresolved_dynamic_call"
     DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable =>
       "potentially_reachable_vulnerability_not_reviewable"
+    DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableMinifiedFilesFunction =>
+      "potentially_reachable_minified_files_function"
     DependabotAlertWithRepositoryReachabilityReason::UnknownValue(raw) => raw
   }
   @json.Json::Json(raw)
@@ -13559,6 +13562,10 @@ pub impl @json.FromJson for DependabotAlertWithRepositoryReachabilityReason with
         "potentially_reachable_vulnerability_not_reviewable" =>
           Option::Some(
             DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable,
+          )
+        "potentially_reachable_minified_files_function" =>
+          Option::Some(
+            DependabotAlertWithRepositoryReachabilityReason::PotentiallyReachableMinifiedFilesFunction,
           )
         _ => Option::None
       }
@@ -76108,6 +76115,7 @@ pub(all) enum DependabotAlertReachabilityReason {
   UnreachableVulnerableFunctionNotCalled
   PotentiallyReachableUnresolvedDynamicCall
   PotentiallyReachableVulnerabilityNotReviewable
+  PotentiallyReachableMinifiedFilesFunction
   UnknownValue(String)
 }
 
@@ -76152,6 +76160,8 @@ pub impl ToJson for DependabotAlertReachabilityReason with fn to_json(self) {
       "potentially_reachable_unresolved_dynamic_call"
     DependabotAlertReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable =>
       "potentially_reachable_vulnerability_not_reviewable"
+    DependabotAlertReachabilityReason::PotentiallyReachableMinifiedFilesFunction =>
+      "potentially_reachable_minified_files_function"
     DependabotAlertReachabilityReason::UnknownValue(raw) => raw
   }
   @json.Json::Json(raw)
@@ -76224,6 +76234,10 @@ pub impl @json.FromJson for DependabotAlertReachabilityReason with fn from_json(
         "potentially_reachable_vulnerability_not_reviewable" =>
           Option::Some(
             DependabotAlertReachabilityReason::PotentiallyReachableVulnerabilityNotReviewable,
+          )
+        "potentially_reachable_minified_files_function" =>
+          Option::Some(
+            DependabotAlertReachabilityReason::PotentiallyReachableMinifiedFilesFunction,
           )
         _ => Option::None
       }
@@ -76730,6 +76744,367 @@ pub impl @json.FromJson for DependabotSecret with fn from_json(value, path) {
     name: required_field(obj, "name", path),
     created_at: required_field(obj, "created_at", path),
     updated_at: required_field(obj, "updated_at", path),
+  }
+}
+
+///|
+///
+/// The status of the job.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum DependabotUpdateJobStatus {
+  Queued
+  InProgress
+  Completed
+  CompletedWithErrors
+  Failed
+  Cancelled
+  Unknown(String)
+}
+
+///|
+pub extend DependabotUpdateJobStatus with Eq::{equal, not_equal}
+
+///|
+pub extend DependabotUpdateJobStatus with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend DependabotUpdateJobStatus with ToJson::{to_json}
+
+///|
+pub impl ToJson for DependabotUpdateJobStatus with fn to_json(self) {
+  let raw = match self {
+    DependabotUpdateJobStatus::Queued => "queued"
+    DependabotUpdateJobStatus::InProgress => "in_progress"
+    DependabotUpdateJobStatus::Completed => "completed"
+    DependabotUpdateJobStatus::CompletedWithErrors => "completed_with_errors"
+    DependabotUpdateJobStatus::Failed => "failed"
+    DependabotUpdateJobStatus::Cancelled => "cancelled"
+    DependabotUpdateJobStatus::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend DependabotUpdateJobStatus with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for DependabotUpdateJobStatus with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "queued" => Option::Some(DependabotUpdateJobStatus::Queued)
+        "in_progress" => Option::Some(DependabotUpdateJobStatus::InProgress)
+        "completed" => Option::Some(DependabotUpdateJobStatus::Completed)
+        "completed_with_errors" =>
+          Option::Some(DependabotUpdateJobStatus::CompletedWithErrors)
+        "failed" => Option::Some(DependabotUpdateJobStatus::Failed)
+        "cancelled" => Option::Some(DependabotUpdateJobStatus::Cancelled)
+        _ => Option::None
+      }
+    },
+    raw => DependabotUpdateJobStatus::Unknown(raw),
+  )
+}
+
+///|
+///
+/// What started the job.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum DependabotUpdateJobTrigger {
+  Api
+  Schedule
+  Button
+  ConfigChange
+  Unknown
+  UnknownValue(String)
+}
+
+///|
+pub extend DependabotUpdateJobTrigger with Eq::{equal, not_equal}
+
+///|
+pub extend DependabotUpdateJobTrigger with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend DependabotUpdateJobTrigger with ToJson::{to_json}
+
+///|
+pub impl ToJson for DependabotUpdateJobTrigger with fn to_json(self) {
+  let raw = match self {
+    DependabotUpdateJobTrigger::Api => "api"
+    DependabotUpdateJobTrigger::Schedule => "schedule"
+    DependabotUpdateJobTrigger::Button => "button"
+    DependabotUpdateJobTrigger::ConfigChange => "config_change"
+    DependabotUpdateJobTrigger::Unknown => "unknown"
+    DependabotUpdateJobTrigger::UnknownValue(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend DependabotUpdateJobTrigger with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for DependabotUpdateJobTrigger with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "api" => Option::Some(DependabotUpdateJobTrigger::Api)
+        "schedule" => Option::Some(DependabotUpdateJobTrigger::Schedule)
+        "button" => Option::Some(DependabotUpdateJobTrigger::Button)
+        "config_change" =>
+          Option::Some(DependabotUpdateJobTrigger::ConfigChange)
+        "unknown" => Option::Some(DependabotUpdateJobTrigger::Unknown)
+        _ => Option::None
+      }
+    },
+    raw => DependabotUpdateJobTrigger::UnknownValue(raw),
+  )
+}
+
+///|
+///
+/// Generated representation of DependabotUpdateJobErrorsItem.
+#derive(Eq, @debug.Debug)
+pub(all) struct DependabotUpdateJobErrorsItem {
+  type_ : String
+  message : String
+}
+
+///|
+pub extend DependabotUpdateJobErrorsItem with Eq::{equal, not_equal}
+
+///|
+pub extend DependabotUpdateJobErrorsItem with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a DependabotUpdateJobErrorsItem with omitted optional fields absent.
+pub fn DependabotUpdateJobErrorsItem::new(
+  type_~ : String,
+  message~ : String,
+) -> DependabotUpdateJobErrorsItem {
+  { type_, message, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend DependabotUpdateJobErrorsItem with ToJson::{to_json}
+
+///|
+pub impl ToJson for DependabotUpdateJobErrorsItem with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("type", self.type_)
+  .field("message", self.message)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend DependabotUpdateJobErrorsItem with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for DependabotUpdateJobErrorsItem with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    type_: required_field(obj, "type", path),
+    message: required_field(obj, "message", path),
+  }
+}
+
+///|
+///
+/// A Dependabot version update job.
+#derive(Eq, @debug.Debug)
+pub(all) struct DependabotUpdateJob {
+  job_id : Int32
+  update_config_id : Int32
+  status : DependabotUpdateJobStatus
+  finished_at : String?
+  trigger : DependabotUpdateJobTrigger
+  package_ecosystem : String?
+  directories : Array[String]
+  target_branch : String
+  multi_ecosystem_group : String?
+  pull_requests : Array[Int32]
+  errors : Array[DependabotUpdateJobErrorsItem]
+  html_url : String
+}
+
+///|
+pub extend DependabotUpdateJob with Eq::{equal, not_equal}
+
+///|
+pub extend DependabotUpdateJob with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a DependabotUpdateJob with omitted optional fields absent.
+pub fn DependabotUpdateJob::new(
+  job_id~ : Int32,
+  update_config_id~ : Int32,
+  status~ : DependabotUpdateJobStatus,
+  trigger~ : DependabotUpdateJobTrigger,
+  directories~ : Array[String],
+  target_branch~ : String,
+  pull_requests~ : Array[Int32],
+  errors~ : Array[DependabotUpdateJobErrorsItem],
+  html_url~ : String,
+  finished_at? : String,
+  package_ecosystem? : String,
+  multi_ecosystem_group? : String,
+) -> DependabotUpdateJob {
+  {
+    job_id,
+    update_config_id,
+    status,
+    finished_at,
+    trigger,
+    package_ecosystem,
+    directories,
+    target_branch,
+    multi_ecosystem_group,
+    pull_requests,
+    errors,
+    html_url,
+  }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend DependabotUpdateJob with ToJson::{to_json}
+
+///|
+pub impl ToJson for DependabotUpdateJob with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("job_id", self.job_id)
+  .field("update_config_id", self.update_config_id)
+  .field("status", self.status)
+  .presence(
+    "finished_at",
+    nullable_presence(self.finished_at.map(value => value)),
+  )
+  .field("trigger", self.trigger)
+  .presence(
+    "package_ecosystem",
+    nullable_presence(self.package_ecosystem.map(value => value)),
+  )
+  .field("directories", self.directories)
+  .field("target_branch", self.target_branch)
+  .presence(
+    "multi_ecosystem_group",
+    nullable_presence(self.multi_ecosystem_group.map(value => value)),
+  )
+  .field("pull_requests", self.pull_requests)
+  .field("errors", self.errors)
+  .field("html_url", self.html_url)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend DependabotUpdateJob with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for DependabotUpdateJob with fn from_json(value, path) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    job_id: required_field(obj, "job_id", path),
+    update_config_id: required_field(obj, "update_config_id", path),
+    status: required_field(obj, "status", path),
+    finished_at: decode_nullable_field(obj, "finished_at", path),
+    trigger: required_field(obj, "trigger", path),
+    package_ecosystem: decode_nullable_field(obj, "package_ecosystem", path),
+    directories: required_field(obj, "directories", path),
+    target_branch: required_field(obj, "target_branch", path),
+    multi_ecosystem_group: decode_nullable_field(
+      obj, "multi_ecosystem_group", path,
+    ),
+    pull_requests: required_field(obj, "pull_requests", path),
+    errors: required_field(obj, "errors", path),
+    html_url: required_field(obj, "html_url", path),
+  }
+}
+
+///|
+///
+/// The Dependabot version update jobs for a multi-ecosystem group, one per member.
+#derive(Eq, @debug.Debug)
+pub(all) struct DependabotMultiEcosystemGroupUpdate {
+  multi_ecosystem_group : String
+  jobs : Array[DependabotUpdateJob]
+}
+
+///|
+pub extend DependabotMultiEcosystemGroupUpdate with Eq::{equal, not_equal}
+
+///|
+pub extend DependabotMultiEcosystemGroupUpdate with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a DependabotMultiEcosystemGroupUpdate with omitted optional fields absent.
+pub fn DependabotMultiEcosystemGroupUpdate::new(
+  multi_ecosystem_group~ : String,
+  jobs~ : Array[DependabotUpdateJob],
+) -> DependabotMultiEcosystemGroupUpdate {
+  { multi_ecosystem_group, jobs, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend DependabotMultiEcosystemGroupUpdate with ToJson::{to_json}
+
+///|
+pub impl ToJson for DependabotMultiEcosystemGroupUpdate with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("multi_ecosystem_group", self.multi_ecosystem_group)
+  .field("jobs", self.jobs)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend DependabotMultiEcosystemGroupUpdate with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for DependabotMultiEcosystemGroupUpdate with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    multi_ecosystem_group: required_field(obj, "multi_ecosystem_group", path),
+    jobs: required_field(obj, "jobs", path),
   }
 }
 
@@ -218925,6 +219300,67 @@ pub impl @json.FromJson for DependabotCreateOrUpdateRepoSecretRequest with fn fr
   {
     encrypted_value: @sdkjson.opt_field(obj, "encrypted_value", path),
     key_id: @sdkjson.opt_field(obj, "key_id", path),
+  }
+}
+
+///|
+///
+/// Generated representation of DependabotTriggerVersionUpdateRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct DependabotTriggerVersionUpdateRequest {
+  package_ecosystem : String
+  directory : String
+  target_branch : String?
+}
+
+///|
+pub extend DependabotTriggerVersionUpdateRequest with Eq::{equal, not_equal}
+
+///|
+pub extend DependabotTriggerVersionUpdateRequest with @debug.Debug::{to_repr}
+
+///|
+///
+/// Creates a DependabotTriggerVersionUpdateRequest with omitted optional fields absent.
+pub fn DependabotTriggerVersionUpdateRequest::new(
+  package_ecosystem~ : String,
+  directory~ : String,
+  target_branch? : String,
+) -> DependabotTriggerVersionUpdateRequest {
+  { package_ecosystem, directory, target_branch, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend DependabotTriggerVersionUpdateRequest with ToJson::{to_json}
+
+///|
+pub impl ToJson for DependabotTriggerVersionUpdateRequest with fn to_json(self) {
+  @sdkjson.ObjBuilder::new()
+  .field("package_ecosystem", self.package_ecosystem)
+  .field("directory", self.directory)
+  .opt("target_branch", self.target_branch)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend DependabotTriggerVersionUpdateRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for DependabotTriggerVersionUpdateRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    package_ecosystem: required_field(obj, "package_ecosystem", path),
+    directory: required_field(obj, "directory", path),
+    target_branch: @sdkjson.opt_field(obj, "target_branch", path),
   }
 }
 
