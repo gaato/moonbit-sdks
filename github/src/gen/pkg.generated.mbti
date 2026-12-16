@@ -24808,6 +24808,7 @@ pub(all) enum CheckRunConclusion {
   Skipped
   TimedOut
   ActionRequired
+  Stale
   Unknown(String)
 }
 pub fn CheckRunConclusion::equal(Self, Self) -> Bool
@@ -25778,10 +25779,11 @@ pub impl @json.ToJson for CodeQualitySetupUpdateState
 pub(all) struct CodeScanningAiScanEnablement {
   pr_scan : CodeScanningAiScanEnablementPrScan
   repository_scan : CodeScanningAiScanEnablementRepositoryScan?
+  scheduled_repository_scan : CodeScanningAiScanEnablementScheduledRepositoryScan?
 }
 pub fn CodeScanningAiScanEnablement::equal(Self, Self) -> Bool
 pub fn CodeScanningAiScanEnablement::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CodeScanningAiScanEnablement::new(pr_scan~ : CodeScanningAiScanEnablementPrScan, repository_scan? : CodeScanningAiScanEnablementRepositoryScan) -> Self
+pub fn CodeScanningAiScanEnablement::new(pr_scan~ : CodeScanningAiScanEnablementPrScan, repository_scan? : CodeScanningAiScanEnablementRepositoryScan, scheduled_repository_scan? : CodeScanningAiScanEnablementScheduledRepositoryScan) -> Self
 pub fn CodeScanningAiScanEnablement::not_equal(Self, Self) -> Bool
 pub fn CodeScanningAiScanEnablement::to_json(Self) -> @json.Json
 pub fn CodeScanningAiScanEnablement::to_repr(Self) -> @debug.Repr
@@ -25818,14 +25820,30 @@ pub fn CodeScanningAiScanEnablementRepositoryScan::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for CodeScanningAiScanEnablementRepositoryScan
 pub impl @json.ToJson for CodeScanningAiScanEnablementRepositoryScan
 
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum CodeScanningAiScanEnablementScheduledRepositoryScan {
+  Enabled
+  Disabled
+  Unknown(String)
+}
+pub fn CodeScanningAiScanEnablementScheduledRepositoryScan::equal(Self, Self) -> Bool
+pub fn CodeScanningAiScanEnablementScheduledRepositoryScan::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CodeScanningAiScanEnablementScheduledRepositoryScan::not_equal(Self, Self) -> Bool
+pub fn CodeScanningAiScanEnablementScheduledRepositoryScan::to_json(Self) -> @json.Json
+pub fn CodeScanningAiScanEnablementScheduledRepositoryScan::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CodeScanningAiScanEnablementScheduledRepositoryScan
+pub impl @json.ToJson for CodeScanningAiScanEnablementScheduledRepositoryScan
+
 #derive(Eq, @debug.Debug)
 pub(all) struct CodeScanningAiScanEnablementUpdate {
   pr_scan : CodeScanningAiScanEnablementUpdatePrScan?
   repository_scan : CodeScanningAiScanEnablementUpdateRepositoryScan?
+  scheduled_repository_scan : CodeScanningAiScanEnablementUpdateScheduledRepositoryScan?
 }
 pub fn CodeScanningAiScanEnablementUpdate::equal(Self, Self) -> Bool
 pub fn CodeScanningAiScanEnablementUpdate::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CodeScanningAiScanEnablementUpdate::new(pr_scan? : CodeScanningAiScanEnablementUpdatePrScan, repository_scan? : CodeScanningAiScanEnablementUpdateRepositoryScan) -> Self
+pub fn CodeScanningAiScanEnablementUpdate::new(pr_scan? : CodeScanningAiScanEnablementUpdatePrScan, repository_scan? : CodeScanningAiScanEnablementUpdateRepositoryScan, scheduled_repository_scan? : CodeScanningAiScanEnablementUpdateScheduledRepositoryScan) -> Self
 pub fn CodeScanningAiScanEnablementUpdate::not_equal(Self, Self) -> Bool
 pub fn CodeScanningAiScanEnablementUpdate::to_json(Self) -> @json.Json
 pub fn CodeScanningAiScanEnablementUpdate::to_repr(Self) -> @debug.Repr
@@ -25861,6 +25879,21 @@ pub fn CodeScanningAiScanEnablementUpdateRepositoryScan::to_json(Self) -> @json.
 pub fn CodeScanningAiScanEnablementUpdateRepositoryScan::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for CodeScanningAiScanEnablementUpdateRepositoryScan
 pub impl @json.ToJson for CodeScanningAiScanEnablementUpdateRepositoryScan
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum CodeScanningAiScanEnablementUpdateScheduledRepositoryScan {
+  Enabled
+  Disabled
+  Custom(String)
+}
+pub fn CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::equal(Self, Self) -> Bool
+pub fn CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::not_equal(Self, Self) -> Bool
+pub fn CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::to_json(Self) -> @json.Json
+pub fn CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CodeScanningAiScanEnablementUpdateScheduledRepositoryScan
+pub impl @json.ToJson for CodeScanningAiScanEnablementUpdateScheduledRepositoryScan
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CodeScanningAiScanOrgEnablementUpdate {
@@ -43259,7 +43292,7 @@ pub(all) struct OrganizationSecretScanningAlert {
   html_url : String?
   locations_url : String?
   state : SecretScanningAlertState?
-  resolution : @jsonkit.Presence[SecretScanningAlertResolution]
+  resolution : @jsonkit.Presence[SecretScanningAlertResolutionResponse]
   resolved_at : @jsonkit.Presence[String]
   resolved_by : @jsonkit.Presence[NullableSimpleUser]
   secret_type : String?
@@ -43289,7 +43322,7 @@ pub(all) struct OrganizationSecretScanningAlert {
 }
 pub fn OrganizationSecretScanningAlert::equal(Self, Self) -> Bool
 pub fn OrganizationSecretScanningAlert::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn OrganizationSecretScanningAlert::new(number? : Int32, created_at? : String, updated_at? : String, url? : String, html_url? : String, locations_url? : String, state? : SecretScanningAlertState, resolution? : SecretScanningAlertResolution, resolved_at? : String, resolved_by? : NullableSimpleUser, secret_type? : String, secret_type_display_name? : String, provider? : String, provider_slug? : String, secret? : String, repository? : SimpleRepository, push_protection_bypassed? : Bool, push_protection_bypassed_by? : NullableSimpleUser, push_protection_bypassed_at? : String, push_protection_bypass_request_reviewer? : NullableSimpleUser, push_protection_bypass_request_reviewer_comment? : String, push_protection_bypass_request_comment? : String, push_protection_bypass_request_html_url? : String, resolution_comment? : String, validity? : OrganizationSecretScanningAlertValidity, publicly_leaked? : Bool, multi_repo? : Bool, is_base64_encoded? : Bool, first_location_detected? : @json.Json, has_more_locations? : Bool, assigned_to? : NullableSimpleUser, closure_request_comment? : String, closure_request_reviewer_comment? : String, closure_request_reviewer? : NullableSimpleUser) -> Self
+pub fn OrganizationSecretScanningAlert::new(number? : Int32, created_at? : String, updated_at? : String, url? : String, html_url? : String, locations_url? : String, state? : SecretScanningAlertState, resolution? : SecretScanningAlertResolutionResponse, resolved_at? : String, resolved_by? : NullableSimpleUser, secret_type? : String, secret_type_display_name? : String, provider? : String, provider_slug? : String, secret? : String, repository? : SimpleRepository, push_protection_bypassed? : Bool, push_protection_bypassed_by? : NullableSimpleUser, push_protection_bypassed_at? : String, push_protection_bypass_request_reviewer? : NullableSimpleUser, push_protection_bypass_request_reviewer_comment? : String, push_protection_bypass_request_comment? : String, push_protection_bypass_request_html_url? : String, resolution_comment? : String, validity? : OrganizationSecretScanningAlertValidity, publicly_leaked? : Bool, multi_repo? : Bool, is_base64_encoded? : Bool, first_location_detected? : @json.Json, has_more_locations? : Bool, assigned_to? : NullableSimpleUser, closure_request_comment? : String, closure_request_reviewer_comment? : String, closure_request_reviewer? : NullableSimpleUser) -> Self
 pub fn OrganizationSecretScanningAlert::not_equal(Self, Self) -> Bool
 pub fn OrganizationSecretScanningAlert::to_json(Self) -> @json.Json
 pub fn OrganizationSecretScanningAlert::to_repr(Self) -> @debug.Repr
@@ -56725,7 +56758,7 @@ pub(all) struct SecretScanningAlert {
   html_url : String?
   locations_url : String?
   state : SecretScanningAlertState?
-  resolution : @jsonkit.Presence[SecretScanningAlertResolution]
+  resolution : @jsonkit.Presence[SecretScanningAlertResolutionResponse]
   resolved_at : @jsonkit.Presence[String]
   resolved_by : @jsonkit.Presence[NullableSimpleUser]
   resolution_comment : @jsonkit.Presence[String]
@@ -56754,7 +56787,7 @@ pub(all) struct SecretScanningAlert {
 }
 pub fn SecretScanningAlert::equal(Self, Self) -> Bool
 pub fn SecretScanningAlert::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SecretScanningAlert::new(number? : Int32, created_at? : String, updated_at? : String, url? : String, html_url? : String, locations_url? : String, state? : SecretScanningAlertState, resolution? : SecretScanningAlertResolution, resolved_at? : String, resolved_by? : NullableSimpleUser, resolution_comment? : String, secret_type? : String, secret_type_display_name? : String, provider? : String, provider_slug? : String, secret? : String, push_protection_bypassed? : Bool, push_protection_bypassed_by? : NullableSimpleUser, push_protection_bypassed_at? : String, push_protection_bypass_request_reviewer? : NullableSimpleUser, push_protection_bypass_request_reviewer_comment? : String, push_protection_bypass_request_comment? : String, push_protection_bypass_request_html_url? : String, validity? : SecretScanningAlertValidity, publicly_leaked? : Bool, multi_repo? : Bool, is_base64_encoded? : Bool, first_location_detected? : @json.Json, has_more_locations? : Bool, assigned_to? : NullableSimpleUser, closure_request_comment? : String, closure_request_reviewer_comment? : String, closure_request_reviewer? : NullableSimpleUser) -> Self
+pub fn SecretScanningAlert::new(number? : Int32, created_at? : String, updated_at? : String, url? : String, html_url? : String, locations_url? : String, state? : SecretScanningAlertState, resolution? : SecretScanningAlertResolutionResponse, resolved_at? : String, resolved_by? : NullableSimpleUser, resolution_comment? : String, secret_type? : String, secret_type_display_name? : String, provider? : String, provider_slug? : String, secret? : String, push_protection_bypassed? : Bool, push_protection_bypassed_by? : NullableSimpleUser, push_protection_bypassed_at? : String, push_protection_bypass_request_reviewer? : NullableSimpleUser, push_protection_bypass_request_reviewer_comment? : String, push_protection_bypass_request_comment? : String, push_protection_bypass_request_html_url? : String, validity? : SecretScanningAlertValidity, publicly_leaked? : Bool, multi_repo? : Bool, is_base64_encoded? : Bool, first_location_detected? : @json.Json, has_more_locations? : Bool, assigned_to? : NullableSimpleUser, closure_request_comment? : String, closure_request_reviewer_comment? : String, closure_request_reviewer? : NullableSimpleUser) -> Self
 pub fn SecretScanningAlert::not_equal(Self, Self) -> Bool
 pub fn SecretScanningAlert::to_json(Self) -> @json.Json
 pub fn SecretScanningAlert::to_repr(Self) -> @debug.Repr
@@ -56782,7 +56815,7 @@ pub(all) enum SecretScanningAlertResolution {
   WontFix
   Revoked
   UsedInTests
-  Unknown(String)
+  Custom(String)
 }
 pub fn SecretScanningAlertResolution::equal(Self, Self) -> Bool
 pub fn SecretScanningAlertResolution::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
@@ -56791,6 +56824,26 @@ pub fn SecretScanningAlertResolution::to_json(Self) -> @json.Json
 pub fn SecretScanningAlertResolution::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for SecretScanningAlertResolution
 pub impl @json.ToJson for SecretScanningAlertResolution
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum SecretScanningAlertResolutionResponse {
+  FalsePositive
+  WontFix
+  Revoked
+  UsedInTests
+  PatternEdited
+  PatternDeleted
+  HiddenByConfig
+  Unknown(String)
+}
+pub fn SecretScanningAlertResolutionResponse::equal(Self, Self) -> Bool
+pub fn SecretScanningAlertResolutionResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SecretScanningAlertResolutionResponse::not_equal(Self, Self) -> Bool
+pub fn SecretScanningAlertResolutionResponse::to_json(Self) -> @json.Json
+pub fn SecretScanningAlertResolutionResponse::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SecretScanningAlertResolutionResponse
+pub impl @json.ToJson for SecretScanningAlertResolutionResponse
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
@@ -56832,7 +56885,7 @@ pub(all) struct SecretScanningAlertWithMetadata {
   html_url : String?
   locations_url : String?
   state : SecretScanningAlertState?
-  resolution : @jsonkit.Presence[SecretScanningAlertResolution]
+  resolution : @jsonkit.Presence[SecretScanningAlertResolutionResponse]
   resolved_at : @jsonkit.Presence[String]
   resolved_by : @jsonkit.Presence[NullableSimpleUser]
   resolution_comment : @jsonkit.Presence[String]
@@ -56862,7 +56915,7 @@ pub(all) struct SecretScanningAlertWithMetadata {
 }
 pub fn SecretScanningAlertWithMetadata::equal(Self, Self) -> Bool
 pub fn SecretScanningAlertWithMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SecretScanningAlertWithMetadata::new(number? : Int32, created_at? : String, updated_at? : String, url? : String, html_url? : String, locations_url? : String, state? : SecretScanningAlertState, resolution? : SecretScanningAlertResolution, resolved_at? : String, resolved_by? : NullableSimpleUser, resolution_comment? : String, secret_type? : String, secret_type_display_name? : String, provider? : String, provider_slug? : String, secret? : String, push_protection_bypassed? : Bool, push_protection_bypassed_by? : NullableSimpleUser, push_protection_bypassed_at? : String, push_protection_bypass_request_reviewer? : NullableSimpleUser, push_protection_bypass_request_reviewer_comment? : String, push_protection_bypass_request_comment? : String, push_protection_bypass_request_html_url? : String, validity? : SecretScanningAlertWithMetadataValidity, publicly_leaked? : Bool, multi_repo? : Bool, is_base64_encoded? : Bool, first_location_detected? : @json.Json, has_more_locations? : Bool, assigned_to? : NullableSimpleUser, closure_request_comment? : String, closure_request_reviewer_comment? : String, closure_request_reviewer? : NullableSimpleUser, metadata? : Array[SecretScanningAlertMetadataItem]) -> Self
+pub fn SecretScanningAlertWithMetadata::new(number? : Int32, created_at? : String, updated_at? : String, url? : String, html_url? : String, locations_url? : String, state? : SecretScanningAlertState, resolution? : SecretScanningAlertResolutionResponse, resolved_at? : String, resolved_by? : NullableSimpleUser, resolution_comment? : String, secret_type? : String, secret_type_display_name? : String, provider? : String, provider_slug? : String, secret? : String, push_protection_bypassed? : Bool, push_protection_bypassed_by? : NullableSimpleUser, push_protection_bypassed_at? : String, push_protection_bypass_request_reviewer? : NullableSimpleUser, push_protection_bypass_request_reviewer_comment? : String, push_protection_bypass_request_comment? : String, push_protection_bypass_request_html_url? : String, validity? : SecretScanningAlertWithMetadataValidity, publicly_leaked? : Bool, multi_repo? : Bool, is_base64_encoded? : Bool, first_location_detected? : @json.Json, has_more_locations? : Bool, assigned_to? : NullableSimpleUser, closure_request_comment? : String, closure_request_reviewer_comment? : String, closure_request_reviewer? : NullableSimpleUser, metadata? : Array[SecretScanningAlertMetadataItem]) -> Self
 pub fn SecretScanningAlertWithMetadata::not_equal(Self, Self) -> Bool
 pub fn SecretScanningAlertWithMetadata::to_json(Self) -> @json.Json
 pub fn SecretScanningAlertWithMetadata::to_repr(Self) -> @debug.Repr
@@ -57708,6 +57761,7 @@ pub impl @json.ToJson for SecretScanningPatternOverride
 #non_exhaustive
 #derive(Eq, @debug.Debug)
 pub(all) enum SecretScanningPatternOverrideDefaultSetting {
+  NotSet
   Disabled
   Enabled
   Unknown(String)
