@@ -51388,36 +51388,42 @@ pub impl @json.FromJson for SecretScanningAlertState with fn from_json(
 
 ///|
 ///
-/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
+/// The reason the alert was resolved, or `null` if the alert is open. Only GitHub can set `pattern_edited`, `pattern_deleted`, or `hidden_by_config`.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
-pub(all) enum SecretScanningAlertResolution {
+pub(all) enum SecretScanningAlertResolutionResponse {
   FalsePositive
   WontFix
   Revoked
   UsedInTests
+  PatternEdited
+  PatternDeleted
+  HiddenByConfig
   Unknown(String)
 }
 
 ///|
-pub extend SecretScanningAlertResolution with Eq::{equal, not_equal}
+pub extend SecretScanningAlertResolutionResponse with Eq::{equal, not_equal}
 
 ///|
-pub extend SecretScanningAlertResolution with @debug.Debug::{to_repr}
+pub extend SecretScanningAlertResolutionResponse with @debug.Debug::{to_repr}
 
 ///|
 ///
 /// Encodes this string enum as JSON.
-pub extend SecretScanningAlertResolution with ToJson::{to_json}
+pub extend SecretScanningAlertResolutionResponse with ToJson::{to_json}
 
 ///|
-pub impl ToJson for SecretScanningAlertResolution with fn to_json(self) {
+pub impl ToJson for SecretScanningAlertResolutionResponse with fn to_json(self) {
   let raw = match self {
-    SecretScanningAlertResolution::FalsePositive => "false_positive"
-    SecretScanningAlertResolution::WontFix => "wont_fix"
-    SecretScanningAlertResolution::Revoked => "revoked"
-    SecretScanningAlertResolution::UsedInTests => "used_in_tests"
-    SecretScanningAlertResolution::Unknown(raw) => raw
+    SecretScanningAlertResolutionResponse::FalsePositive => "false_positive"
+    SecretScanningAlertResolutionResponse::WontFix => "wont_fix"
+    SecretScanningAlertResolutionResponse::Revoked => "revoked"
+    SecretScanningAlertResolutionResponse::UsedInTests => "used_in_tests"
+    SecretScanningAlertResolutionResponse::PatternEdited => "pattern_edited"
+    SecretScanningAlertResolutionResponse::PatternDeleted => "pattern_deleted"
+    SecretScanningAlertResolutionResponse::HiddenByConfig => "hidden_by_config"
+    SecretScanningAlertResolutionResponse::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
 }
@@ -51425,10 +51431,12 @@ pub impl ToJson for SecretScanningAlertResolution with fn to_json(self) {
 ///|
 ///
 /// Decodes this string enum from JSON.
-pub extend SecretScanningAlertResolution with @json.FromJson::{from_json}
+pub extend SecretScanningAlertResolutionResponse with @json.FromJson::{
+  from_json,
+}
 
 ///|
-pub impl @json.FromJson for SecretScanningAlertResolution with fn from_json(
+pub impl @json.FromJson for SecretScanningAlertResolutionResponse with fn from_json(
   value,
   path,
 ) {
@@ -51438,15 +51446,23 @@ pub impl @json.FromJson for SecretScanningAlertResolution with fn from_json(
     raw => {
       match raw {
         "false_positive" =>
-          Option::Some(SecretScanningAlertResolution::FalsePositive)
-        "wont_fix" => Option::Some(SecretScanningAlertResolution::WontFix)
-        "revoked" => Option::Some(SecretScanningAlertResolution::Revoked)
+          Option::Some(SecretScanningAlertResolutionResponse::FalsePositive)
+        "wont_fix" =>
+          Option::Some(SecretScanningAlertResolutionResponse::WontFix)
+        "revoked" =>
+          Option::Some(SecretScanningAlertResolutionResponse::Revoked)
         "used_in_tests" =>
-          Option::Some(SecretScanningAlertResolution::UsedInTests)
+          Option::Some(SecretScanningAlertResolutionResponse::UsedInTests)
+        "pattern_edited" =>
+          Option::Some(SecretScanningAlertResolutionResponse::PatternEdited)
+        "pattern_deleted" =>
+          Option::Some(SecretScanningAlertResolutionResponse::PatternDeleted)
+        "hidden_by_config" =>
+          Option::Some(SecretScanningAlertResolutionResponse::HiddenByConfig)
         _ => Option::None
       }
     },
-    raw => SecretScanningAlertResolution::Unknown(raw),
+    raw => SecretScanningAlertResolutionResponse::Unknown(raw),
   )
 }
 
@@ -51528,7 +51544,7 @@ pub(all) struct OrganizationSecretScanningAlert {
   html_url : String?
   locations_url : String?
   state : SecretScanningAlertState?
-  resolution : @sdkjson.Presence[SecretScanningAlertResolution]
+  resolution : @sdkjson.Presence[SecretScanningAlertResolutionResponse]
   resolved_at : @sdkjson.Presence[String]
   resolved_by : @sdkjson.Presence[NullableSimpleUser]
   secret_type : String?
@@ -51576,7 +51592,7 @@ pub fn OrganizationSecretScanningAlert::new(
   html_url? : String,
   locations_url? : String,
   state? : SecretScanningAlertState,
-  resolution? : SecretScanningAlertResolution,
+  resolution? : SecretScanningAlertResolutionResponse,
   resolved_at? : String,
   resolved_by? : NullableSimpleUser,
   secret_type? : String,
@@ -53146,10 +53162,11 @@ pub impl @json.FromJson for SecretScanningCustomPatternToUpdate with fn from_jso
 
 ///|
 ///
-/// The default push protection setting for this pattern.
+/// The default push protection setting for this pattern. Always `not-set` for custom patterns.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
 pub(all) enum SecretScanningPatternOverrideDefaultSetting {
+  NotSet
   Disabled
   Enabled
   Unknown(String)
@@ -53176,6 +53193,7 @@ pub impl ToJson for SecretScanningPatternOverrideDefaultSetting with fn to_json(
   self,
 ) {
   let raw = match self {
+    SecretScanningPatternOverrideDefaultSetting::NotSet => "not-set"
     SecretScanningPatternOverrideDefaultSetting::Disabled => "disabled"
     SecretScanningPatternOverrideDefaultSetting::Enabled => "enabled"
     SecretScanningPatternOverrideDefaultSetting::Unknown(raw) => raw
@@ -53200,6 +53218,8 @@ pub impl @json.FromJson for SecretScanningPatternOverrideDefaultSetting with fn 
     path,
     raw => {
       match raw {
+        "not-set" =>
+          Option::Some(SecretScanningPatternOverrideDefaultSetting::NotSet)
         "disabled" =>
           Option::Some(SecretScanningPatternOverrideDefaultSetting::Disabled)
         "enabled" =>
@@ -65110,6 +65130,7 @@ pub(all) enum CheckRunConclusion {
   Skipped
   TimedOut
   ActionRequired
+  Stale
   Unknown(String)
 }
 
@@ -65134,6 +65155,7 @@ pub impl ToJson for CheckRunConclusion with fn to_json(self) {
     CheckRunConclusion::Skipped => "skipped"
     CheckRunConclusion::TimedOut => "timed_out"
     CheckRunConclusion::ActionRequired => "action_required"
+    CheckRunConclusion::Stale => "stale"
     CheckRunConclusion::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
@@ -65158,6 +65180,7 @@ pub impl @json.FromJson for CheckRunConclusion with fn from_json(value, path) {
         "skipped" => Option::Some(CheckRunConclusion::Skipped)
         "timed_out" => Option::Some(CheckRunConclusion::TimedOut)
         "action_required" => Option::Some(CheckRunConclusion::ActionRequired)
+        "stale" => Option::Some(CheckRunConclusion::Stale)
         _ => Option::None
       }
     },
@@ -67422,11 +67445,85 @@ pub impl @json.FromJson for CodeScanningAiScanEnablementRepositoryScan with fn f
 
 ///|
 ///
+/// Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum CodeScanningAiScanEnablementScheduledRepositoryScan {
+  Enabled
+  Disabled
+  Unknown(String)
+}
+
+///|
+pub extend CodeScanningAiScanEnablementScheduledRepositoryScan with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CodeScanningAiScanEnablementScheduledRepositoryScan with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend CodeScanningAiScanEnablementScheduledRepositoryScan with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CodeScanningAiScanEnablementScheduledRepositoryScan with fn to_json(
+  self,
+) {
+  let raw = match self {
+    CodeScanningAiScanEnablementScheduledRepositoryScan::Enabled => "enabled"
+    CodeScanningAiScanEnablementScheduledRepositoryScan::Disabled => "disabled"
+    CodeScanningAiScanEnablementScheduledRepositoryScan::Unknown(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend CodeScanningAiScanEnablementScheduledRepositoryScan with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CodeScanningAiScanEnablementScheduledRepositoryScan with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "enabled" =>
+          Option::Some(
+            CodeScanningAiScanEnablementScheduledRepositoryScan::Enabled,
+          )
+        "disabled" =>
+          Option::Some(
+            CodeScanningAiScanEnablementScheduledRepositoryScan::Disabled,
+          )
+        _ => Option::None
+      }
+    },
+    raw => CodeScanningAiScanEnablementScheduledRepositoryScan::Unknown(raw),
+  )
+}
+
+///|
+///
 /// AI Scan enablement for a repository.
 #derive(Eq, @debug.Debug)
 pub(all) struct CodeScanningAiScanEnablement {
   pr_scan : CodeScanningAiScanEnablementPrScan
   repository_scan : CodeScanningAiScanEnablementRepositoryScan?
+  scheduled_repository_scan : CodeScanningAiScanEnablementScheduledRepositoryScan?
 }
 
 ///|
@@ -67441,8 +67538,9 @@ pub extend CodeScanningAiScanEnablement with @debug.Debug::{to_repr}
 pub fn CodeScanningAiScanEnablement::new(
   pr_scan~ : CodeScanningAiScanEnablementPrScan,
   repository_scan? : CodeScanningAiScanEnablementRepositoryScan,
+  scheduled_repository_scan? : CodeScanningAiScanEnablementScheduledRepositoryScan,
 ) -> CodeScanningAiScanEnablement {
-  { pr_scan, repository_scan, }
+  { pr_scan, repository_scan, scheduled_repository_scan, }
 }
 
 ///|
@@ -67455,6 +67553,7 @@ pub impl ToJson for CodeScanningAiScanEnablement with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .field("pr_scan", self.pr_scan)
   .opt("repository_scan", self.repository_scan)
+  .opt("scheduled_repository_scan", self.scheduled_repository_scan)
   .build()
 }
 
@@ -67472,6 +67571,9 @@ pub impl @json.FromJson for CodeScanningAiScanEnablement with fn from_json(
   {
     pr_scan: required_field(obj, "pr_scan", path),
     repository_scan: @sdkjson.opt_field(obj, "repository_scan", path),
+    scheduled_repository_scan: @sdkjson.opt_field(
+      obj, "scheduled_repository_scan", path,
+    ),
   }
 }
 
@@ -67612,11 +67714,90 @@ pub impl @json.FromJson for CodeScanningAiScanEnablementUpdateRepositoryScan wit
 
 ///|
 ///
+/// Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories (`repository_scan`) must already be enabled, or be enabled in the same request.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum CodeScanningAiScanEnablementUpdateScheduledRepositoryScan {
+  Enabled
+  Disabled
+  Custom(String)
+}
+
+///|
+pub extend CodeScanningAiScanEnablementUpdateScheduledRepositoryScan with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CodeScanningAiScanEnablementUpdateScheduledRepositoryScan with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend CodeScanningAiScanEnablementUpdateScheduledRepositoryScan with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CodeScanningAiScanEnablementUpdateScheduledRepositoryScan with fn to_json(
+  self,
+) {
+  let raw = match self {
+    CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::Enabled =>
+      "enabled"
+    CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::Disabled =>
+      "disabled"
+    CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::Custom(raw) =>
+      raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend CodeScanningAiScanEnablementUpdateScheduledRepositoryScan with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CodeScanningAiScanEnablementUpdateScheduledRepositoryScan with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "enabled" =>
+          Option::Some(
+            CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::Enabled,
+          )
+        "disabled" =>
+          Option::Some(
+            CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::Disabled,
+          )
+        _ => Option::None
+      }
+    },
+    raw => {
+      CodeScanningAiScanEnablementUpdateScheduledRepositoryScan::Custom(raw)
+    },
+  )
+}
+
+///|
+///
 /// AI Scan enablement update for a repository.
 #derive(Eq, @debug.Debug)
 pub(all) struct CodeScanningAiScanEnablementUpdate {
   pr_scan : CodeScanningAiScanEnablementUpdatePrScan?
   repository_scan : CodeScanningAiScanEnablementUpdateRepositoryScan?
+  scheduled_repository_scan : CodeScanningAiScanEnablementUpdateScheduledRepositoryScan?
 }
 
 ///|
@@ -67631,8 +67812,9 @@ pub extend CodeScanningAiScanEnablementUpdate with @debug.Debug::{to_repr}
 pub fn CodeScanningAiScanEnablementUpdate::new(
   pr_scan? : CodeScanningAiScanEnablementUpdatePrScan,
   repository_scan? : CodeScanningAiScanEnablementUpdateRepositoryScan,
+  scheduled_repository_scan? : CodeScanningAiScanEnablementUpdateScheduledRepositoryScan,
 ) -> CodeScanningAiScanEnablementUpdate {
-  { pr_scan, repository_scan, }
+  { pr_scan, repository_scan, scheduled_repository_scan, }
 }
 
 ///|
@@ -67645,6 +67827,7 @@ pub impl ToJson for CodeScanningAiScanEnablementUpdate with fn to_json(self) {
   @sdkjson.ObjBuilder::new()
   .opt("pr_scan", self.pr_scan)
   .opt("repository_scan", self.repository_scan)
+  .opt("scheduled_repository_scan", self.scheduled_repository_scan)
   .build()
 }
 
@@ -67662,6 +67845,9 @@ pub impl @json.FromJson for CodeScanningAiScanEnablementUpdate with fn from_json
   {
     pr_scan: @sdkjson.opt_field(obj, "pr_scan", path),
     repository_scan: @sdkjson.opt_field(obj, "repository_scan", path),
+    scheduled_repository_scan: @sdkjson.opt_field(
+      obj, "scheduled_repository_scan", path,
+    ),
   }
 }
 
@@ -94943,7 +95129,7 @@ pub(all) struct SecretScanningAlert {
   html_url : String?
   locations_url : String?
   state : SecretScanningAlertState?
-  resolution : @sdkjson.Presence[SecretScanningAlertResolution]
+  resolution : @sdkjson.Presence[SecretScanningAlertResolutionResponse]
   resolved_at : @sdkjson.Presence[String]
   resolved_by : @sdkjson.Presence[NullableSimpleUser]
   resolution_comment : @sdkjson.Presence[String]
@@ -94990,7 +95176,7 @@ pub fn SecretScanningAlert::new(
   html_url? : String,
   locations_url? : String,
   state? : SecretScanningAlertState,
-  resolution? : SecretScanningAlertResolution,
+  resolution? : SecretScanningAlertResolutionResponse,
   resolved_at? : String,
   resolved_by? : NullableSimpleUser,
   resolution_comment? : String,
@@ -95337,7 +95523,7 @@ pub(all) struct SecretScanningAlertWithMetadata {
   html_url : String?
   locations_url : String?
   state : SecretScanningAlertState?
-  resolution : @sdkjson.Presence[SecretScanningAlertResolution]
+  resolution : @sdkjson.Presence[SecretScanningAlertResolutionResponse]
   resolved_at : @sdkjson.Presence[String]
   resolved_by : @sdkjson.Presence[NullableSimpleUser]
   resolution_comment : @sdkjson.Presence[String]
@@ -95385,7 +95571,7 @@ pub fn SecretScanningAlertWithMetadata::new(
   html_url? : String,
   locations_url? : String,
   state? : SecretScanningAlertState,
-  resolution? : SecretScanningAlertResolution,
+  resolution? : SecretScanningAlertResolutionResponse,
   resolved_at? : String,
   resolved_by? : NullableSimpleUser,
   resolution_comment? : String,
@@ -95604,6 +95790,70 @@ pub impl @json.FromJson for SecretScanningAlertWithMetadata with fn from_json(
     ),
     metadata: @sdkjson.opt_field(obj, "metadata", path),
   }
+}
+
+///|
+///
+/// **Required when the `state` is `resolved`.** The reason for resolving the alert.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum SecretScanningAlertResolution {
+  FalsePositive
+  WontFix
+  Revoked
+  UsedInTests
+  Custom(String)
+}
+
+///|
+pub extend SecretScanningAlertResolution with Eq::{equal, not_equal}
+
+///|
+pub extend SecretScanningAlertResolution with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend SecretScanningAlertResolution with ToJson::{to_json}
+
+///|
+pub impl ToJson for SecretScanningAlertResolution with fn to_json(self) {
+  let raw = match self {
+    SecretScanningAlertResolution::FalsePositive => "false_positive"
+    SecretScanningAlertResolution::WontFix => "wont_fix"
+    SecretScanningAlertResolution::Revoked => "revoked"
+    SecretScanningAlertResolution::UsedInTests => "used_in_tests"
+    SecretScanningAlertResolution::Custom(raw) => raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend SecretScanningAlertResolution with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for SecretScanningAlertResolution with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "false_positive" =>
+          Option::Some(SecretScanningAlertResolution::FalsePositive)
+        "wont_fix" => Option::Some(SecretScanningAlertResolution::WontFix)
+        "revoked" => Option::Some(SecretScanningAlertResolution::Revoked)
+        "used_in_tests" =>
+          Option::Some(SecretScanningAlertResolution::UsedInTests)
+        _ => Option::None
+      }
+    },
+    raw => SecretScanningAlertResolution::Custom(raw),
+  )
 }
 
 ///|
