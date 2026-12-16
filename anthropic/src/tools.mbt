@@ -48,8 +48,8 @@ pub fn tool_choice_none() -> ToolChoice {
 ///   assert_eq(tools.finish()[0].2, {})
 /// }
 /// ```
-pub struct ToolUseAccumulator {
-  priv calls : Array[PendingToolUse]
+struct ToolUseAccumulator {
+  calls : Array[PendingToolUse]
 }
 
 ///|

@@ -1,9 +1,9 @@
 ///|
 /// A thin OpenAI client backed by the runtime-free mttp Client.
-pub struct OpenAI {
-  priv client : @client.Client
-  priv default_headers : @http.Headers
-  priv bearer_error : String?
+struct OpenAI {
+  client : @client.Client
+  default_headers : @http.Headers
+  bearer_error : String?
 }
 
 ///|

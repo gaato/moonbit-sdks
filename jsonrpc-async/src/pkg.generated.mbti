@@ -30,9 +30,7 @@ pub struct Child {
 }
 pub async fn Child::shutdown(Self, timeout_ms? : Int32) -> Int32
 
-pub struct Connection {
-  // private fields
-}
+type Connection
 pub async fn Connection::call(Self, String, params? : @json.Json, timeout_ms? : Int32) -> @json.Json raise RpcFailure
 pub fn Connection::close(Self) -> Unit
 pub fn Connection::decode_errors(Self) -> Int32

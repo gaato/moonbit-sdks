@@ -33,9 +33,7 @@ pub fn ApiErrorBody::equal(Self, Self) -> Bool
 pub fn ApiErrorBody::not_equal(Self, Self) -> Bool
 pub fn ApiErrorBody::to_repr(Self) -> @debug.Repr
 
-pub struct GitHub {
-  // private fields
-}
+type GitHub
 pub async fn[T] GitHub::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?) -> Result[T, GitHubFailure]
 pub fn GitHub::from_client(@client.Client, graphql_url? : String) -> Self
 pub async fn GitHub::graphql(Self, query~ : String, variables? : @json.Json, operation_name? : String) -> Result[@json.Json, GitHubFailure]

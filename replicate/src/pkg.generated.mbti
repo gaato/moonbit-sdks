@@ -82,9 +82,7 @@ pub(all) enum PageKind {
   NextUrl
 }
 
-pub struct Replicate {
-  // private fields
-}
+type Replicate
 pub async fn Replicate::account_get(Self) -> Result[@gen.AccountGetResponse, Failure]
 pub async fn[T] Replicate::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation? : String) -> Result[T, Failure]
 pub async fn Replicate::collections_get(Self, collection_slug~ : String) -> Result[@gen.SchemasCollectionResponse, Failure]

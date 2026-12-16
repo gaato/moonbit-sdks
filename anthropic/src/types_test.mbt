@@ -131,7 +131,9 @@ test "api_error extracts only valid status and rate-limit envelopes" {
   for
     malformed in [
       b"{}", b"{\"type\":\"not_error\",\"error\":{\"type\":\"x\",\"message\":\"y\"}}",
-      b"{\"type\":\"error\",\"error\":{\"message\":\"missing type\"}}",
+      b"{\"type\":\"error\",\"error\":{\"message\":\"missing type\"}}", b"{\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\"}}",
+      b"{\"type\":\"error\",\"error\":{\"type\":\"api_error\",\"message\":42}}",
+      b"{\"type\":\"error\",\"error\":null}",
     ] {
     assert_eq(
       @anthropic.api_error(
@@ -148,5 +150,21 @@ test "api_error extracts only valid status and rate-limit envelopes" {
   assert_eq(
     @anthropic.api_error(@anthropic.Validation("not an HTTP error")),
     None,
+  )
+}
+
+///|
+test "api_error preserves unknown error kinds even without a message" {
+  let body = b"{\"type\":\"error\",\"error\":{\"type\":\"future_error\",\"retry\":true}}"
+  assert_eq(
+    @anthropic.api_error(
+      @anthropic.Response(
+        @client.UnexpectedStatus(
+          { status: 429, headers: @http.Headers::empty(), },
+          body~,
+        ),
+      ),
+    ),
+    Some({ type_: "future_error", message: "", }),
   )
 }

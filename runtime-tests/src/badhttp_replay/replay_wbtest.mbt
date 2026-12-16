@@ -51,12 +51,12 @@ async fn replay(raw : Bytes, client : async (String) -> Unit) -> Unit {
     defer server.close()
     @async.with_task_group(group => {
       group.spawn_bg(no_wait=true, () => {
-        let (conn, _) = server.accept()
+        let conn = server.accept()
         defer conn.close()
         ignore(conn.read_until(b"\r\n\r\n"))
         conn.write(raw)
       })
-      client("http://\{server.addr}")
+      client("http://\{server.local_addr()}")
     })
   })
 }

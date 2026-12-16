@@ -31,20 +31,20 @@ pub type NotificationHandler = async (String, Json?) -> Unit
 
 ///|
 /// A bidirectional NDJSON connection whose tasks belong to the supplied group.
-pub struct Connection {
-  priv writer : &@io.BinaryWriter
-  priv close_writer : () -> Unit
-  priv envelope : @jsonrpc.Envelope
-  priv mutex : @async.Mutex
-  priv pending : Map[@jsonrpc.RequestId, @aqueue.Queue[Json]]
-  priv notifications : @aqueue.Queue[(String, Json?)]
-  priv max_notifications : Int32
-  priv handlers : @async.Semaphore
-  priv replies : @async.Semaphore
-  priv mut next_id : Int64
-  priv mut closed : Bool
-  priv mut writer_closed : Bool
-  priv mut errors : Int32
+struct Connection {
+  writer : &@io.BinaryWriter
+  close_writer : () -> Unit
+  envelope : @jsonrpc.Envelope
+  mutex : @async.Mutex
+  pending : Map[@jsonrpc.RequestId, @aqueue.Queue[Json]]
+  notifications : @aqueue.Queue[(String, Json?)]
+  max_notifications : Int32
+  handlers : @async.Semaphore
+  replies : @async.Semaphore
+  mut next_id : Int64
+  mut closed : Bool
+  mut writer_closed : Bool
+  mut errors : Int32
 }
 
 ///|

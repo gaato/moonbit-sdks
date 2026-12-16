@@ -262,9 +262,7 @@ pub fn PetStatus::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for PetStatus
 pub impl @json.ToJson for PetStatus
 
-pub struct Petstore3 {
-  // private fields
-}
+type Petstore3
 pub async fn Petstore3::add_pet(Self, Pet) -> Result[Pet, Failure]
 pub async fn[T] Petstore3::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation? : String) -> Result[T, Failure]
 pub async fn Petstore3::create_user(Self, User) -> Result[User, Failure]

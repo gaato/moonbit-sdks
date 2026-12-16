@@ -2,11 +2,11 @@
 
 ///|
 /// Transport-independent client. Sharing a runtime Client also shares its retry budget.
-pub struct Jina {
-  priv client : @client.Client
-  priv auth : Auth
-  priv base_url : String
-  priv server_urls : Map[String, String]
+struct Jina {
+  client : @client.Client
+  auth : Auth
+  base_url : String
+  server_urls : Map[String, String]
 }
 
 ///|

@@ -4,7 +4,7 @@ name: Canary
 
 on:
   schedule:
-    # 06:17 JST, after gaato/moonbit-docker rebuilds the latest and nightly images.
+    # 06:17 JST, after gaato/moonbit-docker rebuilds the toolchain images.
     - cron: "17 21 * * *"
   workflow_dispatch:
 
@@ -15,5 +15,29 @@ jobs:
   canary:
     uses: gaato/.github/.github/workflows/moonbit-canary.yml@main
     with:
+      legacy-ref: 909a3fe4e36aaf4f5f0e4524f0e3ec8fe9274591 # Last main before the 1.0 migration
       gates: scripts/gates.sh
       uv: true
+
+  legacy-libraries:
+    # The workspace's loopback tests need the 1.0 socket API. The five
+    # published libraries still work with 0.10.22, so test their current
+    # sources in addition to the full legacy revision above.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    container:
+      image: ghcr.io/gaato/moonbit:0.10.22-124d61d05
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test current libraries on all four backends
+        env:
+          MOON_CC: cc
+        run: |
+          moon version --all
+          moon update
+          moon test --target wasm-gc,wasm,native,js --deny-warn \
+            openai/src openai/src/gen anthropic/src anthropic/src/gen \
+            github/src github/src/gen gemini/src gemini/src/gen \
+            cloudflare_dns/src cloudflare_dns/src/gen

@@ -4,11 +4,11 @@
 /// Request and response shapes come from the generated `gen` package, which is
 /// produced from the vendored first-party OpenAPI document; this facade adds a
 /// small stable vocabulary on top of it.
-pub struct Anthropic {
-  priv client : @client.Client
-  priv version : String
-  priv default_headers : @http.Headers
-  priv bearer_error : String?
+struct Anthropic {
+  client : @client.Client
+  version : String
+  default_headers : @http.Headers
+  bearer_error : String?
 }
 
 ///|

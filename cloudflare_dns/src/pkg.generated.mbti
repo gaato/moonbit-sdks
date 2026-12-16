@@ -23,9 +23,7 @@ pub(all) enum Auth {
 pub fn Auth::to_repr(Self) -> @debug.Repr
 pub impl @debug.Debug for Auth
 
-pub struct CloudflareDns {
-  // private fields
-}
+type CloudflareDns
 pub async fn CloudflareDns::batch_dns_records(Self, zone_id~ : String, @gen.DnsBatch, include_shadow_metadata? : Bool) -> Result[@gen.DnsBatchResult, Failure]
 pub async fn[T] CloudflareDns::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation? : String) -> Result[T, Failure]
 pub async fn CloudflareDns::create_dns_record(Self, zone_id~ : String, @gen.DnsRecord, include_shadow_metadata? : Bool) -> Result[@gen.DnsRecordResponse, Failure]

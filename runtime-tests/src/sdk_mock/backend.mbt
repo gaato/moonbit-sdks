@@ -11,10 +11,10 @@ pub(all) struct Buffered {
 
 ///|
 /// Test-only suffix expectations over mttp's strict backend stub.
-pub struct FakeBackend {
-  priv stub : @testing.BackendStub
-  priv requests : Array[@http.Request]
-  priv closed_streams : Ref[Int32]
+struct FakeBackend {
+  stub : @testing.BackendStub
+  requests : Array[@http.Request]
+  closed_streams : Ref[Int32]
 }
 
 ///|

@@ -37,6 +37,7 @@ pub fn models_list_request(before_id? : String, after_id? : String, limit? : Int
 // Errors
 
 // Types and methods
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct APIError {
   message : String
@@ -44,6 +45,7 @@ pub(all) struct APIError {
 }
 pub fn APIError::equal(Self, Self) -> Bool
 pub fn APIError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn APIError::new(message~ : String, type_~ : String) -> Self
 pub fn APIError::not_equal(Self, Self) -> Bool
 pub fn APIError::to_json(Self) -> @json.Json
@@ -82,6 +84,7 @@ pub fn AssistantInputMessage::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for AssistantInputMessage
 pub impl @json.ToJson for AssistantInputMessage
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct AuthenticationError {
   message : String
@@ -89,6 +92,7 @@ pub(all) struct AuthenticationError {
 }
 pub fn AuthenticationError::equal(Self, Self) -> Bool
 pub fn AuthenticationError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn AuthenticationError::new(message~ : String, type_~ : String) -> Self
 pub fn AuthenticationError::not_equal(Self, Self) -> Bool
 pub fn AuthenticationError::to_json(Self) -> @json.Json
@@ -203,6 +207,7 @@ pub fn BashTool20250124CacheControl::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for BashTool20250124CacheControl
 pub impl @json.ToJson for BashTool20250124CacheControl
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct BillingError {
   message : String
@@ -210,6 +215,7 @@ pub(all) struct BillingError {
 }
 pub fn BillingError::equal(Self, Self) -> Bool
 pub fn BillingError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn BillingError::new(message~ : String, type_~ : String) -> Self
 pub fn BillingError::not_equal(Self, Self) -> Bool
 pub fn BillingError::to_json(Self) -> @json.Json
@@ -1895,6 +1901,7 @@ pub(all) enum CountMessageTokensParamsToolsItem {
   WebFetchTool20260318(WebFetchTool20260318)
   ToolSearchToolBM2520251119(ToolSearchToolBM2520251119)
   ToolSearchToolRegex20251119(ToolSearchToolRegex20251119)
+  WaitTool20261101(WaitTool20261101)
   Unknown(String, @json.Json)
 }
 pub fn CountMessageTokensParamsToolsItem::equal(Self, Self) -> Bool
@@ -2028,6 +2035,7 @@ pub(all) enum CreateMessageParamsToolsItem {
   WebFetchTool20260318(WebFetchTool20260318)
   ToolSearchToolBM2520251119(ToolSearchToolBM2520251119)
   ToolSearchToolRegex20251119(ToolSearchToolRegex20251119)
+  WaitTool20261101(WaitTool20261101)
   Unknown(String, @json.Json)
 }
 pub fn CreateMessageParamsToolsItem::equal(Self, Self) -> Bool
@@ -2078,6 +2086,17 @@ pub impl @json.FromJson for DirectCaller
 pub impl @json.ToJson for DirectCaller
 
 #derive(Eq, @debug.Debug)
+pub(all) struct DocumentTextLimitExceededErrorDetails {
+}
+pub fn DocumentTextLimitExceededErrorDetails::equal(Self, Self) -> Bool
+pub fn DocumentTextLimitExceededErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn DocumentTextLimitExceededErrorDetails::not_equal(Self, Self) -> Bool
+pub fn DocumentTextLimitExceededErrorDetails::to_json(Self) -> @json.Json
+pub fn DocumentTextLimitExceededErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for DocumentTextLimitExceededErrorDetails
+pub impl @json.ToJson for DocumentTextLimitExceededErrorDetails
+
+#derive(Eq, @debug.Debug)
 pub(all) struct EffortCapability {
   high : CapabilitySupport
   low : CapabilitySupport
@@ -2124,6 +2143,7 @@ pub fn EnforcedSpendLimitReachedErrorDetails::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for EnforcedSpendLimitReachedErrorDetails
 pub impl @json.ToJson for EnforcedSpendLimitReachedErrorDetails
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct ErrorResponse {
   error : ErrorResponseError
@@ -2131,6 +2151,7 @@ pub(all) struct ErrorResponse {
 }
 pub fn ErrorResponse::equal(Self, Self) -> Bool
 pub fn ErrorResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn ErrorResponse::new(error~ : ErrorResponseError, request_id? : String) -> Self
 pub fn ErrorResponse::not_equal(Self, Self) -> Bool
 pub fn ErrorResponse::to_json(Self) -> @json.Json
@@ -2139,6 +2160,7 @@ pub impl @json.FromJson for ErrorResponse
 pub impl @json.ToJson for ErrorResponse
 
 #non_exhaustive
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) enum ErrorResponseError {
   ApiError(APIError)
@@ -2188,6 +2210,7 @@ pub fn FileImageSource::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for FileImageSource
 pub impl @json.ToJson for FileImageSource
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct GatewayTimeoutError {
   message : String
@@ -2195,6 +2218,7 @@ pub(all) struct GatewayTimeoutError {
 }
 pub fn GatewayTimeoutError::equal(Self, Self) -> Bool
 pub fn GatewayTimeoutError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn GatewayTimeoutError::new(message~ : String, type_~ : String) -> Self
 pub fn GatewayTimeoutError::not_equal(Self, Self) -> Bool
 pub fn GatewayTimeoutError::to_json(Self) -> @json.Json
@@ -2215,6 +2239,17 @@ pub fn ImageDimensionsTooLargeErrorDetails::to_json(Self) -> @json.Json
 pub fn ImageDimensionsTooLargeErrorDetails::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ImageDimensionsTooLargeErrorDetails
 pub impl @json.ToJson for ImageDimensionsTooLargeErrorDetails
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InferenceGeoRequiredErrorDetails {
+}
+pub fn InferenceGeoRequiredErrorDetails::equal(Self, Self) -> Bool
+pub fn InferenceGeoRequiredErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn InferenceGeoRequiredErrorDetails::not_equal(Self, Self) -> Bool
+pub fn InferenceGeoRequiredErrorDetails::to_json(Self) -> @json.Json
+pub fn InferenceGeoRequiredErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for InferenceGeoRequiredErrorDetails
+pub impl @json.ToJson for InferenceGeoRequiredErrorDetails
 
 #non_exhaustive
 #derive(Eq, @debug.Debug)
@@ -2289,6 +2324,7 @@ pub fn InputMessageUnion::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for InputMessageUnion
 pub impl @json.ToJson for InputMessageUnion
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct InvalidRequestError {
   message : String
@@ -2296,6 +2332,7 @@ pub(all) struct InvalidRequestError {
 }
 pub fn InvalidRequestError::equal(Self, Self) -> Bool
 pub fn InvalidRequestError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn InvalidRequestError::new(message~ : String, type_~ : String) -> Self
 pub fn InvalidRequestError::not_equal(Self, Self) -> Bool
 pub fn InvalidRequestError::to_json(Self) -> @json.Json
@@ -2315,6 +2352,17 @@ pub fn JsonOutputFormat::to_json(Self) -> @json.Json
 pub fn JsonOutputFormat::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for JsonOutputFormat
 pub impl @json.ToJson for JsonOutputFormat
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LinkedBillingRequiredErrorDetails {
+}
+pub fn LinkedBillingRequiredErrorDetails::equal(Self, Self) -> Bool
+pub fn LinkedBillingRequiredErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn LinkedBillingRequiredErrorDetails::not_equal(Self, Self) -> Bool
+pub fn LinkedBillingRequiredErrorDetails::to_json(Self) -> @json.Json
+pub fn LinkedBillingRequiredErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for LinkedBillingRequiredErrorDetails
+pub impl @json.ToJson for LinkedBillingRequiredErrorDetails
 
 #derive(Eq, @debug.Debug)
 pub(all) struct LinkedOrganizationBillingUnavailableErrorDetails {
@@ -2353,6 +2401,32 @@ pub fn ListResponseModelInfo::to_json(Self) -> @json.Json
 pub fn ListResponseModelInfo::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ListResponseModelInfo
 pub impl @json.ToJson for ListResponseModelInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MediaDownloadFailedErrorDetails {
+  paths : Array[String]
+}
+pub fn MediaDownloadFailedErrorDetails::equal(Self, Self) -> Bool
+pub fn MediaDownloadFailedErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn MediaDownloadFailedErrorDetails::new(paths~ : Array[String]) -> Self
+pub fn MediaDownloadFailedErrorDetails::not_equal(Self, Self) -> Bool
+pub fn MediaDownloadFailedErrorDetails::to_json(Self) -> @json.Json
+pub fn MediaDownloadFailedErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for MediaDownloadFailedErrorDetails
+pub impl @json.ToJson for MediaDownloadFailedErrorDetails
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MediaProcessingFailedErrorDetails {
+  paths : Array[String]
+}
+pub fn MediaProcessingFailedErrorDetails::equal(Self, Self) -> Bool
+pub fn MediaProcessingFailedErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn MediaProcessingFailedErrorDetails::new(paths~ : Array[String]) -> Self
+pub fn MediaProcessingFailedErrorDetails::not_equal(Self, Self) -> Bool
+pub fn MediaProcessingFailedErrorDetails::to_json(Self) -> @json.Json
+pub fn MediaProcessingFailedErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for MediaProcessingFailedErrorDetails
+pub impl @json.ToJson for MediaProcessingFailedErrorDetails
 
 #derive(Eq, @debug.Debug)
 pub(all) struct MemoryTool20250818 {
@@ -2517,6 +2591,7 @@ pub impl @json.ToJson for Metadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ModelCapabilities {
+  async_tools : CapabilitySupport
   batch : CapabilitySupport
   citations : CapabilitySupport
   code_execution : CapabilitySupport
@@ -2530,7 +2605,7 @@ pub(all) struct ModelCapabilities {
 }
 pub fn ModelCapabilities::equal(Self, Self) -> Bool
 pub fn ModelCapabilities::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ModelCapabilities::new(batch~ : CapabilitySupport, citations~ : CapabilitySupport, code_execution~ : CapabilitySupport, context_management~ : ContextManagementCapability, effort~ : EffortCapability, image_input~ : CapabilitySupport, pdf_input~ : CapabilitySupport, server_tools~ : ServerToolsCapability, structured_outputs~ : CapabilitySupport, thinking~ : ThinkingCapability) -> Self
+pub fn ModelCapabilities::new(async_tools~ : CapabilitySupport, batch~ : CapabilitySupport, citations~ : CapabilitySupport, code_execution~ : CapabilitySupport, context_management~ : ContextManagementCapability, effort~ : EffortCapability, image_input~ : CapabilitySupport, pdf_input~ : CapabilitySupport, server_tools~ : ServerToolsCapability, structured_outputs~ : CapabilitySupport, thinking~ : ThinkingCapability) -> Self
 pub fn ModelCapabilities::not_equal(Self, Self) -> Bool
 pub fn ModelCapabilities::to_json(Self) -> @json.Json
 pub fn ModelCapabilities::to_repr(Self) -> @debug.Repr
@@ -2609,6 +2684,7 @@ pub fn ModelsListLifecycleItem::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ModelsListLifecycleItem
 pub impl @json.ToJson for ModelsListLifecycleItem
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct NotFoundError {
   message : String
@@ -2616,6 +2692,7 @@ pub(all) struct NotFoundError {
 }
 pub fn NotFoundError::equal(Self, Self) -> Bool
 pub fn NotFoundError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn NotFoundError::new(message~ : String, type_~ : String) -> Self
 pub fn NotFoundError::not_equal(Self, Self) -> Bool
 pub fn NotFoundError::to_json(Self) -> @json.Json
@@ -2674,6 +2751,7 @@ pub fn OutputTokensDetails::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for OutputTokensDetails
 pub impl @json.ToJson for OutputTokensDetails
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct OverloadedError {
   message : String
@@ -2681,6 +2759,7 @@ pub(all) struct OverloadedError {
 }
 pub fn OverloadedError::equal(Self, Self) -> Bool
 pub fn OverloadedError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn OverloadedError::new(message~ : String, type_~ : String) -> Self
 pub fn OverloadedError::not_equal(Self, Self) -> Bool
 pub fn OverloadedError::to_json(Self) -> @json.Json
@@ -2688,6 +2767,7 @@ pub fn OverloadedError::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for OverloadedError
 pub impl @json.ToJson for OverloadedError
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct PermissionError {
   message : String
@@ -2695,6 +2775,7 @@ pub(all) struct PermissionError {
 }
 pub fn PermissionError::equal(Self, Self) -> Bool
 pub fn PermissionError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn PermissionError::new(message~ : String, type_~ : String) -> Self
 pub fn PermissionError::not_equal(Self, Self) -> Bool
 pub fn PermissionError::to_json(Self) -> @json.Json
@@ -2727,6 +2808,7 @@ pub fn RampLimitExceededErrorDetails::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for RampLimitExceededErrorDetails
 pub impl @json.ToJson for RampLimitExceededErrorDetails
 
+#deprecated
 #derive(Eq, @debug.Debug)
 pub(all) struct RateLimitError {
   message : String
@@ -2734,6 +2816,7 @@ pub(all) struct RateLimitError {
 }
 pub fn RateLimitError::equal(Self, Self) -> Bool
 pub fn RateLimitError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+#deprecated
 pub fn RateLimitError::new(message~ : String, type_~ : String) -> Self
 pub fn RateLimitError::not_equal(Self, Self) -> Bool
 pub fn RateLimitError::to_json(Self) -> @json.Json
@@ -2749,6 +2832,7 @@ pub(all) enum RefusalCategory {
   FrontierLlm
   ReasoningExtraction
   GeneralHarms
+  Cryptanalysis
   Unknown(String)
 }
 pub fn RefusalCategory::equal(Self, Self) -> Bool
@@ -3253,6 +3337,17 @@ pub impl @json.FromJson for RequestImageTransformationsOversizedImage
 pub impl @json.ToJson for RequestImageTransformationsOversizedImage
 
 #derive(Eq, @debug.Debug)
+pub(all) struct RequestJsonValuesLimitExceededErrorDetails {
+}
+pub fn RequestJsonValuesLimitExceededErrorDetails::equal(Self, Self) -> Bool
+pub fn RequestJsonValuesLimitExceededErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn RequestJsonValuesLimitExceededErrorDetails::not_equal(Self, Self) -> Bool
+pub fn RequestJsonValuesLimitExceededErrorDetails::to_json(Self) -> @json.Json
+pub fn RequestJsonValuesLimitExceededErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for RequestJsonValuesLimitExceededErrorDetails
+pub impl @json.ToJson for RequestJsonValuesLimitExceededErrorDetails
+
+#derive(Eq, @debug.Debug)
 pub(all) struct RequestPageLocationCitation {
   cited_text : String
   document_index : Int32
@@ -3628,13 +3723,14 @@ pub(all) struct RequestToolResultBlock {
   cache_control : @jsonkit.Presence[RequestToolResultBlockCacheControl]
   content : RequestToolResultBlockContent?
   is_error : Bool?
+  status : RequestToolResultBlockStatus?
   tool_use_id : String
   toolset_name : @jsonkit.Presence[String]
   type_ : String
 }
 pub fn RequestToolResultBlock::equal(Self, Self) -> Bool
 pub fn RequestToolResultBlock::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn RequestToolResultBlock::new(tool_use_id~ : String, type_~ : String, cache_control? : RequestToolResultBlockCacheControl, content? : RequestToolResultBlockContent, is_error? : Bool, toolset_name? : String) -> Self
+pub fn RequestToolResultBlock::new(tool_use_id~ : String, type_~ : String, cache_control? : RequestToolResultBlockCacheControl, content? : RequestToolResultBlockContent, is_error? : Bool, status? : RequestToolResultBlockStatus, toolset_name? : String) -> Self
 pub fn RequestToolResultBlock::not_equal(Self, Self) -> Bool
 pub fn RequestToolResultBlock::to_json(Self) -> @json.Json
 pub fn RequestToolResultBlock::to_repr(Self) -> @debug.Repr
@@ -3687,6 +3783,22 @@ pub fn RequestToolResultBlockContentValueArrayItem::to_json(Self) -> @json.Json
 pub fn RequestToolResultBlockContentValueArrayItem::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for RequestToolResultBlockContentValueArrayItem
 pub impl @json.ToJson for RequestToolResultBlockContentValueArrayItem
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestToolResultBlockStatus {
+  Running
+  Completed
+  Failed
+  Custom(String)
+}
+pub fn RequestToolResultBlockStatus::equal(Self, Self) -> Bool
+pub fn RequestToolResultBlockStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn RequestToolResultBlockStatus::not_equal(Self, Self) -> Bool
+pub fn RequestToolResultBlockStatus::to_json(Self) -> @json.Json
+pub fn RequestToolResultBlockStatus::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for RequestToolResultBlockStatus
+pub impl @json.ToJson for RequestToolResultBlockStatus
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RequestToolSearchToolResultBlock {
@@ -5730,6 +5842,35 @@ pub fn UserProfileRequiredErrorDetails::to_json(Self) -> @json.Json
 pub fn UserProfileRequiredErrorDetails::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for UserProfileRequiredErrorDetails
 pub impl @json.ToJson for UserProfileRequiredErrorDetails
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WaitTool20261101 {
+  cache_control : @jsonkit.Presence[WaitTool20261101CacheControl]
+  max_wait_seconds : Int32?
+  type_ : String
+}
+pub fn WaitTool20261101::equal(Self, Self) -> Bool
+pub fn WaitTool20261101::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn WaitTool20261101::new(type_~ : String, cache_control? : WaitTool20261101CacheControl, max_wait_seconds? : Int32) -> Self
+pub fn WaitTool20261101::not_equal(Self, Self) -> Bool
+pub fn WaitTool20261101::to_json(Self) -> @json.Json
+pub fn WaitTool20261101::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for WaitTool20261101
+pub impl @json.ToJson for WaitTool20261101
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum WaitTool20261101CacheControl {
+  Ephemeral(CacheControlEphemeral)
+  Unknown(String, @json.Json)
+}
+pub fn WaitTool20261101CacheControl::equal(Self, Self) -> Bool
+pub fn WaitTool20261101CacheControl::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn WaitTool20261101CacheControl::not_equal(Self, Self) -> Bool
+pub fn WaitTool20261101CacheControl::to_json(Self) -> @json.Json
+pub fn WaitTool20261101CacheControl::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for WaitTool20261101CacheControl
+pub impl @json.ToJson for WaitTool20261101CacheControl
 
 #derive(Eq, @debug.Debug)
 pub(all) struct WebFetchTool20250910 {

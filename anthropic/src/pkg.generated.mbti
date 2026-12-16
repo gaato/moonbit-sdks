@@ -24,9 +24,7 @@ pub fn tool_choice_tool(String, disable_parallel_tool_use? : Bool) -> @gen.ToolC
 // Errors
 
 // Types and methods
-pub struct Anthropic {
-  // private fields
-}
+type Anthropic
 pub async fn Anthropic::count_tokens(Self, MessageRequest) -> Result[Int32, AnthropicFailure]
 pub async fn Anthropic::create_message(Self, MessageRequest) -> Result[MessageResponse, AnthropicFailure]
 pub async fn Anthropic::create_message_params(Self, @gen.CreateMessageParams) -> Result[@gen.Message, AnthropicFailure]
@@ -186,9 +184,7 @@ pub fn ToolDef::new(name~ : String, input_schema~ : @json.Json, description? : S
 pub fn ToolDef::not_equal(Self, Self) -> Bool
 pub fn ToolDef::to_repr(Self) -> @debug.Repr
 
-pub struct ToolUseAccumulator {
-  // private fields
-}
+type ToolUseAccumulator
 pub fn ToolUseAccumulator::feed(Self, MessageEvent) -> Unit
 pub fn ToolUseAccumulator::finish(Self) -> Array[(String, String, @json.Json)] raise @json.ParseError
 pub fn ToolUseAccumulator::new() -> Self
