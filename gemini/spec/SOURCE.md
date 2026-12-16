@@ -1,6 +1,6 @@
 # discovery.json
 
 - Source: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
-- Fetched: 2026-12-11
-- sha256: b39f92b184ad80484fa063d2885e560d3cc491b4773b7bd3f3574224c456afdd
-- Discovery revision: 20261211
+- Fetched: 2026-12-16
+- sha256: 6a605f24a76e99638fcb97a719dc80525d0dd3f452e196fc102b1c5fe832d00c
+- Discovery revision: 20261216
