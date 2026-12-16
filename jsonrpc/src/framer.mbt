@@ -1,10 +1,10 @@
 ///|
 /// An incremental byte-oriented NDJSON line splitter. Create one per stream.
-pub struct LineFramer {
-  priv line : Array[Byte]
-  priv max_line : Int32?
-  priv mut finished : Bool
-  priv mut overflow : Int32?
+struct LineFramer {
+  line : Array[Byte]
+  max_line : Int32?
+  mut finished : Bool
+  mut overflow : Int32?
 }
 
 ///|

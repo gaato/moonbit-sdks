@@ -30,9 +30,7 @@ pub fn Envelope::equal(Self, Self) -> Bool
 pub fn Envelope::not_equal(Self, Self) -> Bool
 pub fn Envelope::to_repr(Self) -> @debug.Repr
 
-pub struct LineFramer {
-  // private fields
-}
+type LineFramer
 pub fn LineFramer::feed(Self, Bytes) -> Array[Bytes] raise DecodeError
 pub fn LineFramer::finish(Self) -> Bytes? raise DecodeError
 pub fn LineFramer::new(max_line? : Int32) -> Self

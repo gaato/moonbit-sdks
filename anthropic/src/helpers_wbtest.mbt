@@ -420,6 +420,21 @@ test "event decoder trusts data type and retains unknown events and deltas" {
     Error({ type_: "future_error", message: "new", }),
   )
   let unknown = parse("{\"type\":\"future_event\",\"value\":7}")
+  assert_eq(
+    decode_message_event(
+      parse("{\"type\":\"error\",\"error\":{\"type\":\"future_error\"}}"),
+    ),
+    Error({ type_: "future_error", message: "", }),
+  )
+  let malformed = parse(
+    "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\"}}",
+  )
+  let rejected = try decode_message_event(malformed) catch {
+    @json.JsonDecodeError(_) => true
+  } noraise {
+    _ => false
+  }
+  assert_true(rejected)
   assert_eq(decode_message_event(unknown), Other("future_event", unknown))
   let citations = parse(
     "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"citations_delta\",\"citation\":{\"type\":\"char_location\",\"cited_text\":\"x\",\"document_index\":0,\"document_title\":null,\"start_char_index\":0,\"end_char_index\":1,\"file_id\":null}}}",

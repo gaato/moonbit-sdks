@@ -450,8 +450,8 @@ pub extend ChatEvent with @debug.Debug::{to_repr}
 ///   assert_eq(calls.finish()[0].arguments, "{}")
 /// }
 /// ```
-pub struct ToolCallAccumulator {
-  priv calls : Array[PendingToolCall]
+struct ToolCallAccumulator {
+  calls : Array[PendingToolCall]
 }
 
 ///|

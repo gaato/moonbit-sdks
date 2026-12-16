@@ -28,9 +28,7 @@ pub async fn[T] Client::call(Self, @gen.Call[T], timeout_ms? : Int32) -> T
 pub fn Client::close(Self) -> Unit
 pub fn Client::is_closed(Self) -> Bool
 
-pub struct Handlers {
-  // private fields
-}
+type Handlers
 pub fn Handlers::new(command? : async (@gen.CommandExecutionRequestApprovalParams) -> Result[@gen.CommandExecutionRequestApprovalResponse, @jsonrpc.RpcError], file_change? : async (@gen.FileChangeRequestApprovalParams) -> Result[@gen.FileChangeRequestApprovalResponse, @jsonrpc.RpcError], permissions? : async (@gen.PermissionsRequestApprovalParams) -> Result[@gen.PermissionsRequestApprovalResponse, @jsonrpc.RpcError], user_input? : async (@gen.ToolRequestUserInputParams) -> Result[@gen.ToolRequestUserInputResponse, @jsonrpc.RpcError]) -> Self
 
 pub struct Session {

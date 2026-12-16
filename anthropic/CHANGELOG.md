@@ -6,14 +6,36 @@ version is 0.x, a minor release (0.x → 0.y) may contain breaking changes; a
 patch release never does. Every breaking change is listed with a migration
 note.
 
-`spec-watch.yml` releases this module when a new upstream spec changes the
-generated code. Such a release carries one entry naming the spec; the API
-change itself is the diff of `src/gen/pkg.generated.mbti`. Generated types
+`spec-watch.yml` proposes updates when the upstream spec changes. The
+weekly release job batches the entries below. For the full list of API
+changes, compare `src/gen/pkg.generated.mbti` across releases. Generated types
 are `pub(all)`, so a new field breaks struct literals and a new variant
 breaks exhaustive matches: build values with `::new`, whose new arguments
 are optional unless the field is required, and keep a wildcard arm.
 
 ## [Unreleased]
+
+### Changed
+
+- Regenerated from the upstream spec fetched 2026-12-15 (sha256
+  `3d2d445e5b09`). The selected operations no longer reference
+  `ErrorResponse`, `ErrorResponseError` or the nine error payload types
+  (`APIError`, `AuthenticationError`, `BillingError`, `GatewayTimeoutError`,
+  `InvalidRequestError`, `NotFoundError`, `OverloadedError`,
+  `PermissionError` and `RateLimitError`). These types, their JSON codecs
+  and the deprecated constructors remain available through 0.20.x.
+  Migrate before 0.21.0. For HTTP failures, call
+  `api_error` and handle `None`. For streaming failures, match the
+  `Error` event. Both paths expose `ApiErrorBody.type_` and
+  `ApiErrorBody.message` independently of the generated schema.
+- Pass the model's async tool capability to `ModelCapabilities::new` via
+  the new required `async_tools` argument. For a model without support,
+  use `async_tools=CapabilitySupport::new(supported=false)`.
+- Add `status: None` to existing `RequestToolResultBlock` literals when
+  no status is available. The constructor accepts `status` optionally.
+- Handle `WaitTool20261101` in exhaustive matches on
+  `CountMessageTokensParamsToolsItem` and `CreateMessageParamsToolsItem`,
+  and `Cryptanalysis` in matches on `RefusalCategory`.
 
 ## [0.19.0] - 2026-12-07
 

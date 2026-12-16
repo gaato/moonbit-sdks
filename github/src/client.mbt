@@ -9,12 +9,12 @@
 /// GraphQL has no such generated vocabulary — a reply's shape belongs to the
 /// caller's query rather than to the schema — so it is served by the `graphql`
 /// passthrough over `Json`.
-pub struct GitHub {
-  priv client : @client.Client
-  priv graphql_url : String
-  priv retry : GitHubRetry?
-  priv default_headers : @http.Headers
-  priv bearer_error : String?
+struct GitHub {
+  client : @client.Client
+  graphql_url : String
+  retry : GitHubRetry?
+  default_headers : @http.Headers
+  bearer_error : String?
 }
 
 ///|

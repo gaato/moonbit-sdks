@@ -2,11 +2,11 @@
 
 ///|
 /// Transport-independent client. Sharing a runtime Client also shares its retry budget.
-pub struct Petstore3 {
-  priv client : @client.Client
-  priv auth : Auth
-  priv base_url : String
-  priv server_urls : Map[String, String]
+struct Petstore3 {
+  client : @client.Client
+  auth : Auth
+  base_url : String
+  server_urls : Map[String, String]
 }
 
 ///|

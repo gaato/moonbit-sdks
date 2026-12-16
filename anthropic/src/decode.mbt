@@ -42,43 +42,9 @@ fn decode_message_response(
 }
 
 ///|
-fn api_error_from_generated(error : @gen.ErrorResponseError) -> ApiErrorBody {
-  match error {
-    @gen.ErrorResponseError::ApiError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::AuthenticationError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::BillingError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::InvalidRequestError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::NotFoundError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::OverloadedError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::PermissionError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::RateLimitError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::TimeoutError(body) =>
-      { type_: body.type_, message: body.message, }
-    @gen.ErrorResponseError::Unknown(kind, value) =>
-      { type_: kind, message: string_field(value, "message"), }
-    // An error type added to the spec after this layer was written.
-    @gen.ErrorResponseError::.. as other => {
-      let value = other.to_json()
-      {
-        type_: string_field(value, "type"),
-        message: string_field(value, "message"),
-      }
-    }
-  }
-}
-
-///|
-/// `{"type":"error","error":{...}}`: the body of every HTTP error and of the
-/// stream `error` event. The generated `ErrorResponse` elides the constant
-/// `type`, so the envelope is checked here before its `error` is decoded.
+/// HTTP errors and stream error events share this envelope. The upstream
+/// operations no longer reference ErrorResponse, so decoding must also work
+/// when the generated package omits the schema.
 priv struct ApiErrorEnvelopeJson(ApiErrorBody)
 
 ///|
@@ -88,8 +54,25 @@ impl @json.FromJson for ApiErrorEnvelopeJson with fn from_json(value, path) {
   if kind != "error" {
     raise @json.JsonDecodeError((path.add_key("type"), "expected error"))
   }
-  let error : @gen.ErrorResponseError = @sdkjson.field(obj, "error", path)
-  ApiErrorEnvelopeJson(api_error_from_generated(error))
+  let raw : Json = @sdkjson.field(obj, "error", path)
+  let error_path = path.add_key("error")
+  let error = @sdkjson.expect_object(raw, error_path)
+  let type_ : String = @sdkjson.field(error, "type", error_path)
+  // The known variants require a message. Preserve the old open union's
+  // fallback for future kinds, whose other fields have no known schema.
+  let message : String = match type_ {
+    "api_error"
+    | "authentication_error"
+    | "billing_error"
+    | "invalid_request_error"
+    | "not_found_error"
+    | "overloaded_error"
+    | "permission_error"
+    | "rate_limit_error"
+    | "timeout_error" => @sdkjson.field(error, "message", error_path)
+    _ => string_field(raw, "message")
+  }
+  ApiErrorEnvelopeJson({ type_, message, })
 }
 
 ///|

@@ -1,20 +1,20 @@
 ///|
 /// Approval and user-input callbacks. Absent callbacks return method-not-found;
 /// the SDK never selects an approval decision on behalf of its caller.
-pub struct Handlers {
-  priv command : (async (@protocol.CommandExecutionRequestApprovalParams) -> Result[
+struct Handlers {
+  command : (async (@protocol.CommandExecutionRequestApprovalParams) -> Result[
     @protocol.CommandExecutionRequestApprovalResponse,
     @jsonrpc.RpcError,
   ])?
-  priv file_change : (async (@protocol.FileChangeRequestApprovalParams) -> Result[
+  file_change : (async (@protocol.FileChangeRequestApprovalParams) -> Result[
     @protocol.FileChangeRequestApprovalResponse,
     @jsonrpc.RpcError,
   ])?
-  priv permissions : (async (@protocol.PermissionsRequestApprovalParams) -> Result[
+  permissions : (async (@protocol.PermissionsRequestApprovalParams) -> Result[
     @protocol.PermissionsRequestApprovalResponse,
     @jsonrpc.RpcError,
   ])?
-  priv user_input : (async (@protocol.ToolRequestUserInputParams) -> Result[
+  user_input : (async (@protocol.ToolRequestUserInputParams) -> Result[
     @protocol.ToolRequestUserInputResponse,
     @jsonrpc.RpcError,
   ])?

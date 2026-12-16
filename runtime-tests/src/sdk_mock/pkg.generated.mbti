@@ -17,9 +17,7 @@ pub(all) struct Buffered {
   body : Bytes
 }
 
-pub struct FakeBackend {
-  // private fields
-}
+type FakeBackend
 pub fn FakeBackend::assert_complete(Self) -> Unit raise
 pub fn FakeBackend::close(Self) -> Unit
 pub fn FakeBackend::expect(Self, String, String, Buffered) -> Unit

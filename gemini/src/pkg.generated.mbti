@@ -43,9 +43,7 @@ pub(all) enum Failure {
 }
 pub fn Failure::to_repr(Self) -> @debug.Repr
 
-pub struct Gemini {
-  // private fields
-}
+type Gemini
 pub async fn Gemini::batch_embed_contents(Self, model~ : String, @gen.BatchEmbedContentsRequest) -> Result[@gen.BatchEmbedContentsResponse, Failure]
 pub async fn[T] Gemini::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation? : String) -> Result[T, Failure]
 pub async fn Gemini::count_tokens(Self, model~ : String, @gen.CountTokensRequest) -> Result[@gen.CountTokensResponse, Failure]
