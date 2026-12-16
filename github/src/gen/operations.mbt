@@ -27178,6 +27178,116 @@ pub fn dependabot_delete_repo_secret_request(
 
 ///|
 ///
+/// Trigger a Dependabot version update
+pub fn dependabot_trigger_version_update_request(
+  owner : String,
+  repo : String,
+  body : DependabotTriggerVersionUpdateRequest,
+) -> @http.Request {
+  @http.Request::post(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/dependabot/updates",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful dependabot/trigger-version-update response.
+pub fn dependabot_trigger_version_update_decode_json(
+  value : Json,
+) -> DependabotUpdateJob raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful dependabot/trigger-version-update response.
+pub fn dependabot_trigger_version_update_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[DependabotUpdateJob, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Trigger Dependabot version updates for a multi-ecosystem group
+pub fn dependabot_trigger_multi_ecosystem_group_update_request(
+  owner : String,
+  repo : String,
+  group_name : String,
+) -> @http.Request {
+  @http.Request::post(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/dependabot/updates/multi-ecosystem-groups/" +
+    @http.percent_encode(parameter_value(group_name)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful dependabot/trigger-multi-ecosystem-group-update response.
+pub fn dependabot_trigger_multi_ecosystem_group_update_decode_json(
+  value : Json,
+) -> DependabotMultiEcosystemGroupUpdate raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful dependabot/trigger-multi-ecosystem-group-update response.
+pub fn dependabot_trigger_multi_ecosystem_group_update_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[DependabotMultiEcosystemGroupUpdate, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Get a Dependabot version update job
+pub fn dependabot_get_update_job_request(
+  owner : String,
+  repo : String,
+  update_job_id : Int32,
+) -> @http.Request {
+  @http.Request::get(
+    "/repos/" +
+    @http.percent_encode(parameter_value(owner)) +
+    "/" +
+    @http.percent_encode(parameter_value(repo)) +
+    "/dependabot/updates/" +
+    @http.percent_encode(parameter_value(update_job_id)),
+  )
+}
+
+///|
+///
+/// Decodes a parsed successful dependabot/get-update-job response.
+pub fn dependabot_get_update_job_decode_json(
+  value : Json,
+) -> DependabotUpdateJob raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful dependabot/get-update-job response.
+pub fn dependabot_get_update_job_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[DependabotUpdateJob, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
 /// Get a diff of the dependencies between commits
 pub fn dependency_graph_diff_range_request(
   owner : String,
