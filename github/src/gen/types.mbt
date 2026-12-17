@@ -175729,6 +175729,428 @@ pub impl @json.FromJson for CopilotRemoveOrganizationsFromEnterpriseCodingAgentP
 
 ///|
 ///
+/// The enterprise's Copilot in the cloud policy.
+#derive(Eq, @debug.Debug)
+#non_exhaustive
+pub(all) enum CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState {
+  EnabledForAllOrgs
+  DisabledForAllOrgs
+  ConfiguredByOrgAdmins
+  EnabledForSelectedOrgs
+  Custom(String)
+}
+
+///|
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this string enum as JSON.
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState with fn to_json(
+  self,
+) {
+  let raw = match self {
+    CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::EnabledForAllOrgs =>
+      "enabled_for_all_orgs"
+    CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::DisabledForAllOrgs =>
+      "disabled_for_all_orgs"
+    CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::ConfiguredByOrgAdmins =>
+      "configured_by_org_admins"
+    CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::EnabledForSelectedOrgs =>
+      "enabled_for_selected_orgs"
+    CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::Custom(raw) =>
+      raw
+  }
+  @json.Json::Json(raw)
+}
+
+///|
+///
+/// Decodes this string enum from JSON.
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState with fn from_json(
+  value,
+  path,
+) {
+  @sdkjson.open_string(
+    value,
+    path,
+    raw => {
+      match raw {
+        "enabled_for_all_orgs" =>
+          Option::Some(
+            CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::EnabledForAllOrgs,
+          )
+        "disabled_for_all_orgs" =>
+          Option::Some(
+            CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::DisabledForAllOrgs,
+          )
+        "configured_by_org_admins" =>
+          Option::Some(
+            CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::ConfiguredByOrgAdmins,
+          )
+        "enabled_for_selected_orgs" =>
+          Option::Some(
+            CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::EnabledForSelectedOrgs,
+          )
+        _ => Option::None
+      }
+    },
+    raw => {
+      CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::Custom(raw)
+    },
+  )
+}
+
+///|
+///
+/// Generated representation of CopilotSetEnterpriseCopilotInTheCloudPolicyRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotSetEnterpriseCopilotInTheCloudPolicyRequest {
+  policy_state : CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState
+}
+
+///|
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with omitted optional fields absent.
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::new(
+  policy_state~ : CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState,
+) -> CopilotSetEnterpriseCopilotInTheCloudPolicyRequest {
+  { policy_state, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new().field("policy_state", self.policy_state).build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  { policy_state: required_field(obj, "policy_state", path), }
+}
+
+///|
+///
+/// Generated representation of CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem.
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  property_name : String
+  values : Array[String]
+}
+
+///|
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with omitted optional fields absent.
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::new(
+  property_name~ : String,
+  values~ : Array[String],
+) -> CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  { property_name, values, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("property_name", self.property_name)
+  .field("values", self.values)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    property_name: required_field(obj, "property_name", path),
+    values: required_field(obj, "values", path),
+  }
+}
+
+///|
+///
+/// Generated representation of CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest {
+  organizations : Array[String]?
+  custom_properties : Array[
+    CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem,
+  ]?
+}
+
+///|
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with omitted optional fields absent.
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::new(
+  organizations? : Array[String],
+  custom_properties? : Array[
+    CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem,
+  ],
+) -> CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest {
+  { organizations, custom_properties, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .opt("organizations", self.organizations)
+  .opt("custom_properties", self.custom_properties)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    organizations: @sdkjson.opt_field(obj, "organizations", path),
+    custom_properties: @sdkjson.opt_field(obj, "custom_properties", path),
+  }
+}
+
+///|
+///
+/// Generated representation of CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem.
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  property_name : String
+  values : Array[String]
+}
+
+///|
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with omitted optional fields absent.
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::new(
+  property_name~ : String,
+  values~ : Array[String],
+) -> CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  { property_name, values, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("property_name", self.property_name)
+  .field("values", self.values)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    property_name: required_field(obj, "property_name", path),
+    values: required_field(obj, "values", path),
+  }
+}
+
+///|
+///
+/// Generated representation of CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest.
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest {
+  organizations : Array[String]?
+  custom_properties : Array[
+    CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem,
+  ]?
+}
+
+///|
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Creates a CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with omitted optional fields absent.
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::new(
+  organizations? : Array[String],
+  custom_properties? : Array[
+    CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem,
+  ],
+) -> CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest {
+  { organizations, custom_properties, }
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with ToJson::{
+  to_json,
+}
+
+///|
+pub impl ToJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with fn to_json(
+  self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .opt("organizations", self.organizations)
+  .opt("custom_properties", self.custom_properties)
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest with fn from_json(
+  value,
+  path,
+) {
+  let obj = @sdkjson.expect_object(value, path)
+  {
+    organizations: @sdkjson.opt_field(obj, "organizations", path),
+    custom_properties: @sdkjson.opt_field(obj, "custom_properties", path),
+  }
+}
+
+///|
+///
 /// Generated untagged union DependabotListAlertsForEnterpriseHas.
 #derive(Eq, @debug.Debug)
 #non_exhaustive

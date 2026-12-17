@@ -2276,6 +2276,8 @@ pub fn copilot_add_copilot_seats_for_users_request(String, CopilotAddCopilotSeat
 
 pub fn copilot_add_organizations_to_enterprise_coding_agent_policy_request(String, CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequest) -> @mttp_core.Request
 
+pub fn copilot_add_organizations_to_enterprise_copilot_in_the_cloud_policy_request(String, CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest) -> @mttp_core.Request
+
 pub fn copilot_cancel_copilot_seat_assignment_for_teams_decode(@mttp_core.ResponseHead, Bytes) -> Result[CopilotCancelCopilotSeatAssignmentForTeamsResponse, @client.ResponseFailure]
 
 pub fn copilot_cancel_copilot_seat_assignment_for_teams_decode_json(@json.Json) -> CopilotCancelCopilotSeatAssignmentForTeamsResponse raise @json.JsonDecodeError
@@ -2446,6 +2448,8 @@ pub fn copilot_list_copilot_seats_request(String, page? : Int32, per_page? : Int
 
 pub fn copilot_remove_organizations_from_enterprise_coding_agent_policy_request(String, CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest) -> @mttp_core.Request
 
+pub fn copilot_remove_organizations_from_enterprise_copilot_in_the_cloud_policy_request(String, CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest) -> @mttp_core.Request
+
 pub fn copilot_set_copilot_coding_agent_permissions_organization_request(String, CopilotSetCopilotCodingAgentPermissionsOrganizationRequest) -> @mttp_core.Request
 
 pub fn copilot_set_copilot_coding_agent_selected_repositories_for_organization_request(String, CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest) -> @mttp_core.Request
@@ -2465,6 +2469,8 @@ pub fn copilot_set_copilot_team_customizations_request(String, String, @json.Jso
 pub fn copilot_set_enterprise_code_review_policy_request(String, CopilotSetEnterpriseCodeReviewPolicyRequest) -> @mttp_core.Request
 
 pub fn copilot_set_enterprise_coding_agent_policy_request(String, CopilotSetEnterpriseCodingAgentPolicyRequest) -> @mttp_core.Request
+
+pub fn copilot_set_enterprise_copilot_in_the_cloud_policy_request(String, CopilotSetEnterpriseCopilotInTheCloudPolicyRequest) -> @mttp_core.Request
 
 pub fn copilot_set_organization_code_review_policy_request(String, CopilotSetOrganizationCodeReviewPolicyRequest) -> @mttp_core.Request
 
@@ -31528,6 +31534,34 @@ pub impl @json.FromJson for CopilotAddOrganizationsToEnterpriseCodingAgentPolicy
 pub impl @json.ToJson for CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestCustomPropertiesItem
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest {
+  organizations : Array[String]?
+  custom_properties : Array[CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem]?
+}
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::equal(Self, Self) -> Bool
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::new(organizations? : Array[String], custom_properties? : Array[CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem]) -> Self
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::not_equal(Self, Self) -> Bool
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::to_json(Self) -> @json.Json
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest
+pub impl @json.ToJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  property_name : String
+  values : Array[String]
+}
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::equal(Self, Self) -> Bool
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::new(property_name~ : String, values~ : Array[String]) -> Self
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::not_equal(Self, Self) -> Bool
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::to_json(Self) -> @json.Json
+pub fn CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem
+pub impl @json.ToJson for CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem
+
+#derive(Eq, @debug.Debug)
 pub(all) struct CopilotCancelCopilotSeatAssignmentForTeamsRequest {
   selected_teams : Array[String]
 }
@@ -31775,6 +31809,34 @@ pub impl @json.FromJson for CopilotRemoveOrganizationsFromEnterpriseCodingAgentP
 pub impl @json.ToJson for CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestCustomPropertiesItem
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest {
+  organizations : Array[String]?
+  custom_properties : Array[CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem]?
+}
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::equal(Self, Self) -> Bool
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::new(organizations? : Array[String], custom_properties? : Array[CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem]) -> Self
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::not_equal(Self, Self) -> Bool
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::to_json(Self) -> @json.Json
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest
+pub impl @json.ToJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  property_name : String
+  values : Array[String]
+}
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::equal(Self, Self) -> Bool
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::new(property_name~ : String, values~ : Array[String]) -> Self
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::not_equal(Self, Self) -> Bool
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::to_json(Self) -> @json.Json
+pub fn CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem
+pub impl @json.ToJson for CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem
+
+#derive(Eq, @debug.Debug)
 pub(all) struct CopilotSeatDetails {
   assignee : @jsonkit.Presence[NullableSimpleUser]
   organization : @jsonkit.Presence[NullableOrganizationSimple]
@@ -31926,6 +31988,36 @@ pub fn CopilotSetEnterpriseCodingAgentPolicyRequestPolicyState::to_json(Self) ->
 pub fn CopilotSetEnterpriseCodingAgentPolicyRequestPolicyState::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for CopilotSetEnterpriseCodingAgentPolicyRequestPolicyState
 pub impl @json.ToJson for CopilotSetEnterpriseCodingAgentPolicyRequestPolicyState
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CopilotSetEnterpriseCopilotInTheCloudPolicyRequest {
+  policy_state : CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState
+}
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::equal(Self, Self) -> Bool
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::new(policy_state~ : CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState) -> Self
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::not_equal(Self, Self) -> Bool
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::to_json(Self) -> @json.Json
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequest::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequest
+pub impl @json.ToJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequest
+
+#non_exhaustive
+#derive(Eq, @debug.Debug)
+pub(all) enum CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState {
+  EnabledForAllOrgs
+  DisabledForAllOrgs
+  ConfiguredByOrgAdmins
+  EnabledForSelectedOrgs
+  Custom(String)
+}
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::equal(Self, Self) -> Bool
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::not_equal(Self, Self) -> Bool
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::to_json(Self) -> @json.Json
+pub fn CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState
+pub impl @json.ToJson for CopilotSetEnterpriseCopilotInTheCloudPolicyRequestPolicyState
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CopilotSetOrganizationCodeReviewPolicyRequest {

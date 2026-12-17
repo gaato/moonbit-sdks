@@ -2923,6 +2923,48 @@ pub fn copilot_remove_organizations_from_enterprise_coding_agent_policy_request(
 
 ///|
 ///
+/// Set the Copilot in the cloud policy for an enterprise The caller handles the response as @http.Response.
+pub fn copilot_set_enterprise_copilot_in_the_cloud_policy_request(
+  enterprise : String,
+  body : CopilotSetEnterpriseCopilotInTheCloudPolicyRequest,
+) -> @http.Request {
+  @http.Request::put(
+    "/enterprises/" +
+    @http.percent_encode(parameter_value(enterprise)) +
+    "/copilot/policies/copilot_in_the_cloud",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Add organizations to the enterprise Copilot in the cloud policy The caller handles the response as @http.Response.
+pub fn copilot_add_organizations_to_enterprise_copilot_in_the_cloud_policy_request(
+  enterprise : String,
+  body : CopilotAddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest,
+) -> @http.Request {
+  @http.Request::post(
+    "/enterprises/" +
+    @http.percent_encode(parameter_value(enterprise)) +
+    "/copilot/policies/copilot_in_the_cloud/organizations",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Remove organizations from the enterprise Copilot in the cloud policy The caller handles the response as @http.Response.
+pub fn copilot_remove_organizations_from_enterprise_copilot_in_the_cloud_policy_request(
+  enterprise : String,
+  body : CopilotRemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest,
+) -> @http.Request {
+  @http.Request::delete(
+    "/enterprises/" +
+    @http.percent_encode(parameter_value(enterprise)) +
+    "/copilot/policies/copilot_in_the_cloud/organizations",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
 /// List Dependabot alerts for an enterprise
 pub fn dependabot_list_alerts_for_enterprise_request(
   enterprise : String,
