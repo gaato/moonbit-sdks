@@ -102,23 +102,6 @@ fn[T : @json.FromJson] decode_response(
 
 ///|
 ///
-/// Deletes CachedContent resource. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage The caller handles the response as @http.Response.
-pub fn cached_contents_delete_request(
-  name : String,
-) -> @http.Request raise ValidationError {
-  let name = normalize_resource_name(
-    parameter_value(name),
-    "name",
-    "^cachedContents/[^/]+$",
-    "cachedContents/",
-  )
-  @http.Request::delete(
-    "/v1beta/" + @http.percent_encode_path(parameter_value(name)),
-  )
-}
-
-///|
-///
 /// Updates CachedContent resource (only expiration is updatable). OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
 pub fn cached_contents_patch_request(
   name : String,
@@ -153,42 +136,6 @@ pub fn cached_contents_patch_decode_json(
 ///
 /// Decodes a successful cached_contents_patch response.
 pub fn cached_contents_patch_decode(
-  head : @http.ResponseHead,
-  body : Bytes,
-) -> Result[CachedContent, @client.ResponseFailure] {
-  decode_response(head, body)
-}
-
-///|
-///
-/// Reads CachedContent resource. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
-pub fn cached_contents_get_request(
-  name : String,
-) -> @http.Request raise ValidationError {
-  let name = normalize_resource_name(
-    parameter_value(name),
-    "name",
-    "^cachedContents/[^/]+$",
-    "cachedContents/",
-  )
-  @http.Request::get(
-    "/v1beta/" + @http.percent_encode_path(parameter_value(name)),
-  )
-}
-
-///|
-///
-/// Decodes a parsed successful cached_contents_get response.
-pub fn cached_contents_get_decode_json(
-  value : Json,
-) -> CachedContent raise @json.JsonDecodeError {
-  @json.from_json(value)
-}
-
-///|
-///
-/// Decodes a successful cached_contents_get response.
-pub fn cached_contents_get_decode(
   head : @http.ResponseHead,
   body : Bytes,
 ) -> Result[CachedContent, @client.ResponseFailure] {
@@ -265,15 +212,15 @@ pub fn cached_contents_create_decode(
 
 ///|
 ///
-/// Deletes the `File`. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage The caller handles the response as @http.Response.
-pub fn files_delete_request(
+/// Deletes CachedContent resource. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage The caller handles the response as @http.Response.
+pub fn cached_contents_delete_request(
   name : String,
 ) -> @http.Request raise ValidationError {
   let name = normalize_resource_name(
     parameter_value(name),
     "name",
-    "^files/[^/]+$",
-    "files/",
+    "^cachedContents/[^/]+$",
+    "cachedContents/",
   )
   @http.Request::delete(
     "/v1beta/" + @http.percent_encode_path(parameter_value(name)),
@@ -282,13 +229,15 @@ pub fn files_delete_request(
 
 ///|
 ///
-/// Gets the metadata for the given `File`. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
-pub fn files_get_request(name : String) -> @http.Request raise ValidationError {
+/// Reads CachedContent resource. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
+pub fn cached_contents_get_request(
+  name : String,
+) -> @http.Request raise ValidationError {
   let name = normalize_resource_name(
     parameter_value(name),
     "name",
-    "^files/[^/]+$",
-    "files/",
+    "^cachedContents/[^/]+$",
+    "cachedContents/",
   )
   @http.Request::get(
     "/v1beta/" + @http.percent_encode_path(parameter_value(name)),
@@ -297,18 +246,46 @@ pub fn files_get_request(name : String) -> @http.Request raise ValidationError {
 
 ///|
 ///
-/// Decodes a parsed successful files_get response.
-pub fn files_get_decode_json(value : Json) -> File raise @json.JsonDecodeError {
+/// Decodes a parsed successful cached_contents_get response.
+pub fn cached_contents_get_decode_json(
+  value : Json,
+) -> CachedContent raise @json.JsonDecodeError {
   @json.from_json(value)
 }
 
 ///|
 ///
-/// Decodes a successful files_get response.
-pub fn files_get_decode(
+/// Decodes a successful cached_contents_get response.
+pub fn cached_contents_get_decode(
   head : @http.ResponseHead,
   body : Bytes,
-) -> Result[File, @client.ResponseFailure] {
+) -> Result[CachedContent, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Creates a `File`. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
+pub fn media_upload_request(body : CreateFileRequest) -> @http.Request {
+  @http.Request::post("/v1beta/files").body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful media_upload response.
+pub fn media_upload_decode_json(
+  value : Json,
+) -> CreateFileResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful media_upload response.
+pub fn media_upload_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[CreateFileResponse, @client.ResponseFailure] {
   decode_response(head, body)
 }
 
@@ -354,67 +331,51 @@ pub fn files_list_decode(
 
 ///|
 ///
-/// Creates a `File`. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
-pub fn media_upload_request(body : CreateFileRequest) -> @http.Request {
-  @http.Request::post("/v1beta/files").body_json(@json.Json::Json(body))
-}
-
-///|
-///
-/// Decodes a parsed successful media_upload response.
-pub fn media_upload_decode_json(
-  value : Json,
-) -> CreateFileResponse raise @json.JsonDecodeError {
-  @json.from_json(value)
-}
-
-///|
-///
-/// Decodes a successful media_upload response.
-pub fn media_upload_decode(
-  head : @http.ResponseHead,
-  body : Bytes,
-) -> Result[CreateFileResponse, @client.ResponseFailure] {
-  decode_response(head, body)
-}
-
-///|
-///
-/// Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
-pub fn models_batch_embed_contents_request(
-  model : String,
-  body : BatchEmbedContentsRequest,
-) -> @http.Request raise ValidationError {
-  let model = normalize_resource_name(
-    parameter_value(model),
-    "model",
-    "^models/[^/]+$",
-    "models/",
+/// Gets the metadata for the given `File`. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage
+pub fn files_get_request(name : String) -> @http.Request raise ValidationError {
+  let name = normalize_resource_name(
+    parameter_value(name),
+    "name",
+    "^files/[^/]+$",
+    "files/",
   )
-  @http.Request::post(
-    "/v1beta/" +
-    @http.percent_encode_path(parameter_value(model)) +
-    ":batchEmbedContents",
-  ).body_json(@json.Json::Json(body))
+  @http.Request::get(
+    "/v1beta/" + @http.percent_encode_path(parameter_value(name)),
+  )
 }
 
 ///|
 ///
-/// Decodes a parsed successful models_batch_embed_contents response.
-pub fn models_batch_embed_contents_decode_json(
-  value : Json,
-) -> BatchEmbedContentsResponse raise @json.JsonDecodeError {
+/// Decodes a parsed successful files_get response.
+pub fn files_get_decode_json(value : Json) -> File raise @json.JsonDecodeError {
   @json.from_json(value)
 }
 
 ///|
 ///
-/// Decodes a successful models_batch_embed_contents response.
-pub fn models_batch_embed_contents_decode(
+/// Decodes a successful files_get response.
+pub fn files_get_decode(
   head : @http.ResponseHead,
   body : Bytes,
-) -> Result[BatchEmbedContentsResponse, @client.ResponseFailure] {
+) -> Result[File, @client.ResponseFailure] {
   decode_response(head, body)
+}
+
+///|
+///
+/// Deletes the `File`. OAuth scope `https://www.googleapis.com/auth/devstorage.read_only`: View your data in Google Cloud Storage The caller handles the response as @http.Response.
+pub fn files_delete_request(
+  name : String,
+) -> @http.Request raise ValidationError {
+  let name = normalize_resource_name(
+    parameter_value(name),
+    "name",
+    "^files/[^/]+$",
+    "files/",
+  )
+  @http.Request::delete(
+    "/v1beta/" + @http.percent_encode_path(parameter_value(name)),
+  )
 }
 
 ///|
@@ -453,85 +414,6 @@ pub fn models_generate_content_decode(
   head : @http.ResponseHead,
   body : Bytes,
 ) -> Result[GenerateContentResponse, @client.ResponseFailure] {
-  decode_response(head, body)
-}
-
-///|
-///
-/// Generates a [streamed response](https://aistudio.google.com/docs/text-generation#streaming-responses) from the model given an input `GenerateContentRequest`.
-pub fn models_stream_generate_content_request(
-  model : String,
-  body : GenerateContentRequest,
-) -> @http.Request raise ValidationError {
-  let model = normalize_resource_name(
-    parameter_value(model),
-    "model",
-    "^models/[^/]+$",
-    "models/",
-  )
-  @http.Request::post(
-    "/v1beta/" +
-    @http.percent_encode_path(parameter_value(model)) +
-    ":streamGenerateContent",
-  ).body_json(@json.Json::Json(body))
-}
-
-///|
-///
-/// Decodes a parsed successful models_stream_generate_content response.
-pub fn models_stream_generate_content_decode_json(
-  value : Json,
-) -> GenerateContentResponse raise @json.JsonDecodeError {
-  @json.from_json(value)
-}
-
-///|
-///
-/// Decodes a successful models_stream_generate_content response.
-pub fn models_stream_generate_content_decode(
-  head : @http.ResponseHead,
-  body : Bytes,
-) -> Result[GenerateContentResponse, @client.ResponseFailure] {
-  decode_response(head, body)
-}
-
-///|
-///
-/// Lists the [`Model`s](https://aistudio.google.com/docs/models) available through the Gemini API.
-pub fn models_list_request(
-  page_size? : Int32,
-  page_token? : String,
-) -> @http.Request {
-  let mut url = "/v1beta/models"
-  match page_size {
-    Option::Some(value) =>
-      url = @http.append_query(url, "pageSize", parameter_value(value))
-    Option::None => ()
-  }
-  match page_token {
-    Option::Some(value) =>
-      url = @http.append_query(url, "pageToken", parameter_value(value))
-    Option::None => ()
-  }
-  @http.Request::get(url)
-}
-
-///|
-///
-/// Decodes a parsed successful models_list response.
-pub fn models_list_decode_json(
-  value : Json,
-) -> ListModelsResponse raise @json.JsonDecodeError {
-  @json.from_json(value)
-}
-
-///|
-///
-/// Decodes a successful models_list response.
-pub fn models_list_decode(
-  head : @http.ResponseHead,
-  body : Bytes,
-) -> Result[ListModelsResponse, @client.ResponseFailure] {
   decode_response(head, body)
 }
 
@@ -576,6 +458,45 @@ pub fn models_count_tokens_decode(
 
 ///|
 ///
+/// Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
+pub fn models_batch_embed_contents_request(
+  model : String,
+  body : BatchEmbedContentsRequest,
+) -> @http.Request raise ValidationError {
+  let model = normalize_resource_name(
+    parameter_value(model),
+    "model",
+    "^models/[^/]+$",
+    "models/",
+  )
+  @http.Request::post(
+    "/v1beta/" +
+    @http.percent_encode_path(parameter_value(model)) +
+    ":batchEmbedContents",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful models_batch_embed_contents response.
+pub fn models_batch_embed_contents_decode_json(
+  value : Json,
+) -> BatchEmbedContentsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful models_batch_embed_contents response.
+pub fn models_batch_embed_contents_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[BatchEmbedContentsResponse, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
 /// Gets information about a specific `Model` such as its version number, token limits, [parameters](https://aistudio.google.com/docs/prompting-strategies#model-parameters) and other metadata. Refer to the [Gemini models guide](https://aistudio.google.com/docs/models) for detailed model information.
 pub fn models_get_request(name : String) -> @http.Request raise ValidationError {
   let name = normalize_resource_name(
@@ -605,6 +526,45 @@ pub fn models_get_decode(
   head : @http.ResponseHead,
   body : Bytes,
 ) -> Result[Model, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Generates a [streamed response](https://aistudio.google.com/docs/text-generation#streaming-responses) from the model given an input `GenerateContentRequest`.
+pub fn models_stream_generate_content_request(
+  model : String,
+  body : GenerateContentRequest,
+) -> @http.Request raise ValidationError {
+  let model = normalize_resource_name(
+    parameter_value(model),
+    "model",
+    "^models/[^/]+$",
+    "models/",
+  )
+  @http.Request::post(
+    "/v1beta/" +
+    @http.percent_encode_path(parameter_value(model)) +
+    ":streamGenerateContent",
+  ).body_json(@json.Json::Json(body))
+}
+
+///|
+///
+/// Decodes a parsed successful models_stream_generate_content response.
+pub fn models_stream_generate_content_decode_json(
+  value : Json,
+) -> GenerateContentResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful models_stream_generate_content response.
+pub fn models_stream_generate_content_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[GenerateContentResponse, @client.ResponseFailure] {
   decode_response(head, body)
 }
 
@@ -644,5 +604,45 @@ pub fn models_embed_content_decode(
   head : @http.ResponseHead,
   body : Bytes,
 ) -> Result[EmbedContentResponse, @client.ResponseFailure] {
+  decode_response(head, body)
+}
+
+///|
+///
+/// Lists the [`Model`s](https://aistudio.google.com/docs/models) available through the Gemini API.
+pub fn models_list_request(
+  page_size? : Int32,
+  page_token? : String,
+) -> @http.Request {
+  let mut url = "/v1beta/models"
+  match page_size {
+    Option::Some(value) =>
+      url = @http.append_query(url, "pageSize", parameter_value(value))
+    Option::None => ()
+  }
+  match page_token {
+    Option::Some(value) =>
+      url = @http.append_query(url, "pageToken", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
+}
+
+///|
+///
+/// Decodes a parsed successful models_list response.
+pub fn models_list_decode_json(
+  value : Json,
+) -> ListModelsResponse raise @json.JsonDecodeError {
+  @json.from_json(value)
+}
+
+///|
+///
+/// Decodes a successful models_list response.
+pub fn models_list_decode(
+  head : @http.ResponseHead,
+  body : Bytes,
+) -> Result[ListModelsResponse, @client.ResponseFailure] {
   decode_response(head, body)
 }

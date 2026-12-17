@@ -492,27 +492,6 @@ test "generated from_client auth OAuthToken and redirect boundaries" {
 }
 
 ///|
-test "generated route and server cached_contents_delete" {
-  let seen = Ref::Ref("")
-  let backend = @client.from_fn((request, _) => {
-    seen.val = request.url
-    @http.Response::new(200)
-  })
-  let sdk = Gemini::new(backend, @sim.FakeClock::new())
-  ignore(
-    @driver.run_sync(() => {
-      sdk.send(
-        @http.Request::new(@http.Method::parse("DELETE"), "/v1beta/example"),
-      )
-    }),
-  )
-  try! assert_eq(
-    seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/example",
-  )
-}
-
-///|
 test "generated route and server cached_contents_patch" {
   let seen = Ref::Ref("")
   let backend = @client.from_fn((request, _) => {
@@ -524,27 +503,6 @@ test "generated route and server cached_contents_patch" {
     @driver.run_sync(() => {
       sdk.send(
         @http.Request::new(@http.Method::parse("PATCH"), "/v1beta/example"),
-      )
-    }),
-  )
-  try! assert_eq(
-    seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/example",
-  )
-}
-
-///|
-test "generated route and server cached_contents_get" {
-  let seen = Ref::Ref("")
-  let backend = @client.from_fn((request, _) => {
-    seen.val = request.url
-    @http.Response::new(200)
-  })
-  let sdk = Gemini::new(backend, @sim.FakeClock::new())
-  ignore(
-    @driver.run_sync(() => {
-      sdk.send(
-        @http.Request::new(@http.Method::parse("GET"), "/v1beta/example"),
       )
     }),
   )
@@ -600,7 +558,7 @@ test "generated route and server cached_contents_create" {
 }
 
 ///|
-test "generated route and server files_delete" {
+test "generated route and server cached_contents_delete" {
   let seen = Ref::Ref("")
   let backend = @client.from_fn((request, _) => {
     seen.val = request.url
@@ -617,6 +575,65 @@ test "generated route and server files_delete" {
   try! assert_eq(
     seen.val,
     "https://generativelanguage.googleapis.com/v1beta/example",
+  )
+}
+
+///|
+test "generated route and server cached_contents_get" {
+  let seen = Ref::Ref("")
+  let backend = @client.from_fn((request, _) => {
+    seen.val = request.url
+    @http.Response::new(200)
+  })
+  let sdk = Gemini::new(backend, @sim.FakeClock::new())
+  ignore(
+    @driver.run_sync(() => {
+      sdk.send(
+        @http.Request::new(@http.Method::parse("GET"), "/v1beta/example"),
+      )
+    }),
+  )
+  try! assert_eq(
+    seen.val,
+    "https://generativelanguage.googleapis.com/v1beta/example",
+  )
+}
+
+///|
+test "generated route and server media_upload" {
+  let seen = Ref::Ref("")
+  let backend = @client.from_fn((request, _) => {
+    seen.val = request.url
+    @http.Response::new(200)
+  })
+  let sdk = Gemini::new(backend, @sim.FakeClock::new())
+  ignore(
+    @driver.run_sync(() => {
+      sdk.send(@http.Request::new(@http.Method::parse("POST"), "/v1beta/files"))
+    }),
+  )
+  try! assert_eq(
+    seen.val,
+    "https://generativelanguage.googleapis.com/v1beta/files",
+  )
+}
+
+///|
+test "generated route and server files_list" {
+  let seen = Ref::Ref("")
+  let backend = @client.from_fn((request, _) => {
+    seen.val = request.url
+    @http.Response::new(200)
+  })
+  let sdk = Gemini::new(backend, @sim.FakeClock::new())
+  ignore(
+    @driver.run_sync(() => {
+      sdk.send(@http.Request::new(@http.Method::parse("GET"), "/v1beta/files"))
+    }),
+  )
+  try! assert_eq(
+    seen.val,
+    "https://generativelanguage.googleapis.com/v1beta/files",
   )
 }
 
@@ -642,45 +659,7 @@ test "generated route and server files_get" {
 }
 
 ///|
-test "generated route and server files_list" {
-  let seen = Ref::Ref("")
-  let backend = @client.from_fn((request, _) => {
-    seen.val = request.url
-    @http.Response::new(200)
-  })
-  let sdk = Gemini::new(backend, @sim.FakeClock::new())
-  ignore(
-    @driver.run_sync(() => {
-      sdk.send(@http.Request::new(@http.Method::parse("GET"), "/v1beta/files"))
-    }),
-  )
-  try! assert_eq(
-    seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/files",
-  )
-}
-
-///|
-test "generated route and server media_upload" {
-  let seen = Ref::Ref("")
-  let backend = @client.from_fn((request, _) => {
-    seen.val = request.url
-    @http.Response::new(200)
-  })
-  let sdk = Gemini::new(backend, @sim.FakeClock::new())
-  ignore(
-    @driver.run_sync(() => {
-      sdk.send(@http.Request::new(@http.Method::parse("POST"), "/v1beta/files"))
-    }),
-  )
-  try! assert_eq(
-    seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/files",
-  )
-}
-
-///|
-test "generated route and server models_batch_embed_contents" {
+test "generated route and server files_delete" {
   let seen = Ref::Ref("")
   let backend = @client.from_fn((request, _) => {
     seen.val = request.url
@@ -690,16 +669,13 @@ test "generated route and server models_batch_embed_contents" {
   ignore(
     @driver.run_sync(() => {
       sdk.send(
-        @http.Request::new(
-          @http.Method::parse("POST"),
-          "/v1beta/example:batchEmbedContents",
-        ),
+        @http.Request::new(@http.Method::parse("DELETE"), "/v1beta/example"),
       )
     }),
   )
   try! assert_eq(
     seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/example:batchEmbedContents",
+    "https://generativelanguage.googleapis.com/v1beta/example",
   )
 }
 
@@ -728,49 +704,6 @@ test "generated route and server models_generate_content" {
 }
 
 ///|
-test "generated route and server models_stream_generate_content" {
-  let seen = Ref::Ref("")
-  let backend = @client.from_fn((request, _) => {
-    seen.val = request.url
-    @http.Response::new(200)
-  })
-  let sdk = Gemini::new(backend, @sim.FakeClock::new())
-  ignore(
-    @driver.run_sync(() => {
-      sdk.send(
-        @http.Request::new(
-          @http.Method::parse("POST"),
-          "/v1beta/example:streamGenerateContent",
-        ),
-      )
-    }),
-  )
-  try! assert_eq(
-    seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/example:streamGenerateContent",
-  )
-}
-
-///|
-test "generated route and server models_list" {
-  let seen = Ref::Ref("")
-  let backend = @client.from_fn((request, _) => {
-    seen.val = request.url
-    @http.Response::new(200)
-  })
-  let sdk = Gemini::new(backend, @sim.FakeClock::new())
-  ignore(
-    @driver.run_sync(() => {
-      sdk.send(@http.Request::new(@http.Method::parse("GET"), "/v1beta/models"))
-    }),
-  )
-  try! assert_eq(
-    seen.val,
-    "https://generativelanguage.googleapis.com/v1beta/models",
-  )
-}
-
-///|
 test "generated route and server models_count_tokens" {
   let seen = Ref::Ref("")
   let backend = @client.from_fn((request, _) => {
@@ -795,6 +728,30 @@ test "generated route and server models_count_tokens" {
 }
 
 ///|
+test "generated route and server models_batch_embed_contents" {
+  let seen = Ref::Ref("")
+  let backend = @client.from_fn((request, _) => {
+    seen.val = request.url
+    @http.Response::new(200)
+  })
+  let sdk = Gemini::new(backend, @sim.FakeClock::new())
+  ignore(
+    @driver.run_sync(() => {
+      sdk.send(
+        @http.Request::new(
+          @http.Method::parse("POST"),
+          "/v1beta/example:batchEmbedContents",
+        ),
+      )
+    }),
+  )
+  try! assert_eq(
+    seen.val,
+    "https://generativelanguage.googleapis.com/v1beta/example:batchEmbedContents",
+  )
+}
+
+///|
 test "generated route and server models_get" {
   let seen = Ref::Ref("")
   let backend = @client.from_fn((request, _) => {
@@ -812,6 +769,30 @@ test "generated route and server models_get" {
   try! assert_eq(
     seen.val,
     "https://generativelanguage.googleapis.com/v1beta/example",
+  )
+}
+
+///|
+test "generated route and server models_stream_generate_content" {
+  let seen = Ref::Ref("")
+  let backend = @client.from_fn((request, _) => {
+    seen.val = request.url
+    @http.Response::new(200)
+  })
+  let sdk = Gemini::new(backend, @sim.FakeClock::new())
+  ignore(
+    @driver.run_sync(() => {
+      sdk.send(
+        @http.Request::new(
+          @http.Method::parse("POST"),
+          "/v1beta/example:streamGenerateContent",
+        ),
+      )
+    }),
+  )
+  try! assert_eq(
+    seen.val,
+    "https://generativelanguage.googleapis.com/v1beta/example:streamGenerateContent",
   )
 }
 
@@ -840,6 +821,25 @@ test "generated route and server models_embed_content" {
 }
 
 ///|
+test "generated route and server models_list" {
+  let seen = Ref::Ref("")
+  let backend = @client.from_fn((request, _) => {
+    seen.val = request.url
+    @http.Response::new(200)
+  })
+  let sdk = Gemini::new(backend, @sim.FakeClock::new())
+  ignore(
+    @driver.run_sync(() => {
+      sdk.send(@http.Request::new(@http.Method::parse("GET"), "/v1beta/models"))
+    }),
+  )
+  try! assert_eq(
+    seen.val,
+    "https://generativelanguage.googleapis.com/v1beta/models",
+  )
+}
+
+///|
 test "generated typed HTTP error body" {
   let body = @utf8.encode(
     "{\"error\": {\"code\": 1, \"message\": \"example\", \"status\": \"example\"}}",
@@ -856,7 +856,7 @@ test "generated typed HTTP error body" {
     @driver.run_sync(() => {
       sdk.send(
         @http.Request::get("/contract-test"),
-        operation="cached_contents_delete",
+        operation="cached_contents_patch",
       )
     }) {
     Result::Err(Failure::Http(failure)) => {
