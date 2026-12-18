@@ -2701,6 +2701,17 @@ pub impl @json.FromJson for NotFoundError
 pub impl @json.ToJson for NotFoundError
 
 #derive(Eq, @debug.Debug)
+pub(all) struct OrganizationMediaUrlsDisabledErrorDetails {
+}
+pub fn OrganizationMediaUrlsDisabledErrorDetails::equal(Self, Self) -> Bool
+pub fn OrganizationMediaUrlsDisabledErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn OrganizationMediaUrlsDisabledErrorDetails::not_equal(Self, Self) -> Bool
+pub fn OrganizationMediaUrlsDisabledErrorDetails::to_json(Self) -> @json.Json
+pub fn OrganizationMediaUrlsDisabledErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for OrganizationMediaUrlsDisabledErrorDetails
+pub impl @json.ToJson for OrganizationMediaUrlsDisabledErrorDetails
+
+#derive(Eq, @debug.Debug)
 pub(all) struct OrganizationOnHoldErrorDetails {
   appeal_url : @jsonkit.Presence[String]
 }
@@ -4923,6 +4934,17 @@ pub fn ResponseWebSearchToolResultError::to_json(Self) -> @json.Json
 pub fn ResponseWebSearchToolResultError::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ResponseWebSearchToolResultError
 pub impl @json.ToJson for ResponseWebSearchToolResultError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SchemaCompilationRateLimitExceededErrorDetails {
+}
+pub fn SchemaCompilationRateLimitExceededErrorDetails::equal(Self, Self) -> Bool
+pub fn SchemaCompilationRateLimitExceededErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SchemaCompilationRateLimitExceededErrorDetails::not_equal(Self, Self) -> Bool
+pub fn SchemaCompilationRateLimitExceededErrorDetails::to_json(Self) -> @json.Json
+pub fn SchemaCompilationRateLimitExceededErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for SchemaCompilationRateLimitExceededErrorDetails
+pub impl @json.ToJson for SchemaCompilationRateLimitExceededErrorDetails
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ServerToolCaller {
