@@ -45,79 +45,11 @@ fn typed_error(
 ) -> ErrorBody? {
   try {
     let json = @json.parse(@utf8.decode(body))
-    if operation == "cached_contents_patch" &&
-      head.status >= 400 &&
-      head.status < 500 {
+    if operation == "files_delete" && head.status >= 400 && head.status < 500 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "cached_contents_patch" &&
-      head.status >= 500 &&
-      head.status < 600 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_list" &&
-      head.status >= 400 &&
-      head.status < 500 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_list" &&
-      head.status >= 500 &&
-      head.status < 600 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_create" &&
-      head.status >= 400 &&
-      head.status < 500 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_create" &&
-      head.status >= 500 &&
-      head.status < 600 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_delete" &&
-      head.status >= 400 &&
-      head.status < 500 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_delete" &&
-      head.status >= 500 &&
-      head.status < 600 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_get" &&
-      head.status >= 400 &&
-      head.status < 500 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "cached_contents_get" &&
-      head.status >= 500 &&
-      head.status < 600 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "media_upload" && head.status >= 400 && head.status < 500 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "media_upload" && head.status >= 500 && head.status < 600 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "files_list" && head.status >= 400 && head.status < 500 {
-      let value : GoogleError = @json.from_json(json)
-      return Option::Some(ErrorBody::GoogleError(value))
-    }
-    if operation == "files_list" && head.status >= 500 && head.status < 600 {
+    if operation == "files_delete" && head.status >= 500 && head.status < 600 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
@@ -129,21 +61,41 @@ fn typed_error(
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "files_delete" && head.status >= 400 && head.status < 500 {
+    if operation == "files_list" && head.status >= 400 && head.status < 500 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "files_delete" && head.status >= 500 && head.status < 600 {
+    if operation == "files_list" && head.status >= 500 && head.status < 600 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_generate_content" &&
+    if operation == "media_upload" && head.status >= 400 && head.status < 500 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "media_upload" && head.status >= 500 && head.status < 600 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_embed_content" &&
       head.status >= 400 &&
       head.status < 500 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_generate_content" &&
+    if operation == "models_embed_content" &&
+      head.status >= 500 &&
+      head.status < 600 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_stream_generate_content" &&
+      head.status >= 400 &&
+      head.status < 500 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_stream_generate_content" &&
       head.status >= 500 &&
       head.status < 600 {
       let value : GoogleError = @json.from_json(json)
@@ -168,6 +120,26 @@ fn typed_error(
       return Option::Some(ErrorBody::GoogleError(value))
     }
     if operation == "models_batch_embed_contents" &&
+      head.status >= 500 &&
+      head.status < 600 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_list" && head.status >= 400 && head.status < 500 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_list" && head.status >= 500 && head.status < 600 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_generate_content" &&
+      head.status >= 400 &&
+      head.status < 500 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "models_generate_content" &&
       head.status >= 500 &&
       head.status < 600 {
       let value : GoogleError = @json.from_json(json)
@@ -181,35 +153,63 @@ fn typed_error(
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_stream_generate_content" &&
+    if operation == "cached_contents_list" &&
       head.status >= 400 &&
       head.status < 500 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_stream_generate_content" &&
+    if operation == "cached_contents_list" &&
       head.status >= 500 &&
       head.status < 600 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_embed_content" &&
+    if operation == "cached_contents_create" &&
       head.status >= 400 &&
       head.status < 500 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_embed_content" &&
+    if operation == "cached_contents_create" &&
       head.status >= 500 &&
       head.status < 600 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_list" && head.status >= 400 && head.status < 500 {
+    if operation == "cached_contents_delete" &&
+      head.status >= 400 &&
+      head.status < 500 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
-    if operation == "models_list" && head.status >= 500 && head.status < 600 {
+    if operation == "cached_contents_delete" &&
+      head.status >= 500 &&
+      head.status < 600 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "cached_contents_patch" &&
+      head.status >= 400 &&
+      head.status < 500 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "cached_contents_patch" &&
+      head.status >= 500 &&
+      head.status < 600 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "cached_contents_get" &&
+      head.status >= 400 &&
+      head.status < 500 {
+      let value : GoogleError = @json.from_json(json)
+      return Option::Some(ErrorBody::GoogleError(value))
+    }
+    if operation == "cached_contents_get" &&
+      head.status >= 500 &&
+      head.status < 600 {
       let value : GoogleError = @json.from_json(json)
       return Option::Some(ErrorBody::GoogleError(value))
     }
