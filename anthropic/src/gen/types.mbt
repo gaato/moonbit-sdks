@@ -23693,6 +23693,50 @@ pub impl @json.FromJson for MessageStreamEvent with fn from_json(value, path) {
 
 ///|
 ///
+/// An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+#derive(Eq, @debug.Debug)
+pub(all) struct OrganizationMediaUrlsDisabledErrorDetails {}
+
+///|
+pub extend OrganizationMediaUrlsDisabledErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend OrganizationMediaUrlsDisabledErrorDetails with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend OrganizationMediaUrlsDisabledErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for OrganizationMediaUrlsDisabledErrorDetails with fn to_json(
+  _self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "organization_media_urls_disabled")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend OrganizationMediaUrlsDisabledErrorDetails with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for OrganizationMediaUrlsDisabledErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  OrganizationMediaUrlsDisabledErrorDetails::{ }
+}
+
+///|
+///
 /// Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 #derive(Eq, @debug.Debug)
 pub(all) struct OrganizationOnHoldErrorDetails {
@@ -24000,6 +24044,53 @@ pub impl @json.FromJson for RequestJsonValuesLimitExceededErrorDetails with fn f
 ) {
   let _ = @sdkjson.expect_object(value, path)
   RequestJsonValuesLimitExceededErrorDetails::{ }
+}
+
+///|
+///
+/// The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+#derive(Eq, @debug.Debug)
+pub(all) struct SchemaCompilationRateLimitExceededErrorDetails {}
+
+///|
+pub extend SchemaCompilationRateLimitExceededErrorDetails with Eq::{
+  equal,
+  not_equal,
+}
+
+///|
+pub extend SchemaCompilationRateLimitExceededErrorDetails with @debug.Debug::{
+  to_repr,
+}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend SchemaCompilationRateLimitExceededErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for SchemaCompilationRateLimitExceededErrorDetails with fn to_json(
+  _self,
+) {
+  @sdkjson.ObjBuilder::new()
+  .field("error_code", "schema_compilation_rate_limit_exceeded")
+  .build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend SchemaCompilationRateLimitExceededErrorDetails with @json.FromJson::{
+  from_json,
+}
+
+///|
+pub impl @json.FromJson for SchemaCompilationRateLimitExceededErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  SchemaCompilationRateLimitExceededErrorDetails::{ }
 }
 
 ///|

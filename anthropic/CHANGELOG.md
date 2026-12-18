@@ -36,6 +36,7 @@ are optional unless the field is required, and keep a wildcard arm.
 - Handle `WaitTool20261101` in exhaustive matches on
   `CountMessageTokensParamsToolsItem` and `CreateMessageParamsToolsItem`,
   and `Cryptanalysis` in matches on `RefusalCategory`.
+- **Regenerated from the upstream spec fetched 2026-12-18** (sha256 `0dc0dcab2da7`). Changes are batched for the next weekly release; see the generated interface diff.
 
 ## [0.19.0] - 2026-12-07
 
