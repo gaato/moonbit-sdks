@@ -1453,8 +1453,14 @@ pub fn agent_tasks_get_task_by_id_decode(
 ///|
 ///
 /// Get the authenticated app
-pub fn apps_get_authenticated_request() -> @http.Request {
-  @http.Request::get("/app")
+pub fn apps_get_authenticated_request(client_id? : String) -> @http.Request {
+  let mut url = "/app"
+  match client_id {
+    Option::Some(value) =>
+      url = @http.append_query(url, "client_id", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
 }
 
 ///|
@@ -1786,12 +1792,17 @@ pub fn apps_delete_installation_request(
 pub fn apps_create_installation_access_token_request(
   installation_id : Int32,
   body : AppsCreateInstallationAccessTokenRequest,
+  client_id? : String,
 ) -> @http.Request {
-  @http.Request::post(
-    "/app/installations/" +
+  let mut url = "/app/installations/" +
     @http.percent_encode(parameter_value(installation_id)) +
-    "/access_tokens",
-  ).body_json(@json.Json::Json(body))
+    "/access_tokens"
+  match client_id {
+    Option::Some(value) =>
+      url = @http.append_query(url, "client_id", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::post(url).body_json(@json.Json::Json(body))
 }
 
 ///|
@@ -12559,10 +12570,19 @@ pub fn api_insights_get_user_stats_decode(
 ///|
 ///
 /// Get an organization installation for the authenticated app
-pub fn apps_get_org_installation_request(org : String) -> @http.Request {
-  @http.Request::get(
-    "/orgs/" + @http.percent_encode(parameter_value(org)) + "/installation",
-  )
+pub fn apps_get_org_installation_request(
+  org : String,
+  client_id? : String,
+) -> @http.Request {
+  let mut url = "/orgs/" +
+    @http.percent_encode(parameter_value(org)) +
+    "/installation"
+  match client_id {
+    Option::Some(value) =>
+      url = @http.append_query(url, "client_id", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
 }
 
 ///|
@@ -30069,14 +30089,19 @@ pub fn migrations_set_lfs_preference_decode(
 pub fn apps_get_repo_installation_request(
   owner : String,
   repo : String,
+  client_id? : String,
 ) -> @http.Request {
-  @http.Request::get(
-    "/repos/" +
+  let mut url = "/repos/" +
     @http.percent_encode(parameter_value(owner)) +
     "/" +
     @http.percent_encode(parameter_value(repo)) +
-    "/installation",
-  )
+    "/installation"
+  match client_id {
+    Option::Some(value) =>
+      url = @http.append_query(url, "client_id", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
 }
 
 ///|
@@ -44033,12 +44058,19 @@ pub fn users_get_context_for_user_decode(
 ///|
 ///
 /// Get a user installation for the authenticated app
-pub fn apps_get_user_installation_request(username : String) -> @http.Request {
-  @http.Request::get(
-    "/users/" +
+pub fn apps_get_user_installation_request(
+  username : String,
+  client_id? : String,
+) -> @http.Request {
+  let mut url = "/users/" +
     @http.percent_encode(parameter_value(username)) +
-    "/installation",
-  )
+    "/installation"
+  match client_id {
+    Option::Some(value) =>
+      url = @http.append_query(url, "client_id", parameter_value(value))
+    Option::None => ()
+  }
+  @http.Request::get(url)
 }
 
 ///|

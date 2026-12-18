@@ -1434,7 +1434,7 @@ pub fn apps_create_installation_access_token_decode(@mttp_core.ResponseHead, Byt
 
 pub fn apps_create_installation_access_token_decode_json(@json.Json) -> InstallationToken raise @json.JsonDecodeError
 
-pub fn apps_create_installation_access_token_request(Int32, AppsCreateInstallationAccessTokenRequest) -> @mttp_core.Request
+pub fn apps_create_installation_access_token_request(Int32, AppsCreateInstallationAccessTokenRequest, client_id? : String) -> @mttp_core.Request
 
 pub fn apps_delete_authorization_request(String, AppsDeleteAuthorizationRequest) -> @mttp_core.Request
 
@@ -1446,7 +1446,7 @@ pub fn apps_get_authenticated_decode(@mttp_core.ResponseHead, Bytes) -> Result[I
 
 pub fn apps_get_authenticated_decode_json(@json.Json) -> Integration raise @json.JsonDecodeError
 
-pub fn apps_get_authenticated_request() -> @mttp_core.Request
+pub fn apps_get_authenticated_request(client_id? : String) -> @mttp_core.Request
 
 pub fn apps_get_by_slug_decode(@mttp_core.ResponseHead, Bytes) -> Result[Integration, @client.ResponseFailure]
 
@@ -1464,13 +1464,13 @@ pub fn apps_get_org_installation_decode(@mttp_core.ResponseHead, Bytes) -> Resul
 
 pub fn apps_get_org_installation_decode_json(@json.Json) -> Installation raise @json.JsonDecodeError
 
-pub fn apps_get_org_installation_request(String) -> @mttp_core.Request
+pub fn apps_get_org_installation_request(String, client_id? : String) -> @mttp_core.Request
 
 pub fn apps_get_repo_installation_decode(@mttp_core.ResponseHead, Bytes) -> Result[Installation, @client.ResponseFailure]
 
 pub fn apps_get_repo_installation_decode_json(@json.Json) -> Installation raise @json.JsonDecodeError
 
-pub fn apps_get_repo_installation_request(String, String) -> @mttp_core.Request
+pub fn apps_get_repo_installation_request(String, String, client_id? : String) -> @mttp_core.Request
 
 pub fn apps_get_subscription_plan_for_account_decode(@mttp_core.ResponseHead, Bytes) -> Result[MarketplacePurchase, @client.ResponseFailure]
 
@@ -1488,7 +1488,7 @@ pub fn apps_get_user_installation_decode(@mttp_core.ResponseHead, Bytes) -> Resu
 
 pub fn apps_get_user_installation_decode_json(@json.Json) -> Installation raise @json.JsonDecodeError
 
-pub fn apps_get_user_installation_request(String) -> @mttp_core.Request
+pub fn apps_get_user_installation_request(String, client_id? : String) -> @mttp_core.Request
 
 pub fn apps_get_webhook_config_for_app_decode(@mttp_core.ResponseHead, Bytes) -> Result[WebhookConfig, @client.ResponseFailure]
 
