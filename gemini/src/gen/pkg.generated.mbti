@@ -27,7 +27,7 @@ pub fn cached_contents_list_decode(@mttp_core.ResponseHead, Bytes) -> Result[Lis
 
 pub fn cached_contents_list_decode_json(@json.Json) -> ListCachedContentsResponse raise @json.JsonDecodeError
 
-pub fn cached_contents_list_request(page_size? : Int32, page_token? : String) -> @mttp_core.Request
+pub fn cached_contents_list_request(page_token? : String, page_size? : Int32) -> @mttp_core.Request
 
 pub fn cached_contents_patch_decode(@mttp_core.ResponseHead, Bytes) -> Result[CachedContent, @client.ResponseFailure]
 
@@ -89,7 +89,7 @@ pub fn models_list_decode(@mttp_core.ResponseHead, Bytes) -> Result[ListModelsRe
 
 pub fn models_list_decode_json(@json.Json) -> ListModelsResponse raise @json.JsonDecodeError
 
-pub fn models_list_request(page_size? : Int32, page_token? : String) -> @mttp_core.Request
+pub fn models_list_request(page_token? : String, page_size? : Int32) -> @mttp_core.Request
 
 pub fn models_stream_generate_content_decode(@mttp_core.ResponseHead, Bytes) -> Result[GenerateContentResponse, @client.ResponseFailure]
 
@@ -107,12 +107,12 @@ pub fn ValidationError::to_repr(Self) -> @debug.Repr
 // Types and methods
 #derive(Eq, @debug.Debug)
 pub(all) struct AttributionSourceId {
-  semantic_retriever_chunk : SemanticRetrieverChunk?
   grounding_passage : GroundingPassageId?
+  semantic_retriever_chunk : SemanticRetrieverChunk?
 }
 pub fn AttributionSourceId::equal(Self, Self) -> Bool
 pub fn AttributionSourceId::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AttributionSourceId::new(semantic_retriever_chunk? : SemanticRetrieverChunk, grounding_passage? : GroundingPassageId) -> Self
+pub fn AttributionSourceId::new(grounding_passage? : GroundingPassageId, semantic_retriever_chunk? : SemanticRetrieverChunk) -> Self
 pub fn AttributionSourceId::not_equal(Self, Self) -> Bool
 pub fn AttributionSourceId::to_json(Self) -> @json.Json
 pub fn AttributionSourceId::to_repr(Self) -> @debug.Repr
@@ -121,12 +121,12 @@ pub impl @json.ToJson for AttributionSourceId
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioMetadata {
-  end_offset : String?
   start_offset : String?
+  end_offset : String?
 }
 pub fn AudioMetadata::equal(Self, Self) -> Bool
 pub fn AudioMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AudioMetadata::new(end_offset? : String, start_offset? : String) -> Self
+pub fn AudioMetadata::new(start_offset? : String, end_offset? : String) -> Self
 pub fn AudioMetadata::not_equal(Self, Self) -> Bool
 pub fn AudioMetadata::to_json(Self) -> @json.Json
 pub fn AudioMetadata::to_repr(Self) -> @debug.Repr
@@ -135,14 +135,14 @@ pub impl @json.ToJson for AudioMetadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioResponseFormat {
-  delivery : AudioResponseFormatDelivery?
-  bit_rate : Int32?
   mime_type : AudioResponseFormatMimeType?
   sample_rate : Int32?
+  delivery : AudioResponseFormatDelivery?
+  bit_rate : Int32?
 }
 pub fn AudioResponseFormat::equal(Self, Self) -> Bool
 pub fn AudioResponseFormat::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AudioResponseFormat::new(delivery? : AudioResponseFormatDelivery, bit_rate? : Int32, mime_type? : AudioResponseFormatMimeType, sample_rate? : Int32) -> Self
+pub fn AudioResponseFormat::new(mime_type? : AudioResponseFormatMimeType, sample_rate? : Int32, delivery? : AudioResponseFormatDelivery, bit_rate? : Int32) -> Self
 pub fn AudioResponseFormat::not_equal(Self, Self) -> Bool
 pub fn AudioResponseFormat::to_json(Self) -> @json.Json
 pub fn AudioResponseFormat::to_repr(Self) -> @debug.Repr
@@ -188,13 +188,13 @@ pub impl @json.ToJson for AudioResponseFormatMimeType
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioTranscription {
   speaker_label : String?
-  language_code : String?
-  text : String?
   words : Array[WordInfo]?
+  text : String?
+  language_code : String?
 }
 pub fn AudioTranscription::equal(Self, Self) -> Bool
 pub fn AudioTranscription::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AudioTranscription::new(speaker_label? : String, language_code? : String, text? : String, words? : Array[WordInfo]) -> Self
+pub fn AudioTranscription::new(speaker_label? : String, words? : Array[WordInfo], text? : String, language_code? : String) -> Self
 pub fn AudioTranscription::not_equal(Self, Self) -> Bool
 pub fn AudioTranscription::to_json(Self) -> @json.Json
 pub fn AudioTranscription::to_repr(Self) -> @debug.Repr
@@ -203,19 +203,19 @@ pub impl @json.ToJson for AudioTranscription
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioTranscriptionConfig {
-  adaptation_phrases : Array[String]?
-  mode : AudioTranscriptionConfigMode?
-  language_codes : Array[String]?
-  custom_vocabulary : Array[String]?
-  diarization : Bool?
   language_hints : LanguageHints?
-  word_timestamp : Bool?
+  adaptation_phrases : Array[String]?
   source_text : String?
   language_auto : @json.Json?
+  custom_vocabulary : Array[String]?
+  mode : AudioTranscriptionConfigMode?
+  diarization : Bool?
+  word_timestamp : Bool?
+  language_codes : Array[String]?
 }
 pub fn AudioTranscriptionConfig::equal(Self, Self) -> Bool
 pub fn AudioTranscriptionConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn AudioTranscriptionConfig::new(adaptation_phrases? : Array[String], mode? : AudioTranscriptionConfigMode, language_codes? : Array[String], custom_vocabulary? : Array[String], diarization? : Bool, language_hints? : LanguageHints, word_timestamp? : Bool, source_text? : String, language_auto? : @json.Json) -> Self
+pub fn AudioTranscriptionConfig::new(language_hints? : LanguageHints, adaptation_phrases? : Array[String], source_text? : String, language_auto? : @json.Json, custom_vocabulary? : Array[String], mode? : AudioTranscriptionConfigMode, diarization? : Bool, word_timestamp? : Bool, language_codes? : Array[String]) -> Self
 pub fn AudioTranscriptionConfig::not_equal(Self, Self) -> Bool
 pub fn AudioTranscriptionConfig::to_json(Self) -> @json.Json
 pub fn AudioTranscriptionConfig::to_repr(Self) -> @debug.Repr
@@ -267,13 +267,13 @@ pub impl @json.ToJson for BatchEmbedContentsResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Blob {
-  display_name : String?
   mime_type : String?
   data : String?
+  display_name : String?
 }
 pub fn Blob::equal(Self, Self) -> Bool
 pub fn Blob::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Blob::new(display_name? : String, mime_type? : String, data? : String) -> Self
+pub fn Blob::new(mime_type? : String, data? : String, display_name? : String) -> Self
 pub fn Blob::not_equal(Self, Self) -> Bool
 pub fn Blob::to_json(Self) -> @json.Json
 pub fn Blob::to_repr(Self) -> @debug.Repr
@@ -282,22 +282,22 @@ pub impl @json.ToJson for Blob
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CachedContent {
-  system_instruction : Content?
-  update_time : String?
-  expire_time : String?
   model : String?
+  expire_time : String?
   name : String?
-  tools : Array[Tool]?
-  tool_config : ToolConfig?
-  contents : Array[Content]?
-  display_name : String?
+  system_instruction : Content?
   usage_metadata : CachedContentUsageMetadata?
+  display_name : String?
+  tools : Array[Tool]?
   create_time : String?
+  update_time : String?
+  contents : Array[Content]?
   ttl : String?
+  tool_config : ToolConfig?
 }
 pub fn CachedContent::equal(Self, Self) -> Bool
 pub fn CachedContent::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CachedContent::new(system_instruction? : Content, update_time? : String, expire_time? : String, model? : String, name? : String, tools? : Array[Tool], tool_config? : ToolConfig, contents? : Array[Content], display_name? : String, usage_metadata? : CachedContentUsageMetadata, create_time? : String, ttl? : String) -> Self
+pub fn CachedContent::new(model? : String, expire_time? : String, name? : String, system_instruction? : Content, usage_metadata? : CachedContentUsageMetadata, display_name? : String, tools? : Array[Tool], create_time? : String, update_time? : String, contents? : Array[Content], ttl? : String, tool_config? : ToolConfig) -> Self
 pub fn CachedContent::not_equal(Self, Self) -> Bool
 pub fn CachedContent::to_json(Self) -> @json.Json
 pub fn CachedContent::to_repr(Self) -> @debug.Repr
@@ -319,23 +319,23 @@ pub impl @json.ToJson for CachedContentUsageMetadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Candidate {
-  finish_reason : CandidateFinishReason?
   token_count : Int32?
-  grounding_metadata : GroundingMetadata?
-  content : Content?
+  logprobs_result : LogprobsResult?
   grounding_attributions : Array[GroundingAttribution]?
+  safety_ratings : Array[SafetyRating]?
+  citation_metadata : CitationMetadata?
   avg_logprobs : Double?
   finish_message : String?
+  grounding_metadata : GroundingMetadata?
+  content : Content?
+  finish_reason : CandidateFinishReason?
   url_context_metadata : UrlContextMetadata?
   continuation_token : String?
-  citation_metadata : CitationMetadata?
-  logprobs_result : LogprobsResult?
-  safety_ratings : Array[SafetyRating]?
   index : Int32?
 }
 pub fn Candidate::equal(Self, Self) -> Bool
 pub fn Candidate::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Candidate::new(finish_reason? : CandidateFinishReason, token_count? : Int32, grounding_metadata? : GroundingMetadata, content? : Content, grounding_attributions? : Array[GroundingAttribution], avg_logprobs? : Double, finish_message? : String, url_context_metadata? : UrlContextMetadata, continuation_token? : String, citation_metadata? : CitationMetadata, logprobs_result? : LogprobsResult, safety_ratings? : Array[SafetyRating], index? : Int32) -> Self
+pub fn Candidate::new(token_count? : Int32, logprobs_result? : LogprobsResult, grounding_attributions? : Array[GroundingAttribution], safety_ratings? : Array[SafetyRating], citation_metadata? : CitationMetadata, avg_logprobs? : Double, finish_message? : String, grounding_metadata? : GroundingMetadata, content? : Content, finish_reason? : CandidateFinishReason, url_context_metadata? : UrlContextMetadata, continuation_token? : String, index? : Int32) -> Self
 pub fn Candidate::not_equal(Self, Self) -> Bool
 pub fn Candidate::to_json(Self) -> @json.Json
 pub fn Candidate::to_repr(Self) -> @debug.Repr
@@ -393,14 +393,14 @@ pub impl @json.ToJson for CitationMetadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CitationSource {
-  uri : String?
   start_index : Int32?
-  end_index : Int32?
   license : String?
+  end_index : Int32?
+  uri : String?
 }
 pub fn CitationSource::equal(Self, Self) -> Bool
 pub fn CitationSource::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CitationSource::new(uri? : String, start_index? : Int32, end_index? : Int32, license? : String) -> Self
+pub fn CitationSource::new(start_index? : Int32, license? : String, end_index? : Int32, uri? : String) -> Self
 pub fn CitationSource::not_equal(Self, Self) -> Bool
 pub fn CitationSource::to_json(Self) -> @json.Json
 pub fn CitationSource::to_repr(Self) -> @debug.Repr
@@ -409,13 +409,13 @@ pub impl @json.ToJson for CitationSource
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CodeExecutionResult {
-  outcome : CodeExecutionResultOutcome?
   output : String?
+  outcome : CodeExecutionResultOutcome?
   id : String?
 }
 pub fn CodeExecutionResult::equal(Self, Self) -> Bool
 pub fn CodeExecutionResult::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CodeExecutionResult::new(outcome? : CodeExecutionResultOutcome, output? : String, id? : String) -> Self
+pub fn CodeExecutionResult::new(output? : String, outcome? : CodeExecutionResultOutcome, id? : String) -> Self
 pub fn CodeExecutionResult::not_equal(Self, Self) -> Bool
 pub fn CodeExecutionResult::to_json(Self) -> @json.Json
 pub fn CodeExecutionResult::to_repr(Self) -> @debug.Repr
@@ -441,14 +441,14 @@ pub impl @json.ToJson for CodeExecutionResultOutcome
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ComputerUse {
-  excluded_predefined_functions : Array[String]?
   environment : ComputerUseEnvironment?
   enable_prompt_injection_detection : Bool?
   disabled_safety_policies : Array[ComputerUseDisabledSafetyPoliciesItem]?
+  excluded_predefined_functions : Array[String]?
 }
 pub fn ComputerUse::equal(Self, Self) -> Bool
 pub fn ComputerUse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ComputerUse::new(excluded_predefined_functions? : Array[String], environment? : ComputerUseEnvironment, enable_prompt_injection_detection? : Bool, disabled_safety_policies? : Array[ComputerUseDisabledSafetyPoliciesItem]) -> Self
+pub fn ComputerUse::new(environment? : ComputerUseEnvironment, enable_prompt_injection_detection? : Bool, disabled_safety_policies? : Array[ComputerUseDisabledSafetyPoliciesItem], excluded_predefined_functions? : Array[String]) -> Self
 pub fn ComputerUse::not_equal(Self, Self) -> Bool
 pub fn ComputerUse::to_json(Self) -> @json.Json
 pub fn ComputerUse::to_repr(Self) -> @debug.Repr
@@ -523,12 +523,12 @@ pub impl @json.ToJson for ContentEmbedding
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CountTokensRequest {
-  generate_content_request : GenerateContentRequest?
   contents : Array[Content]?
+  generate_content_request : GenerateContentRequest?
 }
 pub fn CountTokensRequest::equal(Self, Self) -> Bool
 pub fn CountTokensRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CountTokensRequest::new(generate_content_request? : GenerateContentRequest, contents? : Array[Content]) -> Self
+pub fn CountTokensRequest::new(contents? : Array[Content], generate_content_request? : GenerateContentRequest) -> Self
 pub fn CountTokensRequest::not_equal(Self, Self) -> Bool
 pub fn CountTokensRequest::to_json(Self) -> @json.Json
 pub fn CountTokensRequest::to_repr(Self) -> @debug.Repr
@@ -538,13 +538,13 @@ pub impl @json.ToJson for CountTokensRequest
 #derive(Eq, @debug.Debug)
 pub(all) struct CountTokensResponse {
   cache_tokens_details : Array[ModalityTokenCount]?
-  cached_content_token_count : Int32?
   total_tokens : Int32?
+  cached_content_token_count : Int32?
   prompt_tokens_details : Array[ModalityTokenCount]?
 }
 pub fn CountTokensResponse::equal(Self, Self) -> Bool
 pub fn CountTokensResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn CountTokensResponse::new(cache_tokens_details? : Array[ModalityTokenCount], cached_content_token_count? : Int32, total_tokens? : Int32, prompt_tokens_details? : Array[ModalityTokenCount]) -> Self
+pub fn CountTokensResponse::new(cache_tokens_details? : Array[ModalityTokenCount], total_tokens? : Int32, cached_content_token_count? : Int32, prompt_tokens_details? : Array[ModalityTokenCount]) -> Self
 pub fn CountTokensResponse::not_equal(Self, Self) -> Bool
 pub fn CountTokensResponse::to_json(Self) -> @json.Json
 pub fn CountTokensResponse::to_repr(Self) -> @debug.Repr
@@ -579,13 +579,13 @@ pub impl @json.ToJson for CreateFileResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct DocumentMetadata {
-  start_page : Int32?
   content_layers : Array[DocumentMetadataContentLayersItem]?
   end_page : Int32?
+  start_page : Int32?
 }
 pub fn DocumentMetadata::equal(Self, Self) -> Bool
 pub fn DocumentMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn DocumentMetadata::new(start_page? : Int32, content_layers? : Array[DocumentMetadataContentLayersItem], end_page? : Int32) -> Self
+pub fn DocumentMetadata::new(content_layers? : Array[DocumentMetadataContentLayersItem], end_page? : Int32, start_page? : Int32) -> Self
 pub fn DocumentMetadata::not_equal(Self, Self) -> Bool
 pub fn DocumentMetadata::to_json(Self) -> @json.Json
 pub fn DocumentMetadata::to_repr(Self) -> @debug.Repr
@@ -640,15 +640,15 @@ pub impl @json.ToJson for DynamicRetrievalConfigMode
 #derive(Eq, @debug.Debug)
 pub(all) struct EmbedContentConfig {
   auto_truncate : Bool?
-  task_type : EmbedContentConfigTaskType?
-  document_ocr : Bool?
-  audio_track_extraction : Bool?
-  title : String?
   output_dimensionality : Int32?
+  title : String?
+  task_type : EmbedContentConfigTaskType?
+  audio_track_extraction : Bool?
+  document_ocr : Bool?
 }
 pub fn EmbedContentConfig::equal(Self, Self) -> Bool
 pub fn EmbedContentConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn EmbedContentConfig::new(auto_truncate? : Bool, task_type? : EmbedContentConfigTaskType, document_ocr? : Bool, audio_track_extraction? : Bool, title? : String, output_dimensionality? : Int32) -> Self
+pub fn EmbedContentConfig::new(auto_truncate? : Bool, output_dimensionality? : Int32, title? : String, task_type? : EmbedContentConfigTaskType, audio_track_extraction? : Bool, document_ocr? : Bool) -> Self
 pub fn EmbedContentConfig::not_equal(Self, Self) -> Bool
 pub fn EmbedContentConfig::to_json(Self) -> @json.Json
 pub fn EmbedContentConfig::to_repr(Self) -> @debug.Repr
@@ -679,16 +679,16 @@ pub impl @json.ToJson for EmbedContentConfigTaskType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct EmbedContentRequest {
-  task_type : EmbedContentRequestTaskType?
-  model : String?
   title : String?
-  content : Content?
   embed_content_config : EmbedContentConfig?
+  task_type : EmbedContentRequestTaskType?
+  content : Content?
+  model : String?
   output_dimensionality : Int32?
 }
 pub fn EmbedContentRequest::equal(Self, Self) -> Bool
 pub fn EmbedContentRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn EmbedContentRequest::new(task_type? : EmbedContentRequestTaskType, model? : String, title? : String, content? : Content, embed_content_config? : EmbedContentConfig, output_dimensionality? : Int32) -> Self
+pub fn EmbedContentRequest::new(title? : String, embed_content_config? : EmbedContentConfig, task_type? : EmbedContentRequestTaskType, content? : Content, model? : String, output_dimensionality? : Int32) -> Self
 pub fn EmbedContentRequest::not_equal(Self, Self) -> Bool
 pub fn EmbedContentRequest::to_json(Self) -> @json.Json
 pub fn EmbedContentRequest::to_repr(Self) -> @debug.Repr
@@ -719,12 +719,12 @@ pub impl @json.ToJson for EmbedContentRequestTaskType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct EmbedContentResponse {
-  embedding : ContentEmbedding?
   usage_metadata : EmbeddingUsageMetadata?
+  embedding : ContentEmbedding?
 }
 pub fn EmbedContentResponse::equal(Self, Self) -> Bool
 pub fn EmbedContentResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn EmbedContentResponse::new(embedding? : ContentEmbedding, usage_metadata? : EmbeddingUsageMetadata) -> Self
+pub fn EmbedContentResponse::new(usage_metadata? : EmbeddingUsageMetadata, embedding? : ContentEmbedding) -> Self
 pub fn EmbedContentResponse::not_equal(Self, Self) -> Bool
 pub fn EmbedContentResponse::to_json(Self) -> @json.Json
 pub fn EmbedContentResponse::to_repr(Self) -> @debug.Repr
@@ -747,13 +747,13 @@ pub impl @json.ToJson for EmbeddingUsageMetadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ExecutableCode {
-  code : String?
   language : ExecutableCodeLanguage?
   id : String?
+  code : String?
 }
 pub fn ExecutableCode::equal(Self, Self) -> Bool
 pub fn ExecutableCode::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ExecutableCode::new(code? : String, language? : ExecutableCodeLanguage, id? : String) -> Self
+pub fn ExecutableCode::new(language? : ExecutableCodeLanguage, id? : String, code? : String) -> Self
 pub fn ExecutableCode::not_equal(Self, Self) -> Bool
 pub fn ExecutableCode::to_json(Self) -> @json.Json
 pub fn ExecutableCode::to_repr(Self) -> @debug.Repr
@@ -778,23 +778,23 @@ pub impl @json.ToJson for ExecutableCodeLanguage
 #derive(Eq, @debug.Debug)
 pub(all) struct File {
   error : Status?
-  sha256_hash : String?
-  mime_type : String?
-  state : FileState?
   uri : String?
-  expiration_time : String?
-  create_time : String?
-  source : FileSource?
-  display_name : String?
-  update_time : String?
+  sha256_hash : String?
   size_bytes : Int64?
+  update_time : String?
+  expiration_time : String?
+  source : FileSource?
   video_metadata : VideoFileMetadata?
+  display_name : String?
+  mime_type : String?
+  create_time : String?
   download_uri : String?
+  state : FileState?
   name : String?
 }
 pub fn File::equal(Self, Self) -> Bool
 pub fn File::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn File::new(error? : Status, sha256_hash? : String, mime_type? : String, state? : FileState, uri? : String, expiration_time? : String, create_time? : String, source? : FileSource, display_name? : String, update_time? : String, size_bytes? : Int64, video_metadata? : VideoFileMetadata, download_uri? : String, name? : String) -> Self
+pub fn File::new(error? : Status, uri? : String, sha256_hash? : String, size_bytes? : Int64, update_time? : String, expiration_time? : String, source? : FileSource, video_metadata? : VideoFileMetadata, display_name? : String, mime_type? : String, create_time? : String, download_uri? : String, state? : FileState, name? : String) -> Self
 pub fn File::not_equal(Self, Self) -> Bool
 pub fn File::to_json(Self) -> @json.Json
 pub fn File::to_repr(Self) -> @debug.Repr
@@ -803,13 +803,13 @@ pub impl @json.ToJson for File
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FileData {
-  display_name : String?
   file_uri : String?
   mime_type : String?
+  display_name : String?
 }
 pub fn FileData::equal(Self, Self) -> Bool
 pub fn FileData::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FileData::new(display_name? : String, file_uri? : String, mime_type? : String) -> Self
+pub fn FileData::new(file_uri? : String, mime_type? : String, display_name? : String) -> Self
 pub fn FileData::not_equal(Self, Self) -> Bool
 pub fn FileData::to_json(Self) -> @json.Json
 pub fn FileData::to_repr(Self) -> @debug.Repr
@@ -818,13 +818,13 @@ pub impl @json.ToJson for FileData
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FileSearch {
+  metadata_filter : String?
   file_search_store_names : Array[String]?
   top_k : Int32?
-  metadata_filter : String?
 }
 pub fn FileSearch::equal(Self, Self) -> Bool
 pub fn FileSearch::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FileSearch::new(file_search_store_names? : Array[String], top_k? : Int32, metadata_filter? : String) -> Self
+pub fn FileSearch::new(metadata_filter? : String, file_search_store_names? : Array[String], top_k? : Int32) -> Self
 pub fn FileSearch::not_equal(Self, Self) -> Bool
 pub fn FileSearch::to_json(Self) -> @json.Json
 pub fn FileSearch::to_repr(Self) -> @debug.Repr
@@ -868,12 +868,12 @@ pub impl @json.ToJson for FileState
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionCall {
   args : Map[String, @json.Json]?
-  id : String?
   name : String?
+  id : String?
 }
 pub fn FunctionCall::equal(Self, Self) -> Bool
 pub fn FunctionCall::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionCall::new(args? : Map[String, @json.Json], id? : String, name? : String) -> Self
+pub fn FunctionCall::new(args? : Map[String, @json.Json], name? : String, id? : String) -> Self
 pub fn FunctionCall::not_equal(Self, Self) -> Bool
 pub fn FunctionCall::to_json(Self) -> @json.Json
 pub fn FunctionCall::to_repr(Self) -> @debug.Repr
@@ -882,12 +882,12 @@ pub impl @json.ToJson for FunctionCall
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionCallingConfig {
-  allowed_function_names : Array[String]?
   mode : FunctionCallingConfigMode?
+  allowed_function_names : Array[String]?
 }
 pub fn FunctionCallingConfig::equal(Self, Self) -> Bool
 pub fn FunctionCallingConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionCallingConfig::new(allowed_function_names? : Array[String], mode? : FunctionCallingConfigMode) -> Self
+pub fn FunctionCallingConfig::new(mode? : FunctionCallingConfigMode, allowed_function_names? : Array[String]) -> Self
 pub fn FunctionCallingConfig::not_equal(Self, Self) -> Bool
 pub fn FunctionCallingConfig::to_json(Self) -> @json.Json
 pub fn FunctionCallingConfig::to_repr(Self) -> @debug.Repr
@@ -914,17 +914,17 @@ pub impl @json.ToJson for FunctionCallingConfigMode
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionDeclaration {
-  response_json_schema : @json.Json?
-  parameters : Schema?
-  name : String?
-  response : Schema?
   parameters_json_schema : @json.Json?
-  behavior : FunctionDeclarationBehavior?
+  parameters : Schema?
   description : String?
+  response_json_schema : @json.Json?
+  response : Schema?
+  behavior : FunctionDeclarationBehavior?
+  name : String?
 }
 pub fn FunctionDeclaration::equal(Self, Self) -> Bool
 pub fn FunctionDeclaration::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionDeclaration::new(response_json_schema? : @json.Json, parameters? : Schema, name? : String, response? : Schema, parameters_json_schema? : @json.Json, behavior? : FunctionDeclarationBehavior, description? : String) -> Self
+pub fn FunctionDeclaration::new(parameters_json_schema? : @json.Json, parameters? : Schema, description? : String, response_json_schema? : @json.Json, response? : Schema, behavior? : FunctionDeclarationBehavior, name? : String) -> Self
 pub fn FunctionDeclaration::not_equal(Self, Self) -> Bool
 pub fn FunctionDeclaration::to_json(Self) -> @json.Json
 pub fn FunctionDeclaration::to_repr(Self) -> @debug.Repr
@@ -949,16 +949,16 @@ pub impl @json.ToJson for FunctionDeclarationBehavior
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionResponse {
-  scheduling : FunctionResponseScheduling?
-  id : String?
   parts : Array[FunctionResponsePart]?
-  response : Map[String, @json.Json]?
   name : String?
+  id : String?
   will_continue : Bool?
+  response : Map[String, @json.Json]?
+  scheduling : FunctionResponseScheduling?
 }
 pub fn FunctionResponse::equal(Self, Self) -> Bool
 pub fn FunctionResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionResponse::new(scheduling? : FunctionResponseScheduling, id? : String, parts? : Array[FunctionResponsePart], response? : Map[String, @json.Json], name? : String, will_continue? : Bool) -> Self
+pub fn FunctionResponse::new(parts? : Array[FunctionResponsePart], name? : String, id? : String, will_continue? : Bool, response? : Map[String, @json.Json], scheduling? : FunctionResponseScheduling) -> Self
 pub fn FunctionResponse::not_equal(Self, Self) -> Bool
 pub fn FunctionResponse::to_json(Self) -> @json.Json
 pub fn FunctionResponse::to_repr(Self) -> @debug.Repr
@@ -968,12 +968,12 @@ pub impl @json.ToJson for FunctionResponse
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionResponseBlob {
   mime_type : String?
-  display_name : String?
   data : String?
+  display_name : String?
 }
 pub fn FunctionResponseBlob::equal(Self, Self) -> Bool
 pub fn FunctionResponseBlob::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionResponseBlob::new(mime_type? : String, display_name? : String, data? : String) -> Self
+pub fn FunctionResponseBlob::new(mime_type? : String, data? : String, display_name? : String) -> Self
 pub fn FunctionResponseBlob::not_equal(Self, Self) -> Bool
 pub fn FunctionResponseBlob::to_json(Self) -> @json.Json
 pub fn FunctionResponseBlob::to_repr(Self) -> @debug.Repr
@@ -982,13 +982,13 @@ pub impl @json.ToJson for FunctionResponseBlob
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionResponseFileData {
-  file_uri : String?
   display_name : String?
+  file_uri : String?
   mime_type : String?
 }
 pub fn FunctionResponseFileData::equal(Self, Self) -> Bool
 pub fn FunctionResponseFileData::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionResponseFileData::new(file_uri? : String, display_name? : String, mime_type? : String) -> Self
+pub fn FunctionResponseFileData::new(display_name? : String, file_uri? : String, mime_type? : String) -> Self
 pub fn FunctionResponseFileData::not_equal(Self, Self) -> Bool
 pub fn FunctionResponseFileData::to_json(Self) -> @json.Json
 pub fn FunctionResponseFileData::to_repr(Self) -> @debug.Repr
@@ -997,18 +997,18 @@ pub impl @json.ToJson for FunctionResponseFileData
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FunctionResponsePart {
-  file_data : FunctionResponseFileData?
-  audio_metadata : AudioMetadata?
-  media_resolution : V1mainMediaResolution?
-  video_metadata : VideoMetadata?
-  media_processing : FunctionResponsePartMediaProcessing?
-  inline_data : FunctionResponseBlob?
   spreadsheet_metadata : SpreadsheetMetadata?
+  inline_data : FunctionResponseBlob?
+  media_resolution : V1mainMediaResolution?
+  audio_metadata : AudioMetadata?
+  media_processing : FunctionResponsePartMediaProcessing?
+  file_data : FunctionResponseFileData?
+  video_metadata : VideoMetadata?
   document_metadata : DocumentMetadata?
 }
 pub fn FunctionResponsePart::equal(Self, Self) -> Bool
 pub fn FunctionResponsePart::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn FunctionResponsePart::new(file_data? : FunctionResponseFileData, audio_metadata? : AudioMetadata, media_resolution? : V1mainMediaResolution, video_metadata? : VideoMetadata, media_processing? : FunctionResponsePartMediaProcessing, inline_data? : FunctionResponseBlob, spreadsheet_metadata? : SpreadsheetMetadata, document_metadata? : DocumentMetadata) -> Self
+pub fn FunctionResponsePart::new(spreadsheet_metadata? : SpreadsheetMetadata, inline_data? : FunctionResponseBlob, media_resolution? : V1mainMediaResolution, audio_metadata? : AudioMetadata, media_processing? : FunctionResponsePartMediaProcessing, file_data? : FunctionResponseFileData, video_metadata? : VideoMetadata, document_metadata? : DocumentMetadata) -> Self
 pub fn FunctionResponsePart::not_equal(Self, Self) -> Bool
 pub fn FunctionResponsePart::to_json(Self) -> @json.Json
 pub fn FunctionResponsePart::to_repr(Self) -> @debug.Repr
@@ -1051,23 +1051,23 @@ pub impl @json.ToJson for FunctionResponseScheduling
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateContentRequest {
+  service_tier : GenerateContentRequestServiceTier?
+  tools : Array[Tool]?
+  cache_control : RequestCacheControl?
+  tool_config : ToolConfig?
+  safety_settings : Array[SafetySetting]?
   generation_config : GenerationConfig?
   store : Bool?
-  cached_content : String?
-  tool_config : ToolConfig?
+  system_instruction : Content?
   model : String?
   labels : Map[String, String]?
+  cached_content : String?
   continuation_token : String?
-  system_instruction : Content?
-  cache_control : RequestCacheControl?
   contents : Array[Content]?
-  tools : Array[Tool]?
-  safety_settings : Array[SafetySetting]?
-  service_tier : GenerateContentRequestServiceTier?
 }
 pub fn GenerateContentRequest::equal(Self, Self) -> Bool
 pub fn GenerateContentRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GenerateContentRequest::new(generation_config? : GenerationConfig, store? : Bool, cached_content? : String, tool_config? : ToolConfig, model? : String, labels? : Map[String, String], continuation_token? : String, system_instruction? : Content, cache_control? : RequestCacheControl, contents? : Array[Content], tools? : Array[Tool], safety_settings? : Array[SafetySetting], service_tier? : GenerateContentRequestServiceTier) -> Self
+pub fn GenerateContentRequest::new(service_tier? : GenerateContentRequestServiceTier, tools? : Array[Tool], cache_control? : RequestCacheControl, tool_config? : ToolConfig, safety_settings? : Array[SafetySetting], generation_config? : GenerationConfig, store? : Bool, system_instruction? : Content, model? : String, labels? : Map[String, String], cached_content? : String, continuation_token? : String, contents? : Array[Content]) -> Self
 pub fn GenerateContentRequest::not_equal(Self, Self) -> Bool
 pub fn GenerateContentRequest::to_json(Self) -> @json.Json
 pub fn GenerateContentRequest::to_repr(Self) -> @debug.Repr
@@ -1093,16 +1093,16 @@ pub impl @json.ToJson for GenerateContentRequestServiceTier
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerateContentResponse {
-  usage_metadata : UsageMetadata?
-  prompt_feedback : PromptFeedback?
   model_version : String?
   candidates : Array[Candidate]?
-  response_id : String?
   model_status : ModelStatus?
+  prompt_feedback : PromptFeedback?
+  usage_metadata : UsageMetadata?
+  response_id : String?
 }
 pub fn GenerateContentResponse::equal(Self, Self) -> Bool
 pub fn GenerateContentResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GenerateContentResponse::new(usage_metadata? : UsageMetadata, prompt_feedback? : PromptFeedback, model_version? : String, candidates? : Array[Candidate], response_id? : String, model_status? : ModelStatus) -> Self
+pub fn GenerateContentResponse::new(model_version? : String, candidates? : Array[Candidate], model_status? : ModelStatus, prompt_feedback? : PromptFeedback, usage_metadata? : UsageMetadata, response_id? : String) -> Self
 pub fn GenerateContentResponse::not_equal(Self, Self) -> Bool
 pub fn GenerateContentResponse::to_json(Self) -> @json.Json
 pub fn GenerateContentResponse::to_repr(Self) -> @debug.Repr
@@ -1111,35 +1111,35 @@ pub impl @json.ToJson for GenerateContentResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GenerationConfig {
-  seed : Int32?
-  thinking_config : ThinkingConfig?
-  max_output_tokens : Int32?
-  candidate_count : Int32?
   response_mime_type : String?
   speech_config : SpeechConfig?
-  response_logprobs : Bool?
-  presence_penalty : Double?
-  response_modalities : Array[GenerationConfigResponseModalitiesItem]?
-  stop_sequences : Array[String]?
-  response_schema : Schema?
-  response_format : ResponseFormatConfig?
-  top_k : Int32?
-  enable_enhanced_civic_answers : Bool?
-  enable_affective_dialog : Bool?
-  logprobs : Int32?
-  audio_transcription_config : AudioTranscriptionConfig?
-  top_p : Double?
-  media_resolution : GenerationConfigMediaResolution?
   temperature : Double?
-  image_config : ImageConfig?
-  translation_config : TranslationConfig?
+  max_output_tokens : Int32?
+  response_modalities : Array[GenerationConfigResponseModalitiesItem]?
+  response_format : ResponseFormatConfig?
   response_json_schema : @json.Json?
+  top_k : Int32?
+  thinking_config : ThinkingConfig?
+  presence_penalty : Double?
   frequency_penalty : Double?
+  candidate_count : Int32?
+  audio_transcription_config : AudioTranscriptionConfig?
+  response_schema : Schema?
+  enable_affective_dialog : Bool?
+  seed : Int32?
+  image_config : ImageConfig?
+  response_logprobs : Bool?
+  enable_enhanced_civic_answers : Bool?
+  translation_config : TranslationConfig?
+  logprobs : Int32?
+  top_p : Double?
+  stop_sequences : Array[String]?
   response_json_schema_2 : @json.Json?
+  media_resolution : GenerationConfigMediaResolution?
 }
 pub fn GenerationConfig::equal(Self, Self) -> Bool
 pub fn GenerationConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GenerationConfig::new(seed? : Int32, thinking_config? : ThinkingConfig, max_output_tokens? : Int32, candidate_count? : Int32, response_mime_type? : String, speech_config? : SpeechConfig, response_logprobs? : Bool, presence_penalty? : Double, response_modalities? : Array[GenerationConfigResponseModalitiesItem], stop_sequences? : Array[String], response_schema? : Schema, response_format? : ResponseFormatConfig, top_k? : Int32, enable_enhanced_civic_answers? : Bool, enable_affective_dialog? : Bool, logprobs? : Int32, audio_transcription_config? : AudioTranscriptionConfig, top_p? : Double, media_resolution? : GenerationConfigMediaResolution, temperature? : Double, image_config? : ImageConfig, translation_config? : TranslationConfig, response_json_schema? : @json.Json, frequency_penalty? : Double, response_json_schema_2? : @json.Json) -> Self
+pub fn GenerationConfig::new(response_mime_type? : String, speech_config? : SpeechConfig, temperature? : Double, max_output_tokens? : Int32, response_modalities? : Array[GenerationConfigResponseModalitiesItem], response_format? : ResponseFormatConfig, response_json_schema? : @json.Json, top_k? : Int32, thinking_config? : ThinkingConfig, presence_penalty? : Double, frequency_penalty? : Double, candidate_count? : Int32, audio_transcription_config? : AudioTranscriptionConfig, response_schema? : Schema, enable_affective_dialog? : Bool, seed? : Int32, image_config? : ImageConfig, response_logprobs? : Bool, enable_enhanced_civic_answers? : Bool, translation_config? : TranslationConfig, logprobs? : Int32, top_p? : Double, stop_sequences? : Array[String], response_json_schema_2? : @json.Json, media_resolution? : GenerationConfigMediaResolution) -> Self
 pub fn GenerationConfig::not_equal(Self, Self) -> Bool
 pub fn GenerationConfig::to_json(Self) -> @json.Json
 pub fn GenerationConfig::to_repr(Self) -> @debug.Repr
@@ -1182,14 +1182,14 @@ pub impl @json.ToJson for GenerationConfigResponseModalitiesItem
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GoogleAiGenerativelanguageV1betaGroundingSupport {
-  confidence_scores : Array[Double]?
   segment : GoogleAiGenerativelanguageV1betaSegment?
   grounding_chunk_indices : Array[Int32]?
+  confidence_scores : Array[Double]?
   rendered_parts : Array[Int32]?
 }
 pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::equal(Self, Self) -> Bool
 pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::new(confidence_scores? : Array[Double], segment? : GoogleAiGenerativelanguageV1betaSegment, grounding_chunk_indices? : Array[Int32], rendered_parts? : Array[Int32]) -> Self
+pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::new(segment? : GoogleAiGenerativelanguageV1betaSegment, grounding_chunk_indices? : Array[Int32], confidence_scores? : Array[Double], rendered_parts? : Array[Int32]) -> Self
 pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::not_equal(Self, Self) -> Bool
 pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::to_json(Self) -> @json.Json
 pub fn GoogleAiGenerativelanguageV1betaGroundingSupport::to_repr(Self) -> @debug.Repr
@@ -1198,14 +1198,14 @@ pub impl @json.ToJson for GoogleAiGenerativelanguageV1betaGroundingSupport
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GoogleAiGenerativelanguageV1betaSegment {
-  end_index : Int32?
-  text : String?
-  part_index : Int32?
   start_index : Int32?
+  part_index : Int32?
+  text : String?
+  end_index : Int32?
 }
 pub fn GoogleAiGenerativelanguageV1betaSegment::equal(Self, Self) -> Bool
 pub fn GoogleAiGenerativelanguageV1betaSegment::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GoogleAiGenerativelanguageV1betaSegment::new(end_index? : Int32, text? : String, part_index? : Int32, start_index? : Int32) -> Self
+pub fn GoogleAiGenerativelanguageV1betaSegment::new(start_index? : Int32, part_index? : Int32, text? : String, end_index? : Int32) -> Self
 pub fn GoogleAiGenerativelanguageV1betaSegment::not_equal(Self, Self) -> Bool
 pub fn GoogleAiGenerativelanguageV1betaSegment::to_json(Self) -> @json.Json
 pub fn GoogleAiGenerativelanguageV1betaSegment::to_repr(Self) -> @debug.Repr
@@ -1283,12 +1283,12 @@ pub impl @json.ToJson for GoogleSearchRetrieval
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GroundingAttribution {
-  source_id : AttributionSourceId?
   content : Content?
+  source_id : AttributionSourceId?
 }
 pub fn GroundingAttribution::equal(Self, Self) -> Bool
 pub fn GroundingAttribution::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GroundingAttribution::new(source_id? : AttributionSourceId, content? : Content) -> Self
+pub fn GroundingAttribution::new(content? : Content, source_id? : AttributionSourceId) -> Self
 pub fn GroundingAttribution::not_equal(Self, Self) -> Bool
 pub fn GroundingAttribution::to_json(Self) -> @json.Json
 pub fn GroundingAttribution::to_repr(Self) -> @debug.Repr
@@ -1298,13 +1298,13 @@ pub impl @json.ToJson for GroundingAttribution
 #derive(Eq, @debug.Debug)
 pub(all) struct GroundingChunk {
   retrieved_context : RetrievedContext?
+  image : Image?
   maps : Maps?
   web : Web?
-  image : Image?
 }
 pub fn GroundingChunk::equal(Self, Self) -> Bool
 pub fn GroundingChunk::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GroundingChunk::new(retrieved_context? : RetrievedContext, maps? : Maps, web? : Web, image? : Image) -> Self
+pub fn GroundingChunk::new(retrieved_context? : RetrievedContext, image? : Image, maps? : Maps, web? : Web) -> Self
 pub fn GroundingChunk::not_equal(Self, Self) -> Bool
 pub fn GroundingChunk::to_json(Self) -> @json.Json
 pub fn GroundingChunk::to_repr(Self) -> @debug.Repr
@@ -1313,14 +1313,14 @@ pub impl @json.ToJson for GroundingChunk
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GroundingChunkCustomMetadata {
-  string_list_value : GroundingChunkStringList?
-  key : String?
-  numeric_value : Double?
   string_value : String?
+  key : String?
+  string_list_value : GroundingChunkStringList?
+  numeric_value : Double?
 }
 pub fn GroundingChunkCustomMetadata::equal(Self, Self) -> Bool
 pub fn GroundingChunkCustomMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GroundingChunkCustomMetadata::new(string_list_value? : GroundingChunkStringList, key? : String, numeric_value? : Double, string_value? : String) -> Self
+pub fn GroundingChunkCustomMetadata::new(string_value? : String, key? : String, string_list_value? : GroundingChunkStringList, numeric_value? : Double) -> Self
 pub fn GroundingChunkCustomMetadata::not_equal(Self, Self) -> Bool
 pub fn GroundingChunkCustomMetadata::to_json(Self) -> @json.Json
 pub fn GroundingChunkCustomMetadata::to_repr(Self) -> @debug.Repr
@@ -1342,17 +1342,17 @@ pub impl @json.ToJson for GroundingChunkStringList
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GroundingMetadata {
-  grounding_supports : Array[GoogleAiGenerativelanguageV1betaGroundingSupport]?
-  retrieval_metadata : RetrievalMetadata?
-  search_entry_point : SearchEntryPoint?
-  google_maps_widget_context_token : String?
-  web_search_queries : Array[String]?
-  image_search_queries : Array[String]?
   grounding_chunks : Array[GroundingChunk]?
+  web_search_queries : Array[String]?
+  retrieval_metadata : RetrievalMetadata?
+  grounding_supports : Array[GoogleAiGenerativelanguageV1betaGroundingSupport]?
+  image_search_queries : Array[String]?
+  google_maps_widget_context_token : String?
+  search_entry_point : SearchEntryPoint?
 }
 pub fn GroundingMetadata::equal(Self, Self) -> Bool
 pub fn GroundingMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn GroundingMetadata::new(grounding_supports? : Array[GoogleAiGenerativelanguageV1betaGroundingSupport], retrieval_metadata? : RetrievalMetadata, search_entry_point? : SearchEntryPoint, google_maps_widget_context_token? : String, web_search_queries? : Array[String], image_search_queries? : Array[String], grounding_chunks? : Array[GroundingChunk]) -> Self
+pub fn GroundingMetadata::new(grounding_chunks? : Array[GroundingChunk], web_search_queries? : Array[String], retrieval_metadata? : RetrievalMetadata, grounding_supports? : Array[GoogleAiGenerativelanguageV1betaGroundingSupport], image_search_queries? : Array[String], google_maps_widget_context_token? : String, search_entry_point? : SearchEntryPoint) -> Self
 pub fn GroundingMetadata::not_equal(Self, Self) -> Bool
 pub fn GroundingMetadata::to_json(Self) -> @json.Json
 pub fn GroundingMetadata::to_repr(Self) -> @debug.Repr
@@ -1375,14 +1375,14 @@ pub impl @json.ToJson for GroundingPassageId
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Image {
-  domain : String?
   title : String?
+  domain : String?
   source_uri : String?
   image_uri : String?
 }
 pub fn Image::equal(Self, Self) -> Bool
 pub fn Image::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Image::new(domain? : String, title? : String, source_uri? : String, image_uri? : String) -> Self
+pub fn Image::new(title? : String, domain? : String, source_uri? : String, image_uri? : String) -> Self
 pub fn Image::not_equal(Self, Self) -> Bool
 pub fn Image::to_json(Self) -> @json.Json
 pub fn Image::to_repr(Self) -> @debug.Repr
@@ -1391,14 +1391,14 @@ pub impl @json.ToJson for Image
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ImageConfig {
+  image_size : String?
   task : ImageConfigTask?
   aspect_ratio : String?
-  image_size : String?
   background : ImageConfigBackground?
 }
 pub fn ImageConfig::equal(Self, Self) -> Bool
 pub fn ImageConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ImageConfig::new(task? : ImageConfigTask, aspect_ratio? : String, image_size? : String, background? : ImageConfigBackground) -> Self
+pub fn ImageConfig::new(image_size? : String, task? : ImageConfigTask, aspect_ratio? : String, background? : ImageConfigBackground) -> Self
 pub fn ImageConfig::not_equal(Self, Self) -> Bool
 pub fn ImageConfig::to_json(Self) -> @json.Json
 pub fn ImageConfig::to_repr(Self) -> @debug.Repr
@@ -1534,12 +1534,12 @@ pub impl @json.ToJson for ImageResponseFormatMimeType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Interval {
-  end_time : String?
   start_time : String?
+  end_time : String?
 }
 pub fn Interval::equal(Self, Self) -> Bool
 pub fn Interval::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Interval::new(end_time? : String, start_time? : String) -> Self
+pub fn Interval::new(start_time? : String, end_time? : String) -> Self
 pub fn Interval::not_equal(Self, Self) -> Bool
 pub fn Interval::to_json(Self) -> @json.Json
 pub fn Interval::to_repr(Self) -> @debug.Repr
@@ -1589,12 +1589,12 @@ pub impl @json.ToJson for ListCachedContentsResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ListFilesResponse {
-  next_page_token : String?
   files : Array[File]?
+  next_page_token : String?
 }
 pub fn ListFilesResponse::equal(Self, Self) -> Bool
 pub fn ListFilesResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ListFilesResponse::new(next_page_token? : String, files? : Array[File]) -> Self
+pub fn ListFilesResponse::new(files? : Array[File], next_page_token? : String) -> Self
 pub fn ListFilesResponse::not_equal(Self, Self) -> Bool
 pub fn ListFilesResponse::to_json(Self) -> @json.Json
 pub fn ListFilesResponse::to_repr(Self) -> @debug.Repr
@@ -1617,13 +1617,13 @@ pub impl @json.ToJson for ListModelsResponse
 
 #derive(Eq, @debug.Debug)
 pub(all) struct LogprobsResult {
-  top_candidates : Array[TopCandidates]?
-  chosen_candidates : Array[LogprobsResultCandidate]?
   log_probability_sum : Double?
+  chosen_candidates : Array[LogprobsResultCandidate]?
+  top_candidates : Array[TopCandidates]?
 }
 pub fn LogprobsResult::equal(Self, Self) -> Bool
 pub fn LogprobsResult::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn LogprobsResult::new(top_candidates? : Array[TopCandidates], chosen_candidates? : Array[LogprobsResultCandidate], log_probability_sum? : Double) -> Self
+pub fn LogprobsResult::new(log_probability_sum? : Double, chosen_candidates? : Array[LogprobsResultCandidate], top_candidates? : Array[TopCandidates]) -> Self
 pub fn LogprobsResult::not_equal(Self, Self) -> Bool
 pub fn LogprobsResult::to_json(Self) -> @json.Json
 pub fn LogprobsResult::to_repr(Self) -> @debug.Repr
@@ -1632,13 +1632,13 @@ pub impl @json.ToJson for LogprobsResult
 
 #derive(Eq, @debug.Debug)
 pub(all) struct LogprobsResultCandidate {
+  log_probability : Double?
   token_id : Int32?
   token : String?
-  log_probability : Double?
 }
 pub fn LogprobsResultCandidate::equal(Self, Self) -> Bool
 pub fn LogprobsResultCandidate::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn LogprobsResultCandidate::new(token_id? : Int32, token? : String, log_probability? : Double) -> Self
+pub fn LogprobsResultCandidate::new(log_probability? : Double, token_id? : Int32, token? : String) -> Self
 pub fn LogprobsResultCandidate::not_equal(Self, Self) -> Bool
 pub fn LogprobsResultCandidate::to_json(Self) -> @json.Json
 pub fn LogprobsResultCandidate::to_repr(Self) -> @debug.Repr
@@ -1647,15 +1647,15 @@ pub impl @json.ToJson for LogprobsResultCandidate
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Maps {
-  title : String?
   place_id : String?
+  title : String?
   text : String?
-  place_answer_sources : PlaceAnswerSources?
   uri : String?
+  place_answer_sources : PlaceAnswerSources?
 }
 pub fn Maps::equal(Self, Self) -> Bool
 pub fn Maps::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Maps::new(title? : String, place_id? : String, text? : String, place_answer_sources? : PlaceAnswerSources, uri? : String) -> Self
+pub fn Maps::new(place_id? : String, title? : String, text? : String, uri? : String, place_answer_sources? : PlaceAnswerSources) -> Self
 pub fn Maps::not_equal(Self, Self) -> Bool
 pub fn Maps::to_json(Self) -> @json.Json
 pub fn Maps::to_repr(Self) -> @debug.Repr
@@ -1664,12 +1664,12 @@ pub impl @json.ToJson for Maps
 
 #derive(Eq, @debug.Debug)
 pub(all) struct McpServer {
-  streamable_http_transport : StreamableHttpTransport?
   name : String?
+  streamable_http_transport : StreamableHttpTransport?
 }
 pub fn McpServer::equal(Self, Self) -> Bool
 pub fn McpServer::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn McpServer::new(streamable_http_transport? : StreamableHttpTransport, name? : String) -> Self
+pub fn McpServer::new(name? : String, streamable_http_transport? : StreamableHttpTransport) -> Self
 pub fn McpServer::not_equal(Self, Self) -> Bool
 pub fn McpServer::to_json(Self) -> @json.Json
 pub fn McpServer::to_repr(Self) -> @debug.Repr
@@ -1711,23 +1711,23 @@ pub impl @json.ToJson for ModalityTokenCountModality
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Model {
-  input_token_limit : Int32?
-  max_temperature : Double?
-  output_token_limit : Int32?
-  display_name : String?
-  version : String?
-  description : String?
-  top_k : Int32?
-  thinking : Bool?
-  top_p : Double?
-  temperature : Double?
-  supported_generation_methods : Array[String]?
-  name : String?
   base_model_id : String?
+  output_token_limit : Int32?
+  top_p : Double?
+  description : String?
+  temperature : Double?
+  max_temperature : Double?
+  top_k : Int32?
+  supported_generation_methods : Array[String]?
+  display_name : String?
+  name : String?
+  input_token_limit : Int32?
+  thinking : Bool?
+  version : String?
 }
 pub fn Model::equal(Self, Self) -> Bool
 pub fn Model::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Model::new(input_token_limit? : Int32, max_temperature? : Double, output_token_limit? : Int32, display_name? : String, version? : String, description? : String, top_k? : Int32, thinking? : Bool, top_p? : Double, temperature? : Double, supported_generation_methods? : Array[String], name? : String, base_model_id? : String) -> Self
+pub fn Model::new(base_model_id? : String, output_token_limit? : Int32, top_p? : Double, description? : String, temperature? : Double, max_temperature? : Double, top_k? : Int32, supported_generation_methods? : Array[String], display_name? : String, name? : String, input_token_limit? : Int32, thinking? : Bool, version? : String) -> Self
 pub fn Model::not_equal(Self, Self) -> Bool
 pub fn Model::to_json(Self) -> @json.Json
 pub fn Model::to_repr(Self) -> @debug.Repr
@@ -1736,13 +1736,13 @@ pub impl @json.ToJson for Model
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ModelStatus {
-  message : String?
   retirement_time : String?
   model_stage : ModelStatusModelStage?
+  message : String?
 }
 pub fn ModelStatus::equal(Self, Self) -> Bool
 pub fn ModelStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ModelStatus::new(message? : String, retirement_time? : String, model_stage? : ModelStatusModelStage) -> Self
+pub fn ModelStatus::new(retirement_time? : String, model_stage? : ModelStatusModelStage, message? : String) -> Self
 pub fn ModelStatus::not_equal(Self, Self) -> Bool
 pub fn ModelStatus::to_json(Self) -> @json.Json
 pub fn ModelStatus::to_repr(Self) -> @debug.Repr
@@ -2225,13 +2225,13 @@ pub impl @json.ToJson for RequestCacheControlMode
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ResponseFormatConfig {
+  audio : AudioResponseFormat?
   image : ImageResponseFormat?
   text : TextResponseFormat?
-  audio : AudioResponseFormat?
 }
 pub fn ResponseFormatConfig::equal(Self, Self) -> Bool
 pub fn ResponseFormatConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ResponseFormatConfig::new(image? : ImageResponseFormat, text? : TextResponseFormat, audio? : AudioResponseFormat) -> Self
+pub fn ResponseFormatConfig::new(audio? : AudioResponseFormat, image? : ImageResponseFormat, text? : TextResponseFormat) -> Self
 pub fn ResponseFormatConfig::not_equal(Self, Self) -> Bool
 pub fn ResponseFormatConfig::to_json(Self) -> @json.Json
 pub fn ResponseFormatConfig::to_repr(Self) -> @debug.Repr
@@ -2240,12 +2240,12 @@ pub impl @json.ToJson for ResponseFormatConfig
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RetrievalConfig {
-  language_code : String?
   lat_lng : LatLng?
+  language_code : String?
 }
 pub fn RetrievalConfig::equal(Self, Self) -> Bool
 pub fn RetrievalConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn RetrievalConfig::new(language_code? : String, lat_lng? : LatLng) -> Self
+pub fn RetrievalConfig::new(lat_lng? : LatLng, language_code? : String) -> Self
 pub fn RetrievalConfig::not_equal(Self, Self) -> Bool
 pub fn RetrievalConfig::to_json(Self) -> @json.Json
 pub fn RetrievalConfig::to_repr(Self) -> @debug.Repr
@@ -2267,17 +2267,17 @@ pub impl @json.ToJson for RetrievalMetadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RetrievedContext {
-  text : String?
-  custom_metadata : Array[GroundingChunkCustomMetadata]?
   page_number : Int32?
-  title : String?
   uri : String?
+  custom_metadata : Array[GroundingChunkCustomMetadata]?
+  text : String?
   file_search_store : String?
+  title : String?
   media_id : String?
 }
 pub fn RetrievedContext::equal(Self, Self) -> Bool
 pub fn RetrievedContext::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn RetrievedContext::new(text? : String, custom_metadata? : Array[GroundingChunkCustomMetadata], page_number? : Int32, title? : String, uri? : String, file_search_store? : String, media_id? : String) -> Self
+pub fn RetrievedContext::new(page_number? : Int32, uri? : String, custom_metadata? : Array[GroundingChunkCustomMetadata], text? : String, file_search_store? : String, title? : String, media_id? : String) -> Self
 pub fn RetrievedContext::not_equal(Self, Self) -> Bool
 pub fn RetrievedContext::to_json(Self) -> @json.Json
 pub fn RetrievedContext::to_repr(Self) -> @debug.Repr
@@ -2287,12 +2287,12 @@ pub impl @json.ToJson for RetrievedContext
 #derive(Eq, @debug.Debug)
 pub(all) struct ReviewSnippet {
   review_id : String?
-  title : String?
   google_maps_uri : String?
+  title : String?
 }
 pub fn ReviewSnippet::equal(Self, Self) -> Bool
 pub fn ReviewSnippet::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ReviewSnippet::new(review_id? : String, title? : String, google_maps_uri? : String) -> Self
+pub fn ReviewSnippet::new(review_id? : String, google_maps_uri? : String, title? : String) -> Self
 pub fn ReviewSnippet::not_equal(Self, Self) -> Bool
 pub fn ReviewSnippet::to_json(Self) -> @json.Json
 pub fn ReviewSnippet::to_repr(Self) -> @debug.Repr
@@ -2301,13 +2301,13 @@ pub impl @json.ToJson for ReviewSnippet
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SafetyRating {
+  blocked : Bool?
   probability : SafetyRatingProbability?
   category : SafetyRatingCategory?
-  blocked : Bool?
 }
 pub fn SafetyRating::equal(Self, Self) -> Bool
 pub fn SafetyRating::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SafetyRating::new(probability? : SafetyRatingProbability, category? : SafetyRatingCategory, blocked? : Bool) -> Self
+pub fn SafetyRating::new(blocked? : Bool, probability? : SafetyRatingProbability, category? : SafetyRatingCategory) -> Self
 pub fn SafetyRating::not_equal(Self, Self) -> Bool
 pub fn SafetyRating::to_json(Self) -> @json.Json
 pub fn SafetyRating::to_repr(Self) -> @debug.Repr
@@ -2420,31 +2420,31 @@ pub impl @json.ToJson for SafetySettingThreshold
 #derive(Eq, @debug.Debug)
 pub(all) struct Schema {
   maximum : Double?
-  type_ : SchemaType?
-  minimum : Double?
-  format : String?
-  title : String?
   property_ordering : Array[String]?
-  max_length : Int64?
-  min_properties : Int64?
-  items : Schema?
-  default : @json.Json?
-  description : String?
-  enum_ : Array[String]?
-  min_items : Int64?
-  any_of : Array[Schema]?
-  required : Array[String]?
-  min_length : Int64?
   nullable : Bool?
   max_items : Int64?
+  max_length : Int64?
+  default : @json.Json?
+  enum_ : Array[String]?
   properties : Map[String, Schema]?
-  example : @json.Json?
   max_properties : Int64?
+  min_length : Int64?
+  minimum : Double?
+  title : String?
+  example : @json.Json?
+  items : Schema?
+  description : String?
+  required : Array[String]?
+  min_properties : Int64?
+  min_items : Int64?
+  type_ : SchemaType?
+  any_of : Array[Schema]?
+  format : String?
   pattern : String?
 }
 pub fn Schema::equal(Self, Self) -> Bool
 pub fn Schema::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Schema::new(maximum? : Double, type_? : SchemaType, minimum? : Double, format? : String, title? : String, property_ordering? : Array[String], max_length? : Int64, min_properties? : Int64, items? : Self, default? : @json.Json, description? : String, enum_? : Array[String], min_items? : Int64, any_of? : Array[Self], required? : Array[String], min_length? : Int64, nullable? : Bool, max_items? : Int64, properties? : Map[String, Self], example? : @json.Json, max_properties? : Int64, pattern? : String) -> Self
+pub fn Schema::new(maximum? : Double, property_ordering? : Array[String], nullable? : Bool, max_items? : Int64, max_length? : Int64, default? : @json.Json, enum_? : Array[String], properties? : Map[String, Self], max_properties? : Int64, min_length? : Int64, minimum? : Double, title? : String, example? : @json.Json, items? : Self, description? : String, required? : Array[String], min_properties? : Int64, min_items? : Int64, type_? : SchemaType, any_of? : Array[Self], format? : String, pattern? : String) -> Self
 pub fn Schema::not_equal(Self, Self) -> Bool
 pub fn Schema::to_json(Self) -> @json.Json
 pub fn Schema::to_repr(Self) -> @debug.Repr
@@ -2474,12 +2474,12 @@ pub impl @json.ToJson for SchemaType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SearchEntryPoint {
-  sdk_blob : String?
   rendered_content : String?
+  sdk_blob : String?
 }
 pub fn SearchEntryPoint::equal(Self, Self) -> Bool
 pub fn SearchEntryPoint::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SearchEntryPoint::new(sdk_blob? : String, rendered_content? : String) -> Self
+pub fn SearchEntryPoint::new(rendered_content? : String, sdk_blob? : String) -> Self
 pub fn SearchEntryPoint::not_equal(Self, Self) -> Bool
 pub fn SearchEntryPoint::to_json(Self) -> @json.Json
 pub fn SearchEntryPoint::to_repr(Self) -> @debug.Repr
@@ -2530,14 +2530,14 @@ pub impl @json.ToJson for SpeakerVoiceConfig
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SpeechConfig {
-  multi_speaker_voice_config : MultiSpeakerVoiceConfig?
-  voice_config : VoiceConfig?
-  text_normalization : SpeechConfigTextNormalization?
   language_code : String?
+  voice_config : VoiceConfig?
+  multi_speaker_voice_config : MultiSpeakerVoiceConfig?
+  text_normalization : SpeechConfigTextNormalization?
 }
 pub fn SpeechConfig::equal(Self, Self) -> Bool
 pub fn SpeechConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SpeechConfig::new(multi_speaker_voice_config? : MultiSpeakerVoiceConfig, voice_config? : VoiceConfig, text_normalization? : SpeechConfigTextNormalization, language_code? : String) -> Self
+pub fn SpeechConfig::new(language_code? : String, voice_config? : VoiceConfig, multi_speaker_voice_config? : MultiSpeakerVoiceConfig, text_normalization? : SpeechConfigTextNormalization) -> Self
 pub fn SpeechConfig::not_equal(Self, Self) -> Bool
 pub fn SpeechConfig::to_json(Self) -> @json.Json
 pub fn SpeechConfig::to_repr(Self) -> @debug.Repr
@@ -2578,12 +2578,12 @@ pub impl @json.ToJson for SpeechMetadata
 #derive(Eq, @debug.Debug)
 pub(all) struct SpreadsheetMetadata {
   content_layers : Array[SpreadsheetMetadataContentLayersItem]?
-  sheet_index : Int32?
   visible_cells : String?
+  sheet_index : Int32?
 }
 pub fn SpreadsheetMetadata::equal(Self, Self) -> Bool
 pub fn SpreadsheetMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn SpreadsheetMetadata::new(content_layers? : Array[SpreadsheetMetadataContentLayersItem], sheet_index? : Int32, visible_cells? : String) -> Self
+pub fn SpreadsheetMetadata::new(content_layers? : Array[SpreadsheetMetadataContentLayersItem], visible_cells? : String, sheet_index? : Int32) -> Self
 pub fn SpreadsheetMetadata::not_equal(Self, Self) -> Bool
 pub fn SpreadsheetMetadata::to_json(Self) -> @json.Json
 pub fn SpreadsheetMetadata::to_repr(Self) -> @debug.Repr
@@ -2609,13 +2609,13 @@ pub impl @json.ToJson for SpreadsheetMetadataContentLayersItem
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Status {
-  code : Int32?
   message : String?
+  code : Int32?
   details : Array[Map[String, @json.Json]]?
 }
 pub fn Status::equal(Self, Self) -> Bool
 pub fn Status::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Status::new(code? : Int32, message? : String, details? : Array[Map[String, @json.Json]]) -> Self
+pub fn Status::new(message? : String, code? : Int32, details? : Array[Map[String, @json.Json]]) -> Self
 pub fn Status::not_equal(Self, Self) -> Bool
 pub fn Status::to_json(Self) -> @json.Json
 pub fn Status::to_repr(Self) -> @debug.Repr
@@ -2624,15 +2624,15 @@ pub impl @json.ToJson for Status
 
 #derive(Eq, @debug.Debug)
 pub(all) struct StreamableHttpTransport {
-  headers : Map[String, String]?
-  timeout : String?
+  sse_read_timeout : String?
   terminate_on_close : Bool?
   url : String?
-  sse_read_timeout : String?
+  timeout : String?
+  headers : Map[String, String]?
 }
 pub fn StreamableHttpTransport::equal(Self, Self) -> Bool
 pub fn StreamableHttpTransport::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn StreamableHttpTransport::new(headers? : Map[String, String], timeout? : String, terminate_on_close? : Bool, url? : String, sse_read_timeout? : String) -> Self
+pub fn StreamableHttpTransport::new(sse_read_timeout? : String, terminate_on_close? : Bool, url? : String, timeout? : String, headers? : Map[String, String]) -> Self
 pub fn StreamableHttpTransport::not_equal(Self, Self) -> Bool
 pub fn StreamableHttpTransport::to_json(Self) -> @json.Json
 pub fn StreamableHttpTransport::to_repr(Self) -> @debug.Repr
@@ -2671,13 +2671,13 @@ pub impl @json.ToJson for TextResponseFormatMimeType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ThinkingConfig {
+  thinking_level : ThinkingConfigThinkingLevel?
   include_thoughts : Bool?
   thinking_budget : Int32?
-  thinking_level : ThinkingConfigThinkingLevel?
 }
 pub fn ThinkingConfig::equal(Self, Self) -> Bool
 pub fn ThinkingConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ThinkingConfig::new(include_thoughts? : Bool, thinking_budget? : Int32, thinking_level? : ThinkingConfigThinkingLevel) -> Self
+pub fn ThinkingConfig::new(thinking_level? : ThinkingConfigThinkingLevel, include_thoughts? : Bool, thinking_budget? : Int32) -> Self
 pub fn ThinkingConfig::not_equal(Self, Self) -> Bool
 pub fn ThinkingConfig::to_json(Self) -> @json.Json
 pub fn ThinkingConfig::to_repr(Self) -> @debug.Repr
@@ -2693,7 +2693,6 @@ pub(all) enum ThinkingConfigThinkingLevel {
   MEDIUM
   HIGH
   XHIGH
-  MAX
   Custom(String)
 }
 pub fn ThinkingConfigThinkingLevel::equal(Self, Self) -> Bool
@@ -2707,18 +2706,18 @@ pub impl @json.ToJson for ThinkingConfigThinkingLevel
 #derive(Eq, @debug.Debug)
 pub(all) struct Tool {
   code_execution : @json.Json?
-  function_declarations : Array[FunctionDeclaration]?
+  url_context : @json.Json?
+  mcp_servers : Array[McpServer]?
   computer_use : ComputerUse?
   google_search_retrieval : GoogleSearchRetrieval?
-  mcp_servers : Array[McpServer]?
-  url_context : @json.Json?
+  function_declarations : Array[FunctionDeclaration]?
+  file_search : FileSearch?
   google_search : GoogleSearch?
   google_maps : GoogleMaps?
-  file_search : FileSearch?
 }
 pub fn Tool::equal(Self, Self) -> Bool
 pub fn Tool::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Tool::new(code_execution? : @json.Json, function_declarations? : Array[FunctionDeclaration], computer_use? : ComputerUse, google_search_retrieval? : GoogleSearchRetrieval, mcp_servers? : Array[McpServer], url_context? : @json.Json, google_search? : GoogleSearch, google_maps? : GoogleMaps, file_search? : FileSearch) -> Self
+pub fn Tool::new(code_execution? : @json.Json, url_context? : @json.Json, mcp_servers? : Array[McpServer], computer_use? : ComputerUse, google_search_retrieval? : GoogleSearchRetrieval, function_declarations? : Array[FunctionDeclaration], file_search? : FileSearch, google_search? : GoogleSearch, google_maps? : GoogleMaps) -> Self
 pub fn Tool::not_equal(Self, Self) -> Bool
 pub fn Tool::to_json(Self) -> @json.Json
 pub fn Tool::to_repr(Self) -> @debug.Repr
@@ -2727,14 +2726,14 @@ pub impl @json.ToJson for Tool
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ToolCall {
-  id : String?
   args : Map[String, @json.Json]?
+  id : String?
   tool_name : String?
   tool_type : ToolCallToolType?
 }
 pub fn ToolCall::equal(Self, Self) -> Bool
 pub fn ToolCall::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ToolCall::new(id? : String, args? : Map[String, @json.Json], tool_name? : String, tool_type? : ToolCallToolType) -> Self
+pub fn ToolCall::new(args? : Map[String, @json.Json], id? : String, tool_name? : String, tool_type? : ToolCallToolType) -> Self
 pub fn ToolCall::not_equal(Self, Self) -> Bool
 pub fn ToolCall::to_json(Self) -> @json.Json
 pub fn ToolCall::to_repr(Self) -> @debug.Repr
@@ -2763,13 +2762,13 @@ pub impl @json.ToJson for ToolCallToolType
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ToolConfig {
-  function_calling_config : FunctionCallingConfig?
   retrieval_config : RetrievalConfig?
   include_server_side_tool_invocations : Bool?
+  function_calling_config : FunctionCallingConfig?
 }
 pub fn ToolConfig::equal(Self, Self) -> Bool
 pub fn ToolConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ToolConfig::new(function_calling_config? : FunctionCallingConfig, retrieval_config? : RetrievalConfig, include_server_side_tool_invocations? : Bool) -> Self
+pub fn ToolConfig::new(retrieval_config? : RetrievalConfig, include_server_side_tool_invocations? : Bool, function_calling_config? : FunctionCallingConfig) -> Self
 pub fn ToolConfig::not_equal(Self, Self) -> Bool
 pub fn ToolConfig::to_json(Self) -> @json.Json
 pub fn ToolConfig::to_repr(Self) -> @debug.Repr
@@ -2778,13 +2777,13 @@ pub impl @json.ToJson for ToolConfig
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ToolResponse {
-  id : String?
-  response : Map[String, @json.Json]?
   tool_type : ToolResponseToolType?
+  response : Map[String, @json.Json]?
+  id : String?
 }
 pub fn ToolResponse::equal(Self, Self) -> Bool
 pub fn ToolResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn ToolResponse::new(id? : String, response? : Map[String, @json.Json], tool_type? : ToolResponseToolType) -> Self
+pub fn ToolResponse::new(tool_type? : ToolResponseToolType, response? : Map[String, @json.Json], id? : String) -> Self
 pub fn ToolResponse::not_equal(Self, Self) -> Bool
 pub fn ToolResponse::to_json(Self) -> @json.Json
 pub fn ToolResponse::to_repr(Self) -> @debug.Repr
@@ -2826,12 +2825,12 @@ pub impl @json.ToJson for TopCandidates
 
 #derive(Eq, @debug.Debug)
 pub(all) struct TranslationConfig {
-  target_language_code : String?
   echo_target_language : Bool?
+  target_language_code : String?
 }
 pub fn TranslationConfig::equal(Self, Self) -> Bool
 pub fn TranslationConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn TranslationConfig::new(target_language_code? : String, echo_target_language? : Bool) -> Self
+pub fn TranslationConfig::new(echo_target_language? : Bool, target_language_code? : String) -> Self
 pub fn TranslationConfig::not_equal(Self, Self) -> Bool
 pub fn TranslationConfig::to_json(Self) -> @json.Json
 pub fn TranslationConfig::to_repr(Self) -> @debug.Repr
@@ -2853,12 +2852,12 @@ pub impl @json.ToJson for UrlContextMetadata
 
 #derive(Eq, @debug.Debug)
 pub(all) struct UrlMetadata {
-  url_retrieval_status : UrlMetadataUrlRetrievalStatus?
   retrieved_url : String?
+  url_retrieval_status : UrlMetadataUrlRetrievalStatus?
 }
 pub fn UrlMetadata::equal(Self, Self) -> Bool
 pub fn UrlMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn UrlMetadata::new(url_retrieval_status? : UrlMetadataUrlRetrievalStatus, retrieved_url? : String) -> Self
+pub fn UrlMetadata::new(retrieved_url? : String, url_retrieval_status? : UrlMetadataUrlRetrievalStatus) -> Self
 pub fn UrlMetadata::not_equal(Self, Self) -> Bool
 pub fn UrlMetadata::to_json(Self) -> @json.Json
 pub fn UrlMetadata::to_repr(Self) -> @debug.Repr
@@ -2885,21 +2884,21 @@ pub impl @json.ToJson for UrlMetadataUrlRetrievalStatus
 
 #derive(Eq, @debug.Debug)
 pub(all) struct UsageMetadata {
-  total_token_count : Int32?
-  service_tier : UsageMetadataServiceTier?
+  tool_use_prompt_tokens_details : Array[ModalityTokenCount]?
   cached_content_token_count : Int32?
-  tool_use_prompt_token_count : Int32?
-  prompt_tokens_details : Array[ModalityTokenCount]?
   candidates_token_count : Int32?
   prompt_token_count : Int32?
-  candidates_tokens_details : Array[ModalityTokenCount]?
-  tool_use_prompt_tokens_details : Array[ModalityTokenCount]?
   thoughts_token_count : Int32?
+  total_token_count : Int32?
+  tool_use_prompt_token_count : Int32?
+  candidates_tokens_details : Array[ModalityTokenCount]?
+  service_tier : UsageMetadataServiceTier?
   cache_tokens_details : Array[ModalityTokenCount]?
+  prompt_tokens_details : Array[ModalityTokenCount]?
 }
 pub fn UsageMetadata::equal(Self, Self) -> Bool
 pub fn UsageMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn UsageMetadata::new(total_token_count? : Int32, service_tier? : UsageMetadataServiceTier, cached_content_token_count? : Int32, tool_use_prompt_token_count? : Int32, prompt_tokens_details? : Array[ModalityTokenCount], candidates_token_count? : Int32, prompt_token_count? : Int32, candidates_tokens_details? : Array[ModalityTokenCount], tool_use_prompt_tokens_details? : Array[ModalityTokenCount], thoughts_token_count? : Int32, cache_tokens_details? : Array[ModalityTokenCount]) -> Self
+pub fn UsageMetadata::new(tool_use_prompt_tokens_details? : Array[ModalityTokenCount], cached_content_token_count? : Int32, candidates_token_count? : Int32, prompt_token_count? : Int32, thoughts_token_count? : Int32, total_token_count? : Int32, tool_use_prompt_token_count? : Int32, candidates_tokens_details? : Array[ModalityTokenCount], service_tier? : UsageMetadataServiceTier, cache_tokens_details? : Array[ModalityTokenCount], prompt_tokens_details? : Array[ModalityTokenCount]) -> Self
 pub fn UsageMetadata::not_equal(Self, Self) -> Bool
 pub fn UsageMetadata::to_json(Self) -> @json.Json
 pub fn UsageMetadata::to_repr(Self) -> @debug.Repr
@@ -3016,12 +3015,12 @@ pub impl @json.ToJson for VoiceConfig
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Web {
-  uri : String?
   title : String?
+  uri : String?
 }
 pub fn Web::equal(Self, Self) -> Bool
 pub fn Web::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Web::new(uri? : String, title? : String) -> Self
+pub fn Web::new(title? : String, uri? : String) -> Self
 pub fn Web::not_equal(Self, Self) -> Bool
 pub fn Web::to_json(Self) -> @json.Json
 pub fn Web::to_repr(Self) -> @debug.Repr
@@ -3030,13 +3029,13 @@ pub impl @json.ToJson for Web
 
 #derive(Eq, @debug.Debug)
 pub(all) struct WordInfo {
+  word : String?
   end_offset : String?
   start_offset : String?
-  word : String?
 }
 pub fn WordInfo::equal(Self, Self) -> Bool
 pub fn WordInfo::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn WordInfo::new(end_offset? : String, start_offset? : String, word? : String) -> Self
+pub fn WordInfo::new(word? : String, end_offset? : String, start_offset? : String) -> Self
 pub fn WordInfo::not_equal(Self, Self) -> Bool
 pub fn WordInfo::to_json(Self) -> @json.Json
 pub fn WordInfo::to_repr(Self) -> @debug.Repr
