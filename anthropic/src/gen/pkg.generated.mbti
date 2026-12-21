@@ -1052,6 +1052,17 @@ pub impl @json.FromJson for CmekKeyUnreachableErrorDetails
 pub impl @json.ToJson for CmekKeyUnreachableErrorDetails
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CmekNotApprovedErrorDetails {
+}
+pub fn CmekNotApprovedErrorDetails::equal(Self, Self) -> Bool
+pub fn CmekNotApprovedErrorDetails::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CmekNotApprovedErrorDetails::not_equal(Self, Self) -> Bool
+pub fn CmekNotApprovedErrorDetails::to_json(Self) -> @json.Json
+pub fn CmekNotApprovedErrorDetails::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for CmekNotApprovedErrorDetails
+pub impl @json.ToJson for CmekNotApprovedErrorDetails
+
+#derive(Eq, @debug.Debug)
 pub(all) struct CodeExecutionTool20250522 {
   allowed_callers : Array[AllowedCaller]?
   cache_control : @jsonkit.Presence[CodeExecutionTool20250522CacheControl]
@@ -5097,6 +5108,7 @@ pub(all) enum StopReason {
   PauseTurn
   Refusal
   ModelContextWindowExceeded
+  SchemaEnforcementFailed
   Unknown(String)
 }
 pub fn StopReason::equal(Self, Self) -> Bool
