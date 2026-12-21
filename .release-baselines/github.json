@@ -1,10 +1,10 @@
 {
   "api": {
-    "src/gen/pkg.generated.mbti": "b3870f03d0295bc4ab69feff86186ac225f30bc0f6167b3ed765c27a25680f42",
-    "src/pkg.generated.mbti": "a63cfb8345bc27e57a122d7762b44ef3b9e2ebb57afc793892f12cfadc1412c5"
+    "src/gen/pkg.generated.mbti": "295fba18ee9bd324e3fd3f9c3f0e752e8f276fde8f3836d4092e1ac71c47e583",
+    "src/pkg.generated.mbti": "64d214872d549168aa1fcf4cfe96c6848ded3e61b71d5d1218329e9a4472deaa"
   },
-  "artifact_checksum": "ee1260abe6c75fc7fb01b6d54d996d4d023c1251acbc837b53d08ae7d54b4aef",
+  "artifact_checksum": "e4e6e964b824fe3d99a39a7673d36fdf7b286c29cf899a7e075108f00d9c8852",
   "module": "gaato/github",
-  "published_at": "2026-12-14T00:57:47.999336+00:00",
-  "version": "0.29.0"
+  "published_at": "2026-12-21T00:50:39.410077+00:00",
+  "version": "0.30.0"
 }
