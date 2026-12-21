@@ -10510,6 +10510,42 @@ pub impl @json.FromJson for CmekKeyUnreachableErrorDetails with fn from_json(
 
 ///|
 ///
+/// Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+#derive(Eq, @debug.Debug)
+pub(all) struct CmekNotApprovedErrorDetails {}
+
+///|
+pub extend CmekNotApprovedErrorDetails with Eq::{equal, not_equal}
+
+///|
+pub extend CmekNotApprovedErrorDetails with @debug.Debug::{to_repr}
+
+///|
+///
+/// Encodes this value as JSON.
+pub extend CmekNotApprovedErrorDetails with ToJson::{to_json}
+
+///|
+pub impl ToJson for CmekNotApprovedErrorDetails with fn to_json(_self) {
+  @sdkjson.ObjBuilder::new().field("error_code", "cmek_not_approved").build()
+}
+
+///|
+///
+/// Decodes this value from JSON.
+pub extend CmekNotApprovedErrorDetails with @json.FromJson::{from_json}
+
+///|
+pub impl @json.FromJson for CmekNotApprovedErrorDetails with fn from_json(
+  value,
+  path,
+) {
+  let _ = @sdkjson.expect_object(value, path)
+  CmekNotApprovedErrorDetails::{ }
+}
+
+///|
+///
 /// Create a cache control breakpoint at this content block.
 #derive(Eq, @debug.Debug)
 #non_exhaustive
@@ -22744,6 +22780,7 @@ pub(all) enum StopReason {
   PauseTurn
   Refusal
   ModelContextWindowExceeded
+  SchemaEnforcementFailed
   Unknown(String)
 }
 
@@ -22768,6 +22805,7 @@ pub impl ToJson for StopReason with fn to_json(self) {
     StopReason::PauseTurn => "pause_turn"
     StopReason::Refusal => "refusal"
     StopReason::ModelContextWindowExceeded => "model_context_window_exceeded"
+    StopReason::SchemaEnforcementFailed => "schema_enforcement_failed"
     StopReason::Unknown(raw) => raw
   }
   @json.Json::Json(raw)
@@ -22793,6 +22831,8 @@ pub impl @json.FromJson for StopReason with fn from_json(value, path) {
         "refusal" => Option::Some(StopReason::Refusal)
         "model_context_window_exceeded" =>
           Option::Some(StopReason::ModelContextWindowExceeded)
+        "schema_enforcement_failed" =>
+          Option::Some(StopReason::SchemaEnforcementFailed)
         _ => Option::None
       }
     },
