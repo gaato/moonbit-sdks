@@ -52884,6 +52884,8 @@ paths:
                   "$ref": "#/components/examples/team-membership-response-if-users-membership-with-team-is-now-pending"
         '403':
           description: Forbidden if team synchronization is set up
+        '409':
+          "$ref": "#/components/responses/conflict"
         '422':
           description: Unprocessable Entity if you attempt to add an organization
             to a team
@@ -72848,7 +72850,12 @@ paths:
         required: true
         schema:
           type: integer
-      - "$ref": "#/components/parameters/per-page"
+      - name: per_page
+        description: The number of artifact versions per page (max 100). If omitted,
+          the artifact service chooses the page size.
+        in: query
+        schema:
+          type: integer
       - "$ref": "#/components/parameters/page"
       responses:
         '200':
@@ -77835,7 +77842,12 @@ paths:
       - "$ref": "#/components/parameters/pull-number"
       - "$ref": "#/components/parameters/pull-request-artifact"
       - "$ref": "#/components/parameters/page"
-      - "$ref": "#/components/parameters/per-page"
+      - name: per_page
+        description: The number of artifact versions per page (max 100). If omitted,
+          the artifact service chooses the page size.
+        in: query
+        schema:
+          type: integer
       responses:
         '200':
           description: The requested artifact and a page of its versions.
@@ -86083,6 +86095,8 @@ paths:
           description: Response
         '404':
           description: Not Found if team synchronization is set up
+        '409':
+          "$ref": "#/components/responses/conflict"
         '422':
           description: Unprocessable Entity if you attempt to add an organization
             to a team or you attempt to add a user to a team when they are not a member
@@ -86232,6 +86246,8 @@ paths:
                   "$ref": "#/components/examples/team-membership-response-if-users-membership-with-team-is-now-pending"
         '403':
           description: Forbidden if team synchronization is set up
+        '409':
+          "$ref": "#/components/responses/conflict"
         '422':
           description: Unprocessable Entity if you attempt to add an organization
             to a team
