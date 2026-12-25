@@ -9,7 +9,6 @@ actions:
       x-moonbit-envelope: {result: result, success: success, errors: errors, messages: messages}
       x-moonbit-operation-naming: fern
       x-moonbit-require-auth: true
-      x-moonbit-nonraising-decoders: true
   - target: "$.security"
     description: Rewrite the alternating token, legacy two-header credential and deprecated service-key requirements.
     remove: true

@@ -84,7 +84,7 @@ pub(all) enum PageKind {
 
 type Replicate
 pub async fn Replicate::account_get(Self) -> Result[@gen.AccountGetResponse, Failure]
-pub async fn[T] Replicate::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation? : String) -> Result[T, Failure]
+pub async fn[T] Replicate::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation? : String) -> Result[T, Failure]
 pub async fn Replicate::collections_get(Self, collection_slug~ : String) -> Result[@gen.SchemasCollectionResponse, Failure]
 pub async fn Replicate::collections_list(Self) -> Result[@gen.SchemasPaginatedCollectionResponse, Failure]
 pub fn Replicate::collections_list_pages(Self) -> @client.Paginator[@gen.SchemasCollectionListItem, Failure]

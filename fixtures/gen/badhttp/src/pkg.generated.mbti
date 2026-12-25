@@ -211,7 +211,7 @@ pub fn Auth::to_repr(Self) -> @debug.Repr
 pub impl @debug.Debug for Auth
 
 type Badhttp
-pub async fn[T] Badhttp::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation? : String) -> Result[T, Failure]
+pub async fn[T] Badhttp::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation? : String) -> Result[T, Failure]
 pub async fn Badhttp::delete_echo(Self) -> Result[@json.Json, Failure]
 pub fn Badhttp::from_client(@client.Client, auth? : Auth, base_url? : String, server_urls? : Map[String, String]) -> Self
 pub async fn Badhttp::get_402(Self) -> Result[@json.Json, Failure]

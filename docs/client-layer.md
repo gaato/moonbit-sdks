@@ -40,11 +40,11 @@ Generic calls infer operations from relative paths or from absolute URLs within
 the configured operation base, including server replacements; public operations
 therefore keep their no-auth rule on both paths.
 
-New modules may opt into `x-moonbit-nonraising-decoders: true` in their overlay.
-Their generic `call` accepts a decoder returning `Result` without raising. This
-avoids a link-core assertion in the pinned compiler when a typed async wrapper
-instantiates a `raise?` callback. Gemini uses this mode; existing module callback
-contracts and output remain unchanged. Streaming callback errors still propagate.
+`call` takes a decoder that returns `Result` and does not raise, as every generated
+decoder does. With a `raise?` decoder, `moonc link-core` can fail an assertion when
+an async function calls it after a suspension
+([moonbit-docs#1340](https://github.com/moonbitlang/moonbit-docs/issues/1340)).
+Streaming callback errors still propagate.
 
 For a wire oneof selected by the presence of a field, an overlay can use `oneOf`
 plus `x-moonbit-discriminator-fields`, with one field name per payload schema.

@@ -85,7 +85,7 @@ pub(all) struct HttpFailure {
 pub fn HttpFailure::to_repr(Self) -> @debug.Repr
 
 type Jina
-pub async fn[T] Jina::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation? : String) -> Result[T, Failure]
+pub async fn[T] Jina::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation? : String) -> Result[T, Failure]
 pub async fn Jina::cancel_batch_job(Self, batch_id~ : String) -> Result[@gen.BatchStatus, Failure]
 pub async fn Jina::chat_completions(Self, @gen.ChatCompletionRequest) -> Result[@json.Json, Failure]
 pub async fn Jina::create_batch_job(Self, @gen.BatchEmbeddingRequest) -> Result[@gen.BatchStatus, Failure]

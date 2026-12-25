@@ -219,7 +219,7 @@ pub async fn Replicate::send(
 pub async fn[T] Replicate::call(
   self : Replicate,
   request : @http.Request,
-  decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?,
+  decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure],
   operation~ : String = self.infer_operation(request),
 ) -> Result[T, Failure] {
   match self.send(request, operation~) {

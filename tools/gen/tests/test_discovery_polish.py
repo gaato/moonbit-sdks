@@ -68,7 +68,6 @@ class DiscoveryPolishTests(unittest.TestCase):
 
     def test_generated_resource_validation_and_empty_pagination(self):
         doc = convert_discovery(fixture())
-        doc['x-moonbit-nonraising-decoders'] = True
         for path in doc['paths'].values():
             for op in path.values():
                 op['x-moonbit-name'] = op['operationId'].removeprefix('models_')

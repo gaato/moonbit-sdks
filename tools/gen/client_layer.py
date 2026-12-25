@@ -744,11 +744,6 @@ fn typed_error(operation : String, head : @http.ResponseHead, body : Bytes) -> E
         start = runtime.index('///|\nfn route_matches(')
         end = runtime.index('///|\nfn ' + client + '::operation_base', start)
         runtime = runtime[:start] + runtime[end:]
-    if doc.get('x-moonbit-nonraising-decoders') is True:
-        # Opt-in for new modules: the pinned compiler cannot link an async generic
-        # call with a raise? decoder instantiated by a typed external wrapper.
-        # Existing modules retain their callback contract and byte-identical output.
-        runtime = runtime.replace('Result[T, @client.ResponseFailure] raise?', 'Result[T, @client.ResponseFailure]')
     runtime = runtime.replace('__CREDENTIAL_HEADERS__', '\n'.join('credential_headers.push(' + quote(n) + ')' for n in credential_headers))
     runtime = runtime.replace('__REQUEST_CREDENTIAL_HEADERS__', ', '.join(quote(n) for n in ['authorization', *credential_headers]))
     runtime = runtime.replace('__STRIP_HEADERS__', ''.join(f'.remove({quote(h)})' for h in sorted(auth_headers)))
