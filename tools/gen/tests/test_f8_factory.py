@@ -233,6 +233,43 @@ gh() {
                     expected = bounded_body + (f'\n\n[Full consumer logs]({artifact})\n' if artifact else '')
                     self.assertEqual((root / 'pr-body.md').read_text(), expected)
 
+    def test_watch_merges_only_after_ci_and_live_compat_succeed(self):
+        workflow = yaml.safe_load((ROOT / '.github/workflows/spec-watch.yml').read_text())
+        merge = {step.get('id'): step for step in workflow['jobs']['watch']['steps']}['merge']
+        # Run ids: 11 is CI, 22 is Live compat. Each appears once dispatched.
+        stubs = '''
+sleep() { :; }
+gh() {
+  echo "$*" >> calls
+  case "$1 $2" in
+    'pr view') echo abc123 ;;
+    'run list') case "$4" in ci.yml) id=11 ;; live-compat.yml) id=22 ;; esac
+      if [ -e "dispatched-$4" ]; then echo "$id"; fi ;;
+    'workflow run') [ "$3" = "$NEVER" ] || : > "dispatched-$3" ;;
+    'run watch') if [ ! -e "watched-$3" ]; then : > "watched-$3"; return 1; fi ;;
+    'run view') if [ ! -e "viewed-$3" ]; then : > "viewed-$3"; return 1; fi
+      case "$3" in 11) echo "$CI" ;; 22) echo "$COMPAT" ;; esac ;;
+    'pr merge'|'api -X') ;;
+    *) return 1 ;;
+  esac
+}
+'''
+        good, bad = 'completed success', 'completed failure'
+        for ci, compat, never, merged in [(good, good, '', True), (bad, good, '', False),
+                                          (good, bad, '', False), (good, good, 'live-compat.yml', False)]:
+            with self.subTest(ci=ci, compat=compat, never=never), tempfile.TemporaryDirectory() as temporary:
+                result = subprocess.run(
+                    ['bash', '-e', '-c', stubs + merge['run']], cwd=temporary,
+                    env=dict(PATH='/usr/bin:/bin', PR='7', BRANCH='spec-watch/sample/1', CI=ci, COMPAT=compat,
+                             NEVER=never, GITHUB_REPOSITORY='example/sdks'),
+                    capture_output=True, text=True,
+                )
+                calls = (Path(temporary) / 'calls').read_text()
+                self.assertEqual(result.returncode == 0, merged, result.stdout + result.stderr)
+                self.assertEqual('pr merge 7 --squash --match-head-commit abc123' in calls, merged)
+                self.assertIn('workflow run ci.yml --ref spec-watch/sample/1', calls)
+                self.assertIn('workflow run live-compat.yml --ref spec-watch/sample/1', calls)
+
     def test_weekly_real_bump_fixture_minor_patch_skip_and_explicit(self):
         with tempfile.TemporaryDirectory(prefix='f8-weekly-fixture-') as temporary:
             root = Path(temporary)

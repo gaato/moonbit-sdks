@@ -45,8 +45,8 @@ Commit, push `main`, and watch the `Release` run. Public API changes show up as 
 `spec-watch.yml` still detects changes daily. Its matrix has one job per shared
 spec, fetching and re-vendoring once, and generating/gating every consumer. A PR
 lists each module's generation, interface, census-with-compile and gates results.
-All consumers and exact-head CI must pass before auto-merge. A failure leaves
-the PR for review. Host/authentication changes still require pin review.
+All consumers, exact-head CI and exact-head Live compat must pass before
+auto-merge. A failure leaves the PR for review. Host/authentication changes still require pin review.
 
 Successful regeneration that changes shipped source adds a note under each
 affected module's `[Unreleased]` using `scripts/release.sh note`. It makes no
