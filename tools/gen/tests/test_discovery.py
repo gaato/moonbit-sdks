@@ -468,7 +468,6 @@ class DiscoveryAdapterTests(unittest.TestCase):
 class DiscoveryGeneratedMoonTests(unittest.TestCase):
     def test_field_discriminated_oneof_round_trip(self):
         doc = convert_discovery(schema_fixture())
-        doc['x-moonbit-nonraising-decoders'] = True
         doc['security'] = [{'ApiKey': []}]
         doc['components']['schemas'] = {
             'TextPart': {'type': 'object', 'properties': {'text': {'type': 'string'}, 'thoughtSignature': {'type': 'string'}}, 'required': ['text']},

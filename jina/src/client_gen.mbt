@@ -219,7 +219,7 @@ pub async fn Jina::send(
 pub async fn[T] Jina::call(
   self : Jina,
   request : @http.Request,
-  decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?,
+  decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure],
   operation~ : String = self.infer_operation(request),
 ) -> Result[T, Failure] {
   match self.send(request, operation~) {

@@ -21,9 +21,6 @@ class ReservedVariantTests(unittest.TestCase):
                                  response={'$ref': '#/components/schemas/Result'}), {
             name: {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text']}
             for name in ['Json', 'Result']})
-        # Use the existing new-module opt-in for the pinned compiler's generic
-        # async raise? callback linker limitation (also used by Gemini).
-        doc['x-moonbit-nonraising-decoders'] = True
         ir = IRBuilder(doc, 'gaato/sample/gen').build()
         sdk = ledger()
         sdk['auth'] = {'kind': 'bearer'}

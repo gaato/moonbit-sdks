@@ -149,7 +149,7 @@ pub async fn __CLIENT__::send(self : __CLIENT__, request : @http.Request, operat
 
 ///|
 /// Sends the request and applies the matching generated decoder to a consumed body.
-pub async fn[T] __CLIENT__::call(self : __CLIENT__, request : @http.Request, decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation~ : String = self.infer_operation(request)) -> Result[T, Failure] {
+pub async fn[T] __CLIENT__::call(self : __CLIENT__, request : @http.Request, decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation~ : String = self.infer_operation(request)) -> Result[T, Failure] {
   match self.send(request, operation~) {
     Err(error) => Err(error)
     Ok(reply) => match decode({ status: reply.status, headers: reply.headers }, reply.body) {

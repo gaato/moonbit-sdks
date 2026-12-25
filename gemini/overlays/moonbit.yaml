@@ -6,13 +6,6 @@
   },
   "actions": [
     {
-      "target": "$",
-      "update": {
-        "x-moonbit-nonraising-decoders": true
-      },
-      "description": "All generated decoders return Result without raising. A concrete callback effect avoids the pinned compiler's link-core assertion on typed facade calls; existing SDK APIs retain their original effect."
-    },
-    {
       "target": "$.components.schemas.Part",
       "remove": true,
       "description": "Replace the Discovery flat data fields with the proto oneof; keep every non-data field on each payload."

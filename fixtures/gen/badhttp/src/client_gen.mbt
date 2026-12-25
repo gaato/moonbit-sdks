@@ -219,7 +219,7 @@ pub async fn Badhttp::send(
 pub async fn[T] Badhttp::call(
   self : Badhttp,
   request : @http.Request,
-  decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?,
+  decode : (@http.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure],
   operation~ : String = self.infer_operation(request),
 ) -> Result[T, Failure] {
   match self.send(request, operation~) {

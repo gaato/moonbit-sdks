@@ -264,7 +264,7 @@ pub impl @json.ToJson for PetStatus
 
 type Petstore3
 pub async fn Petstore3::add_pet(Self, Pet) -> Result[Pet, Failure]
-pub async fn[T] Petstore3::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure] raise?, operation? : String) -> Result[T, Failure]
+pub async fn[T] Petstore3::call(Self, @mttp_core.Request, (@mttp_core.ResponseHead, Bytes) -> Result[T, @client.ResponseFailure], operation? : String) -> Result[T, Failure]
 pub async fn Petstore3::create_user(Self, User) -> Result[User, Failure]
 pub async fn Petstore3::create_users_with_list_input(Self, Array[User]) -> Result[User, Failure]
 pub async fn Petstore3::delete_order(Self, order_id~ : Int64) -> Result[Unit, Failure]
