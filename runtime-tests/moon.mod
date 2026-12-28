@@ -17,7 +17,7 @@ import {
   "gaato/mttp@0.5.2",
   "gaato/mttp_core@0.3.2",
   "gaato/openai@0.11.0",
-  "gaato/anthropic@0.20.0",
+  "gaato/anthropic@0.21.0",
   "gaato/github@0.30.0",
   "gaato/fixture-badhttp@0.0.0",
   "gaato/gemini@0.6.0",
